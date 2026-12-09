@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Magicarpe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#082f49" />
+      <stop offset="1" stop-color="#0ea5e9" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="36" fill="url(#bg)" />
+  <circle cx="128" cy="120" r="112" fill="url(#glow)" />
+  <path d="M128 108 L96 60 L160 60 Z" fill="#ef4444" opacity="0.88"/>
+  <path d="M196 158 L236 128 L232 148 L246 158 L232 168 L236 188 Z" fill="#fca5a5" opacity="0.9"/><ellipse cx="124" cy="158" rx="72" ry="52" fill="#fca5a5" fill="none" stroke="#0b0f1a" stroke-opacity="0.22" stroke-width="3"/>
+  <circle cx="82" cy="180" r="9" fill="#ef4444" opacity="0.72" />
+  <circle cx="174" cy="180" r="9" fill="#ef4444" opacity="0.72" />
+  
+    <ellipse cx="104" cy="152" rx="12" ry="15" fill="#0b0f1a"/>
+    <ellipse cx="152" cy="152" rx="12" ry="15" fill="#0b0f1a"/>
+    <circle cx="108" cy="147" r="4.3" fill="#fff"/>
+    <circle cx="156" cy="147" r="4.3" fill="#fff"/>
+    <path d="M110 182 Q128 197 146 182" fill="none" stroke="#0b0f1a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M104 96 L112 62 L128 84 L144 62 L152 96 Z" fill="#ef4444" opacity="0.9"/>
+  <circle cx="214" cy="42" r="27" fill="#070a12" fill-opacity="0.55" />
+  <text x="214" y="53" font-size="27" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🐟</text>
+</svg>

@@ -1,0 +1,182 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { decks } from '../../decks';
+import { DeckCard } from '../../components/DeckCard';
+import { SiteHeader } from '../../components/SiteHeader';
+import { deckAssetUrl } from '../../lib/assets';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Choisis un deck',
+    description:
+      'Parcours le catalogue et sélectionne un univers : créatures, personnages, animaux… Chaque deck a sa propre grille.',
+  },
+  {
+    number: '02',
+    title: 'Garde ton secret',
+    description:
+      "Chaque joueur choisit un personnage en cachette. L'écran de confidentialité masque le plateau entre les deux sélections.",
+  },
+  {
+    number: '03',
+    title: 'Pose les bonnes questions',
+    description:
+      'Questions Oui/Non, élimination automatique des candidats, puis une réponse finale. Une mauvaise réponse coûte la partie.',
+  },
+];
+
+export default function HomePage() {
+  const firstDeck = decks[0];
+  const totalCharacters = decks.reduce((sum, deck) => sum + deck.characters.length, 0);
+
+  return (
+    <>
+      <SiteHeader />
+      <main>
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24">
+          <div>
+            <span className="chip border-neon-cyan/30 bg-neon-cyan/10 text-neon-cyan">
+              ✦ Démo jouable · mode local
+            </span>
+            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
+              Devine qui se cache derrière le <span className="text-gradient">plateau</span>.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-400 sm:text-lg">
+              Le Qui est-ce ? nouvelle génération. Choisis un deck thématique, pose les bonnes
+              questions et démasque le personnage secret de ton adversaire.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {firstDeck && (
+                <Link to={`/local/${firstDeck.id}`} className="btn btn-primary">
+                  Jouer maintenant
+                </Link>
+              )}
+              <Link to="/regles" className="btn btn-ghost">
+                Comment jouer
+              </Link>
+            </div>
+            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-3">
+              {[
+                { label: 'Decks', value: String(decks.length) },
+                { label: 'Personnages', value: String(totalCharacters) },
+                { label: 'Compte requis', value: '0' },
+              ].map((stat) => (
+                <div key={stat.label} className="glass px-4 py-3">
+                  <dt className="text-[11px] uppercase tracking-widest text-ink-400">{stat.label}</dt>
+                  <dd className="mt-1 font-display text-2xl font-bold">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {firstDeck && (
+            <div className="relative">
+              <div
+                className="absolute inset-10 rounded-full bg-neon-violet/25 blur-3xl"
+                aria-hidden
+              />
+              <div className="relative grid grid-cols-2 gap-4">
+                {firstDeck.characters.slice(0, 4).map((character, index) => (
+                  <motion.div
+                    key={character.id}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.08 * index, duration: 0.5, ease: 'easeOut' }}
+                    className={index % 2 === 0 ? 'translate-y-4' : ''}
+                  >
+                    <div className="glass overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-neon-cyan/40">
+                      <img
+                        src={deckAssetUrl(firstDeck.id, character.image)}
+                        alt={character.name}
+                        className="aspect-square w-full object-cover"
+                        loading={index < 2 ? 'eager' : 'lazy'}
+                      />
+                      <p className="px-3 py-2 text-sm font-semibold">{character.name}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+              <div className="glass absolute -bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-xs text-ink-300 shadow-xl shadow-black/40">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-neon-lime" />
+                {firstDeck.characters.length} personnages prêts à jouer
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section id="decks" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">
+                Catalogue
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold">Choisis ton terrain de jeu</h2>
+            </div>
+            <p className="max-w-sm text-sm text-ink-400">
+              Chaque deck définit ses personnages, sa grille et ses questions. De nouveaux decks
+              sont ajoutés régulièrement par le créateur.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            {decks.map((deck) => (
+              <DeckCard key={deck.id} deck={deck} />
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+          <div className="glass overflow-hidden p-6 sm:p-10">
+            <div className="grid gap-8 md:grid-cols-3">
+              {steps.map((step) => (
+                <div key={step.number}>
+                  <span className="font-display text-3xl font-bold text-gradient">{step.number}</span>
+                  <h3 className="mt-3 font-display text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-400">{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+          <div className="relative overflow-hidden rounded-3xl border border-neon-violet/20 bg-gradient-to-r from-neon-violet/15 via-night-900/40 to-neon-cyan/10 p-8 sm:p-12">
+            <div
+              className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-neon-cyan/15 blur-3xl"
+              aria-hidden
+            />
+            <div className="relative max-w-2xl">
+              <span className="chip">Prochaine étape</span>
+              <h2 className="mt-4 font-display text-3xl font-bold">Le mode en ligne arrive</h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-400 sm:text-base">
+                Salons privés par code, synchronisation temps réel et revanche instantanée. Le
+                moteur de jeu et le deck sont déjà prêts : il ne manque plus que la connexion.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2 font-mono text-sm">
+                {['ABC12', 'XYZ89', 'QWE45'].map((code) => (
+                  <span
+                    key={code}
+                    className="rounded-xl border border-white/10 bg-night-950/60 px-3 py-2 tracking-[0.2em] text-ink-300"
+                  >
+                    {code}
+                  </span>
+                ))}
+                <span className="rounded-xl px-3 py-2 text-ink-400">bientôt…</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/5">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-xs text-ink-400 sm:flex-row sm:px-6">
+          <p>
+            <span className="font-display font-semibold text-ink-300">QuiEstCe</span> · jeu de
+            devinettes multijoueur
+          </p>
+          <p>Decks gérés par le créateur · aucune donnée personnelle collectée</p>
+        </div>
+      </footer>
+    </>
+  );
+}

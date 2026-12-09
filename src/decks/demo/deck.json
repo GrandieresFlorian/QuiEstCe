@@ -1,0 +1,105 @@
+{
+  "id": "demo-creatures",
+  "name": "Créatures de la Nuit Claire",
+  "description": "Douze créatures originales, mi-élémentaires mi-fantastiques. Un deck de démonstration libre de droits pour découvrir QuiEstCe.",
+  "theme": "original",
+  "cover": "cover.svg",
+  "grid": { "cols": 4, "rows": 3 },
+  "attributes": {
+    "element": {
+      "label": "Élément",
+      "kind": "enum",
+      "values": ["Feu", "Eau", "Plante", "Foudre", "Ombre", "Lumière"],
+      "questionPrefix": "Est-ce que ton personnage est de type"
+    },
+    "chapeau": {
+      "label": "Chapeau",
+      "kind": "boolean",
+      "question": "Est-ce que ton personnage porte un chapeau ?"
+    },
+    "ailes": {
+      "label": "Ailes",
+      "kind": "boolean",
+      "question": "Est-ce que ton personnage a des ailes ?"
+    },
+    "cornes": {
+      "label": "Cornes",
+      "kind": "boolean",
+      "question": "Est-ce que ton personnage a des cornes ?"
+    }
+  },
+  "characters": [
+    {
+      "id": "flamillon",
+      "name": "Flamillon",
+      "image": "flamillon.svg",
+      "attributes": { "element": "Feu", "chapeau": false, "ailes": false, "cornes": true }
+    },
+    {
+      "id": "pyrofou",
+      "name": "Pyrofou",
+      "image": "pyrofou.svg",
+      "attributes": { "element": "Feu", "chapeau": false, "ailes": true, "cornes": false }
+    },
+    {
+      "id": "ondine",
+      "name": "Ondine",
+      "image": "ondine.svg",
+      "attributes": { "element": "Eau", "chapeau": true, "ailes": false, "cornes": false }
+    },
+    {
+      "id": "gouttelune",
+      "name": "Gouttelune",
+      "image": "gouttelune.svg",
+      "attributes": { "element": "Eau", "chapeau": false, "ailes": true, "cornes": false }
+    },
+    {
+      "id": "verdillon",
+      "name": "Verdillon",
+      "image": "verdillon.svg",
+      "attributes": { "element": "Plante", "chapeau": false, "ailes": false, "cornes": true }
+    },
+    {
+      "id": "feuillu",
+      "name": "Feuillu",
+      "image": "feuillu.svg",
+      "attributes": { "element": "Plante", "chapeau": true, "ailes": false, "cornes": false }
+    },
+    {
+      "id": "etincelle",
+      "name": "Étincelle",
+      "image": "etincelle.svg",
+      "attributes": { "element": "Foudre", "chapeau": false, "ailes": true, "cornes": false }
+    },
+    {
+      "id": "voltige",
+      "name": "Voltige",
+      "image": "voltige.svg",
+      "attributes": { "element": "Foudre", "chapeau": true, "ailes": true, "cornes": false }
+    },
+    {
+      "id": "noctule",
+      "name": "Noctule",
+      "image": "noctule.svg",
+      "attributes": { "element": "Ombre", "chapeau": false, "ailes": true, "cornes": false }
+    },
+    {
+      "id": "ombrage",
+      "name": "Ombrage",
+      "image": "ombrage.svg",
+      "attributes": { "element": "Ombre", "chapeau": false, "ailes": false, "cornes": true }
+    },
+    {
+      "id": "lumina",
+      "name": "Lumina",
+      "image": "lumina.svg",
+      "attributes": { "element": "Lumière", "chapeau": true, "ailes": false, "cornes": false }
+    },
+    {
+      "id": "radieux",
+      "name": "Radieux",
+      "image": "radieux.svg",
+      "attributes": { "element": "Lumière", "chapeau": false, "ailes": true, "cornes": false }
+    }
+  ]
+}

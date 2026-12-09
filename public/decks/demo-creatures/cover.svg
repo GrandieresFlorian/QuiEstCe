@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Créatures de la Nuit Claire">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f1a" />
+      <stop offset="0.55" stop-color="#2e1065" />
+      <stop offset="1" stop-color="#0e7490" />
+    </linearGradient>
+    <radialGradient id="halo" cx="0.7" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="halo2" cx="0.2" cy="0.8" r="0.5">
+      <stop offset="0" stop-color="#f472b6" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#f472b6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cover)" />
+  <rect width="800" height="450" fill="url(#halo)" />
+  <rect width="800" height="450" fill="url(#halo2)" />
+  <g transform="translate(90 86)">
+        <circle cx="0" cy="0" r="44" fill="#fecdd3" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#f97316" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🔥</text>
+      </g><g transform="translate(214 86)">
+        <circle cx="0" cy="0" r="44" fill="#fecdd3" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#f97316" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🔥</text>
+      </g><g transform="translate(338 86)">
+        <circle cx="0" cy="0" r="44" fill="#bae6fd" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#0ea5e9" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">💧</text>
+      </g><g transform="translate(462 86)">
+        <circle cx="0" cy="0" r="44" fill="#bae6fd" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#0ea5e9" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">💧</text>
+      </g><g transform="translate(586 86)">
+        <circle cx="0" cy="0" r="44" fill="#bbf7d0" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#16a34a" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🌿</text>
+      </g><g transform="translate(710 86)">
+        <circle cx="0" cy="0" r="44" fill="#bbf7d0" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#16a34a" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🌿</text>
+      </g><g transform="translate(90 278)">
+        <circle cx="0" cy="0" r="44" fill="#fef08a" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#eab308" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">⚡</text>
+      </g><g transform="translate(214 278)">
+        <circle cx="0" cy="0" r="44" fill="#fef08a" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#eab308" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">⚡</text>
+      </g><g transform="translate(338 278)">
+        <circle cx="0" cy="0" r="44" fill="#ddd6fe" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#7c3aed" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🌙</text>
+      </g><g transform="translate(462 278)">
+        <circle cx="0" cy="0" r="44" fill="#ddd6fe" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#7c3aed" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🌙</text>
+      </g><g transform="translate(586 278)">
+        <circle cx="0" cy="0" r="44" fill="#fef3c7" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#fbbf24" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">☀️</text>
+      </g><g transform="translate(710 278)">
+        <circle cx="0" cy="0" r="44" fill="#fef3c7" opacity="0.16" />
+        <circle cx="0" cy="0" r="30" fill="#fbbf24" opacity="0.75" />
+        <text x="0" y="11" font-size="30" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">☀️</text>
+      </g>
+  <text x="60" y="228" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">Deck démo</text>
+  <text x="62" y="266" font-family="Inter, Segoe UI, sans-serif" font-size="22" fill="#94a3b8">12 créatures originales · libre de droits</text>
+</svg>

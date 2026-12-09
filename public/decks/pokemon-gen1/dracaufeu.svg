@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Dracaufeu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c0519" />
+      <stop offset="1" stop-color="#f97316" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="36" fill="url(#bg)" />
+  <circle cx="128" cy="120" r="112" fill="url(#glow)" />
+  
+      <ellipse cx="50" cy="146" rx="30" ry="58" fill="#f97316" opacity="0.82" transform="rotate(-24 50 146)"/>
+      <ellipse cx="206" cy="146" rx="30" ry="58" fill="#f97316" opacity="0.82" transform="rotate(24 206 146)"/>
+      <path d="M190 184 Q240 172 224 132 Q216 108 240 86 Q230 130 208 144 Q198 158 208 180 Z" fill="#fb923c" opacity="0.95"/>
+      <path d="M198 180 Q230 168 220 144 Q214 126 230 112 Q222 140 207 152 Q202 164 210 178 Z" fill="#fde047" opacity="0.9"/>
+  <ellipse cx="128" cy="146" rx="62" ry="78" fill="#f97316" fill="none" stroke="#0b0f1a" stroke-opacity="0.22" stroke-width="3"/>
+  <circle cx="82" cy="180" r="9" fill="#fbbf24" opacity="0.72" />
+  <circle cx="174" cy="180" r="9" fill="#fbbf24" opacity="0.72" />
+  
+    <ellipse cx="104" cy="136" rx="12" ry="15" fill="#0b0f1a"/>
+    <ellipse cx="152" cy="136" rx="12" ry="15" fill="#0b0f1a"/>
+    <circle cx="108" cy="131" r="4.3" fill="#fff"/>
+    <circle cx="156" cy="131" r="4.3" fill="#fff"/>
+    <path d="M114 166 Q128 176 142 166" fill="none" stroke="#0b0f1a" stroke-width="5" stroke-linecap="round"/>
+  
+      <path d="M104 86 Q96 50 76 36" fill="none" stroke="#fbbf24" stroke-width="12" stroke-linecap="round"/>
+      <path d="M152 86 Q160 50 180 36" fill="none" stroke="#fbbf24" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="214" cy="42" r="27" fill="#070a12" fill-opacity="0.55" />
+  <text x="214" y="53" font-size="27" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🐉</text>
+</svg>

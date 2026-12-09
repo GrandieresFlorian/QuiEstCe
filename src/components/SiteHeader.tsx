@@ -1,0 +1,25 @@
+import { NavLink } from 'react-router-dom';
+import { Logo } from './Logo';
+
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  `rounded-full px-3 py-2 transition hover:bg-white/5 hover:text-ink-100 ${
+    isActive ? 'text-ink-100' : 'text-ink-400'
+  }`;
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-white/5 bg-night-950/70 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <Logo />
+        <nav className="flex items-center gap-1 text-sm" aria-label="Navigation principale">
+          <NavLink to="/" className={linkClass} end>
+            Decks
+          </NavLink>
+          <NavLink to="/regles" className={linkClass}>
+            Règles
+          </NavLink>
+        </nav>
+      </div>
+    </header>
+  );
+}

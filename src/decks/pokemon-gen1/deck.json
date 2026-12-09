@@ -1,0 +1,219 @@
+{
+  "id": "pokemon-gen1",
+  "name": "Pokémon — Kanto",
+  "description": "Trente Pokémon emblématiques de la première génération. Un deck fan non officiel, illustré par des visuels originaux générés pour QuiEstCe.",
+  "theme": "pokemon",
+  "cover": "cover.svg",
+  "grid": { "cols": 6, "rows": 5 },
+  "attributes": {
+    "type": {
+      "label": "Type",
+      "kind": "enum",
+      "values": ["Plante", "Feu", "Eau", "Électrik", "Normal", "Spectre", "Roche", "Vol", "Glace", "Psy"],
+      "questionPrefix": "Est-ce que ton Pokémon est de type"
+    },
+    "taille": {
+      "label": "Taille",
+      "kind": "enum",
+      "values": ["petit", "moyen", "grand"],
+      "questionPrefix": "Est-ce que ton Pokémon est"
+    },
+    "legendaire": {
+      "label": "Légendaire",
+      "kind": "boolean",
+      "question": "Ton Pokémon est-il légendaire ?"
+    },
+    "ailes": {
+      "label": "Ailes",
+      "kind": "boolean",
+      "question": "Ton Pokémon a-t-il des ailes ?"
+    },
+    "evolue": {
+      "label": "Évolution",
+      "kind": "boolean",
+      "question": "Ton Pokémon est-il une évolution ?"
+    }
+  },
+  "characters": [
+    {
+      "id": "bulbizarre",
+      "name": "Bulbizarre",
+      "image": "bulbizarre.svg",
+      "attributes": { "type": "Plante", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "herbizarre",
+      "name": "Herbizarre",
+      "image": "herbizarre.svg",
+      "attributes": { "type": "Plante", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "florizarre",
+      "name": "Florizarre",
+      "image": "florizarre.svg",
+      "attributes": { "type": "Plante", "taille": "grand", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "salameche",
+      "name": "Salamèche",
+      "image": "salameche.svg",
+      "attributes": { "type": "Feu", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "reptincel",
+      "name": "Reptincel",
+      "image": "reptincel.svg",
+      "attributes": { "type": "Feu", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "dracaufeu",
+      "name": "Dracaufeu",
+      "image": "dracaufeu.svg",
+      "attributes": { "type": "Feu", "taille": "grand", "legendaire": false, "ailes": true, "evolue": true }
+    },
+    {
+      "id": "carapuce",
+      "name": "Carapuce",
+      "image": "carapuce.svg",
+      "attributes": { "type": "Eau", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "carabaffe",
+      "name": "Carabaffe",
+      "image": "carabaffe.svg",
+      "attributes": { "type": "Eau", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "tortank",
+      "name": "Tortank",
+      "image": "tortank.svg",
+      "attributes": { "type": "Eau", "taille": "grand", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "pikachu",
+      "name": "Pikachu",
+      "image": "pikachu.svg",
+      "attributes": { "type": "Électrik", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "raichu",
+      "name": "Raichu",
+      "image": "raichu.svg",
+      "attributes": { "type": "Électrik", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "evoli",
+      "name": "Évoli",
+      "image": "evoli.svg",
+      "attributes": { "type": "Normal", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "aquali",
+      "name": "Aquali",
+      "image": "aquali.svg",
+      "attributes": { "type": "Eau", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "voltali",
+      "name": "Voltali",
+      "image": "voltali.svg",
+      "attributes": { "type": "Électrik", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "pyroli",
+      "name": "Pyroli",
+      "image": "pyroli.svg",
+      "attributes": { "type": "Feu", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "rondoudou",
+      "name": "Rondoudou",
+      "image": "rondoudou.svg",
+      "attributes": { "type": "Normal", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "fantominus",
+      "name": "Fantominus",
+      "image": "fantominus.svg",
+      "attributes": { "type": "Spectre", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "spectrum",
+      "name": "Spectrum",
+      "image": "spectrum.svg",
+      "attributes": { "type": "Spectre", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "ectoplasma",
+      "name": "Ectoplasma",
+      "image": "ectoplasma.svg",
+      "attributes": { "type": "Spectre", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "racaillou",
+      "name": "Racaillou",
+      "image": "racaillou.svg",
+      "attributes": { "type": "Roche", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "gravalanch",
+      "name": "Gravalanch",
+      "image": "gravalanch.svg",
+      "attributes": { "type": "Roche", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "grolem",
+      "name": "Grolem",
+      "image": "grolem.svg",
+      "attributes": { "type": "Roche", "taille": "grand", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "magicarpe",
+      "name": "Magicarpe",
+      "image": "magicarpe.svg",
+      "attributes": { "type": "Eau", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+    },
+    {
+      "id": "leviator",
+      "name": "Léviator",
+      "image": "leviator.svg",
+      "attributes": { "type": "Eau", "taille": "grand", "legendaire": false, "ailes": false, "evolue": true }
+    },
+    {
+      "id": "roucool",
+      "name": "Roucool",
+      "image": "roucool.svg",
+      "attributes": { "type": "Vol", "taille": "petit", "legendaire": false, "ailes": true, "evolue": false }
+    },
+    {
+      "id": "roucarnage",
+      "name": "Roucarnage",
+      "image": "roucarnage.svg",
+      "attributes": { "type": "Vol", "taille": "grand", "legendaire": false, "ailes": true, "evolue": true }
+    },
+    {
+      "id": "artikodin",
+      "name": "Artikodin",
+      "image": "artikodin.svg",
+      "attributes": { "type": "Glace", "taille": "grand", "legendaire": true, "ailes": true, "evolue": false }
+    },
+    {
+      "id": "electhor",
+      "name": "Électhor",
+      "image": "electhor.svg",
+      "attributes": { "type": "Électrik", "taille": "grand", "legendaire": true, "ailes": true, "evolue": false }
+    },
+    {
+      "id": "sulfura",
+      "name": "Sulfura",
+      "image": "sulfura.svg",
+      "attributes": { "type": "Feu", "taille": "grand", "legendaire": true, "ailes": true, "evolue": false }
+    },
+    {
+      "id": "mewtwo",
+      "name": "Mewtwo",
+      "image": "mewtwo.svg",
+      "attributes": { "type": "Psy", "taille": "grand", "legendaire": true, "ailes": false, "evolue": false }
+    }
+  ]
+}

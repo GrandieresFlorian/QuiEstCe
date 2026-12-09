@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Pikachu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#422006" />
+      <stop offset="1" stop-color="#eab308" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#facc15" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#facc15" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="36" fill="url(#bg)" />
+  <circle cx="128" cy="120" r="112" fill="url(#glow)" />
+  <path d="M186 190 Q230 176 216 138 Q210 116 236 104" fill="none" stroke="#fde047" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+  <ellipse cx="103" cy="212" rx="17" ry="11" fill="#fde047" opacity="0.85"/><ellipse cx="153" cy="212" rx="17" ry="11" fill="#fde047" opacity="0.85"/><ellipse cx="128" cy="156" rx="62" ry="56" fill="#fde047" fill="none" stroke="#0b0f1a" stroke-opacity="0.22" stroke-width="3"/><ellipse cx="128" cy="112" rx="56" ry="50" fill="#fde047" stroke="#0b0f1a" stroke-opacity="0.18" stroke-width="3"/>
+  <circle cx="82" cy="180" r="9" fill="#f59e0b" opacity="0.72" />
+  <circle cx="174" cy="180" r="9" fill="#f59e0b" opacity="0.72" />
+  
+    <ellipse cx="104" cy="136" rx="12" ry="15" fill="#0b0f1a"/>
+    <ellipse cx="152" cy="136" rx="12" ry="15" fill="#0b0f1a"/>
+    <circle cx="108" cy="131" r="4.3" fill="#fff"/>
+    <circle cx="156" cy="131" r="4.3" fill="#fff"/>
+    <ellipse cx="128" cy="170" rx="12" ry="9" fill="#0b0f1a"/>
+  
+      <path d="M94 104 L70 44 L122 82 Z" fill="#fde047" stroke="#0b0f1a" stroke-opacity="0.2" stroke-width="3"/>
+      <path d="M162 104 L186 44 L134 82 Z" fill="#fde047" stroke="#0b0f1a" stroke-opacity="0.2" stroke-width="3"/>
+      <path d="M96 96 L82 64 L110 84 Z" fill="#f59e0b" opacity="0.7"/>
+      <path d="M160 96 L174 64 L146 84 Z" fill="#f59e0b" opacity="0.7"/><path d="M198 72 L172 118 L194 118 L164 166 L214 108 L192 108 Z" fill="#fde047" stroke="#0b0f1a" stroke-opacity="0.15" stroke-width="2"/>
+  <circle cx="214" cy="42" r="27" fill="#070a12" fill-opacity="0.55" />
+  <text x="214" y="53" font-size="27" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">⚡</text>
+</svg>
