@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup } from '@testing-library/react';
 import LocalGamePage from './LocalGamePage';
 
 function renderGame() {
@@ -15,6 +16,16 @@ function renderGame() {
 }
 
 describe('parcours de partie locale', () => {
+  afterEach(() => {
+    cleanup();
+  });
+  it("permet de changer de deck avant de démarrer", async () => {
+    renderGame();
+
+    expect(await screen.findByText('Choisis ton deck')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Pokémon — Kanto/i }));
+    expect(await screen.findByRole('heading', { name: 'Pokémon — Kanto' })).toBeInTheDocument();
+  });
   it('joue une partie complète jusqu’à la victoire', async () => {
     renderGame();
 
