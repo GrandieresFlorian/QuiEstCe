@@ -6,6 +6,7 @@ import { Logo } from '../../components/Logo';
 import { Modal } from '../../components/Modal';
 import { NeonButton } from '../../components/NeonButton';
 import { useCurrentUser } from '../../lib/authStore';
+import { isFriendsAvailable, sendGameInvite, subscribeFriends, type Friend } from '../../lib/friends';
 import {
   answerQuestion,
   askQuestion,
@@ -287,6 +288,37 @@ function Lobby({
   const canStart = isHost && players.length === 2 && Boolean(guest);
   const shareUrl = `${window.location.origin}${window.location.pathname}#/online/${room.code}`;
 
+  const user = useCurrentUser();
+  const [friends, setFriends] = useState<Friend[]>([]);
+  const [inviteStatus, setInviteStatus] = useState<Record<string, 'sending' | 'sent' | 'error'>>({});
+  const [inviteError, setInviteError] = useState<string | null>(null);
+  const canInviteFriends = isFriendsAvailable() && Boolean(user);
+
+  useEffect(() => {
+    if (!canInviteFriends) {
+      setFriends([]);
+      return;
+    }
+    return subscribeFriends(setFriends);
+  }, [canInviteFriends]);
+
+  async function handleInvite(friend: Friend) {
+    setInviteError(null);
+    setInviteStatus((s) => ({ ...s, [friend.uid]: 'sending' }));
+    const res = await sendGameInvite({
+      toUid: friend.uid,
+      roomCode: room.code,
+      deckId: deck.id,
+      deckName: deck.name,
+    });
+    if (res.ok) {
+      setInviteStatus((s) => ({ ...s, [friend.uid]: 'sent' }));
+    } else {
+      setInviteStatus((s) => ({ ...s, [friend.uid]: 'error' }));
+      setInviteError(res.error);
+    }
+  }
+
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
       <section className="glass p-6 sm:p-8">
@@ -316,6 +348,49 @@ function Lobby({
         </div>
         <p className="mt-2 text-sm text-ink-400">{deck.description}</p>
       </section>
+
+      {canInviteFriends && (
+        <section className="glass p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-xl font-bold">Inviter un ami</h2>
+              <p className="mt-1 text-sm text-ink-400">Envoie une invitation directe à un ami connecté.</p>
+            </div>
+            <span className="chip">{friends.length} ami(s)</span>
+          </div>
+
+          {inviteError && <p className="mt-3 text-sm text-rose-300">{inviteError}</p>}
+
+          {friends.length === 0 ? (
+            <p className="mt-4 text-sm text-ink-400">
+              Aucun ami pour l'instant. Ajoute-en depuis la page <Link to="/compte" className="underline decoration-white/20 underline-offset-4 hover:text-ink-100">Compte</Link>.
+            </p>
+          ) : (
+            <ul className="mt-4 space-y-2">
+              {friends.map((f) => {
+                const status = inviteStatus[f.uid];
+                const alreadyInRoom = Object.values(room.players).some((p) => p.uid === f.uid);
+                return (
+                  <li key={f.uid} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold">{f.pseudo}</p>
+                      <p className="font-mono text-[11px] tracking-widest text-ink-400">{f.friendCode || '—'}</p>
+                    </div>
+                    <NeonButton
+                      variant="ghost"
+                      className="px-3 py-1.5 text-xs"
+                      disabled={alreadyInRoom || status === 'sending' || status === 'sent'}
+                      onClick={() => void handleInvite(f)}
+                    >
+                      {alreadyInRoom ? 'Dans le salon' : status === 'sent' ? 'Invité' : status === 'sending' ? 'Envoi…' : 'Inviter'}
+                    </NeonButton>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      )}
 
       <section className="glass p-6">
         <h2 className="font-display text-xl font-bold">Joueurs ({players.length}/2)</h2>

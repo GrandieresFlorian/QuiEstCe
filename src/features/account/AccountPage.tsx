@@ -1,8 +1,16 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { NeonButton } from '../../components/NeonButton';
 import { SiteHeader } from '../../components/SiteHeader';
 import { useAuth, useCurrentUser } from '../../lib/authStore';
+import {
+  addFriendByCode,
+  ensurePublicProfile,
+  isFriendsAvailable,
+  removeFriend,
+  subscribeFriends,
+  type Friend,
+} from '../../lib/friends';
 
 export default function AccountPage() {
   const user = useCurrentUser();
@@ -17,6 +25,22 @@ export default function AccountPage() {
 
   const [editPseudo, setEditPseudo] = useState('');
   const [profileMessage, setProfileMessage] = useState<string | null>(null);
+
+  const [friendCode, setFriendCode] = useState<string | null>(null);
+  const [friendInput, setFriendInput] = useState('');
+  const [friends, setFriends] = useState<Friend[]>([]);
+  const [friendMessage, setFriendMessage] = useState<string | null>(null);
+  const [friendBusy, setFriendBusy] = useState(false);
+
+  useEffect(() => {
+    if (!user || mode !== 'firebase' || !isFriendsAvailable()) {
+      setFriends([]);
+      setFriendCode(null);
+      return;
+    }
+    void ensurePublicProfile().then((p) => setFriendCode(p?.friendCode ?? null));
+    return subscribeFriends(setFriends);
+  }, [user, mode]);
 
   const inputClass =
     'mt-1 w-full rounded-xl border border-white/10 bg-night-950/60 px-4 py-3 text-ink-100 outline-none transition focus:border-neon-cyan/60';
@@ -51,8 +75,37 @@ export default function AccountPage() {
         return;
       }
       setProfileMessage('Pseudo mis à jour.');
+      // refresh public friend profile name
+      if (mode === 'firebase') void ensurePublicProfile().then((p) => setFriendCode(p?.friendCode ?? null));
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function handleAddFriend(event: FormEvent) {
+    event.preventDefault();
+    setFriendMessage(null);
+    setFriendBusy(true);
+    try {
+      const res = await addFriendByCode(friendInput);
+      if (!res.ok) {
+        setFriendMessage(res.error);
+        return;
+      }
+      setFriendMessage(`Ami ajouté : ${res.friend.pseudo}`);
+      setFriendInput('');
+    } finally {
+      setFriendBusy(false);
+    }
+  }
+
+  async function handleCopyCode() {
+    if (!friendCode) return;
+    try {
+      await navigator.clipboard.writeText(friendCode);
+      setFriendMessage('Code ami copié.');
+    } catch {
+      setFriendMessage(`Ton code ami : ${friendCode}`);
     }
   }
 
@@ -62,7 +115,7 @@ export default function AccountPage() {
     return (
       <>
         <SiteHeader />
-        <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+        <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">Compte</p>
           <h1 className="mt-3 font-display text-4xl font-bold">Ton profil</h1>
           <p className="mt-3 text-ink-400">
@@ -151,9 +204,89 @@ export default function AccountPage() {
             </section>
           </div>
 
+          <section className="glass mt-6 p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">Amis</p>
+                <h2 className="mt-2 font-display text-2xl font-bold">Joue avec tes amis</h2>
+                <p className="mt-2 text-sm text-ink-400">
+                  Partage ton code ami, ajoute un ami avec son code, puis invite-le directement depuis un salon en ligne.
+                </p>
+              </div>
+              {mode === 'firebase' && isFriendsAvailable() && (
+                <div className="rounded-2xl border border-neon-cyan/30 bg-neon-cyan/10 px-4 py-3">
+                  <p className="text-[10px] uppercase tracking-widest text-ink-400">Ton code ami</p>
+                  <div className="mt-1 flex items-center gap-2">
+                    <span className="font-mono text-xl font-bold tracking-[0.25em] text-neon-cyan">
+                      {friendCode ?? '...'}
+                    </span>
+                    <button type="button" className="btn btn-subtle px-3 py-1.5 text-xs" onClick={() => void handleCopyCode()} disabled={!friendCode}>
+                      Copier
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {mode !== 'firebase' || !isFriendsAvailable() ? (
+              <p className="mt-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-ink-300">
+                Les amis/invitations nécessitent Firebase (mode en ligne configuré) et un compte connecté.
+              </p>
+            ) : (
+              <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,340px)_1fr]">
+                <form onSubmit={handleAddFriend} className="space-y-3">
+                  <label className="block text-sm font-medium text-ink-300">
+                    Ajouter un ami par code
+                    <input
+                      className={inputClass}
+                      value={friendInput}
+                      onChange={(e) => setFriendInput(e.target.value.toUpperCase())}
+                      placeholder="Ex: ABC123"
+                      maxLength={12}
+                    />
+                  </label>
+                  {friendMessage && <p className="text-xs text-ink-300">{friendMessage}</p>}
+                  <NeonButton type="submit" className="w-full" disabled={friendBusy || friendInput.trim().length < 4}>
+                    {friendBusy ? 'Ajout...' : 'Ajouter'}
+                  </NeonButton>
+                </form>
+
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-lg font-bold">Mes amis</h3>
+                    <span className="chip">{friends.length}</span>
+                  </div>
+                  {friends.length === 0 ? (
+                    <p className="mt-3 text-sm text-ink-400">Aucun ami pour l'instant. Partage ton code pour en ajouter.</p>
+                  ) : (
+                    <ul className="mt-3 space-y-2">
+                      {friends.map((f) => (
+                        <li key={f.uid} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3">
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold">{f.pseudo}</p>
+                            <p className="font-mono text-[11px] tracking-widest text-ink-400">{f.friendCode || '—'}</p>
+                          </div>
+                          <button
+                            type="button"
+                            className="btn btn-subtle px-3 py-1.5 text-xs"
+                            onClick={() => {
+                              void removeFriend(f.uid);
+                            }}
+                          >
+                            Retirer
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            )}
+          </section>
+
           <p className="mt-6 text-xs text-ink-400">
             {mode === 'firebase'
-              ? 'Tes données (pseudo, stats) sont stockées dans Firestore. Le mot de passe n’est jamais stocké en clair : il est géré/chiffré par Firebase Authentication.'
+              ? 'Tes données (pseudo, stats, amis) sont stockées dans Firestore. Le mot de passe n\'est jamais stocké en clair : il est géré/chiffré par Firebase Authentication.'
               : 'Compte stocké localement sur ce navigateur. Pour une sauvegarde en ligne, renseigne les variables Firebase (.env).'}
           </p>
         </main>

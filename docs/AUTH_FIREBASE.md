@@ -36,7 +36,7 @@ npm run dev
 
 ## Règles Firestore (à appliquer)
 
-Dans Firestore > Règles. Les règles ci-dessous couvrent les comptes et le mode en ligne (salons).
+Dans Firestore > Règles. Les règles ci-dessous couvrent les comptes, les amis/invitations et le mode en ligne (salons).
 Elles limitent l'accès aux joueurs du salon et gardent le **personnage secret** privé (lisible uniquement par son propriétaire).
 
 ```txt
@@ -53,6 +53,34 @@ service cloud.firestore {
     // Comptes (profil + stats)
     match /users/{userId} {
       allow read, write: if isUser(userId);
+
+      // Liste d'amis (privée)
+      match /friends/{friendUid} {
+        allow read, write: if isUser(userId);
+      }
+
+      // Invitations de partie reçues
+      match /invites/{inviteId} {
+        allow read, update, delete: if isUser(userId);
+        // Un utilisateur connecté peut envoyer une invitation à un autre joueur.
+        allow create: if signedIn()
+          && request.resource.data.fromUid == request.auth.uid
+          && request.resource.data.status == 'pending'
+          && request.resource.data.roomCode is string;
+      }
+    }
+
+    // Profil public (pseudo + code ami) : lisible par les utilisateurs connectés
+    match /publicProfiles/{userId} {
+      allow read: if signedIn();
+      allow create, update: if isUser(userId);
+    }
+
+    // Résolution code ami -> uid (pas d'email exposé)
+    match /friendCodes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
     // Salons en ligne
@@ -106,6 +134,14 @@ Collection `users/{uid}` :
 - `pseudo` (string)
 - `createdAt` (timestamp serveur)
 - `stats.gamesPlayed` / `stats.wins` / `stats.losses` (numbers)
+- `friendCode` (string, pratique pour retrouver son code)
+
+Amis / invitations :
+
+- `users/{uid}/friends/{friendUid}` : liste d'amis du joueur (uid, pseudo, code ami).
+- `users/{uid}/invites/{inviteId}` : invitations de partie reçues (code salon, deck, expéditeur, statut).
+- `publicProfiles/{uid}` : profil public minimal (pseudo + code ami), utilisé pour l'affichage.
+- `friendCodes/{code}` : correspondance code ami -> uid/pseudo (permet l'ajout par code sans exposer l'email).
 
 Salons en ligne :
 

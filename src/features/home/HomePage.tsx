@@ -1,10 +1,12 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { decks } from '../../decks';
 import { DeckCard } from '../../components/DeckCard';
 import { SiteHeader } from '../../components/SiteHeader';
 import { deckAssetUrl } from '../../lib/assets';
+import { useCurrentUser } from '../../lib/authStore';
+import { deleteInvite, isFriendsAvailable, respondToInvite, subscribeInvites, type GameInvite } from '../../lib/friends';
 
 const steps = [
   {
@@ -32,11 +34,31 @@ export default function HomePage() {
   const totalCharacters = decks.reduce((sum, deck) => sum + deck.characters.length, 0);
   const navigate = useNavigate();
   const [joinCode, setJoinCode] = useState('');
+  const user = useCurrentUser();
+  const [invites, setInvites] = useState<GameInvite[]>([]);
+
+  useEffect(() => {
+    if (!user || !isFriendsAvailable()) {
+      setInvites([]);
+      return;
+    }
+    return subscribeInvites((list) => setInvites(list.filter((i) => i.status === 'pending')));
+  }, [user]);
 
   function handleJoin(e: FormEvent) {
     e.preventDefault();
     const code = joinCode.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (code.length >= 4) navigate(`/online/${code}`);
+  }
+
+  async function handleAcceptInvite(invite: GameInvite) {
+    await respondToInvite(invite.id, 'accepted');
+    navigate(`/online/${invite.roomCode}`);
+  }
+
+  async function handleDeclineInvite(invite: GameInvite) {
+    await respondToInvite(invite.id, 'declined');
+    await deleteInvite(invite.id);
   }
 
   return (
@@ -132,6 +154,34 @@ export default function HomePage() {
             </div>
           )}
         </section>
+
+        {invites.length > 0 && (
+          <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+            <div className="glass p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">Invitations</p>
+                  <h2 className="mt-2 font-display text-2xl font-bold">On t'invite à jouer</h2>
+                </div>
+                <span className="chip">{invites.length}</span>
+              </div>
+              <ul className="mt-4 space-y-2">
+                {invites.map((inv) => (
+                  <li key={inv.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold">{inv.fromPseudo} <span className="font-normal text-ink-400">t'invite à jouer</span></p>
+                      <p className="text-xs text-ink-400">Deck : {inv.deckName} · Salon <span className="font-mono text-ink-200">{inv.roomCode}</span></p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button type="button" className="btn btn-primary px-3 py-2 text-sm" onClick={() => void handleAcceptInvite(inv)}>Rejoindre</button>
+                      <button type="button" className="btn btn-subtle px-3 py-2 text-sm" onClick={() => void handleDeclineInvite(inv)}>Refuser</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section id="decks" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
