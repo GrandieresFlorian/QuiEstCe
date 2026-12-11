@@ -78,10 +78,11 @@ export function charactersEliminatedForAnswer(
   deck: Deck,
   question: GeneratedQuestion,
   answer: QuestionAnswer,
+  characters: Deck['characters'] = deck.characters,
 ): string[] {
   if (!question.autoEliminate) return [];
 
-  return deck.characters
+  return characters
     .filter((character) => {
       const matches = character.attributes[question.attribute] === question.value;
       const survives = answer === 'yes' ? matches : !matches;

@@ -13,6 +13,7 @@
     "validate:decks": "vitest run src/decks/decks.test.ts"
   },
   "dependencies": {
+    "firebase": "^11.10.0",
     "framer-motion": "^12.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

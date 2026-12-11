@@ -38,7 +38,7 @@ export function CharacterCard({
       ].join(' ')}
     >
       <div
-        className={`relative aspect-square overflow-hidden transition duration-300 ${
+        className={`relative aspect-square overflow-hidden bg-night-900/60 transition duration-300 ${
           eliminated ? 'opacity-40 saturate-0' : ''
         }`}
       >
@@ -47,7 +47,7 @@ export function CharacterCard({
           alt=""
           loading="lazy"
           draggable={false}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          className="h-full w-full object-contain p-1.5 transition duration-500 group-hover:scale-105"
         />
         <span
           className="absolute left-2 top-2 h-2.5 w-2.5 rounded-full border border-black/50"

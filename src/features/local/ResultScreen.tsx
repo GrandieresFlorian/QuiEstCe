@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom';
 import { NeonButton } from '../../components/NeonButton';
-import type { Deck } from '../../game/deckSchema';
+import type { Character, Deck } from '../../game/deckSchema';
 import { otherPlayer, type GameState, type PlayerSlot } from '../../game/engine';
 import { deckAssetUrl } from '../../lib/assets';
 
 interface ResultScreenProps {
   state: GameState;
   deck: Deck;
+  characters: Character[];
   onRematch: () => void;
   onReset: () => void;
 }
 
-export function ResultScreen({ state, deck, onRematch, onReset }: ResultScreenProps) {
+export function ResultScreen({ state, deck, characters, onRematch, onReset }: ResultScreenProps) {
   const winner = state.winner;
   if (!winner) return null;
 
@@ -38,9 +39,7 @@ export function ResultScreen({ state, deck, onRematch, onReset }: ResultScreenPr
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {reveal.map((slot) => {
-              const character = deck.characters.find(
-                (candidate) => candidate.id === state.secrets[slot],
-              );
+              const character = characters.find((candidate) => candidate.id === state.secrets[slot]) ?? deck.characters.find((candidate) => candidate.id === state.secrets[slot]);
               return (
                 <div
                   key={slot}
@@ -58,7 +57,7 @@ export function ResultScreen({ state, deck, onRematch, onReset }: ResultScreenPr
                       <img
                         src={deckAssetUrl(deck.id, character.image)}
                         alt={character.name}
-                        className="mx-auto mt-3 h-32 w-32 rounded-2xl object-cover"
+                        className="mx-auto mt-3 h-32 w-32 rounded-2xl bg-night-900/60 object-contain p-2"
                       />
                       <p className="mt-3 font-display text-lg font-bold">{character.name}</p>
                     </>

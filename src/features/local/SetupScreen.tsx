@@ -2,8 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { NeonButton } from '../../components/NeonButton';
 import type { Deck } from '../../game/deckSchema';
-import type { PlayerSlot } from '../../game/engine';
+import { MAX_ACTIVE_CHARACTERS, type PlayerSlot } from '../../game/engine';
 import { deckAssetUrl } from '../../lib/assets';
+import { useCurrentUser } from '../../lib/authStore';
 import { useSettings } from '../../lib/settingsStore';
 
 interface SetupScreenProps {
@@ -15,8 +16,9 @@ interface SetupScreenProps {
 
 export function SetupScreen({ deck, decks, onDeckChange, onStart }: SetupScreenProps) {
   const settings = useSettings();
+  const user = useCurrentUser();
   const [names, setNames] = useState({
-    p1: settings.player1Name,
+    p1: user?.pseudo ?? settings.player1Name,
     p2: settings.player2Name,
   });
 
@@ -115,9 +117,19 @@ export function SetupScreen({ deck, decks, onDeckChange, onStart }: SetupScreenP
                 <p className="text-xs uppercase tracking-widest text-neon-cyan">Mode local</p>
                 <h2 className="mt-1 font-display text-3xl font-bold">{deck.name}</h2>
               </div>
-              <span className="chip">{deck.characters.length} personnages</span>
+              <span className="chip">
+                {deck.characters.length > MAX_ACTIVE_CHARACTERS
+                  ? `${MAX_ACTIVE_CHARACTERS} / ${deck.characters.length} par partie`
+                  : `${deck.characters.length} personnages`}
+              </span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-ink-400">{deck.description}</p>
+            {deck.characters.length > MAX_ACTIVE_CHARACTERS && (
+              <p className="mt-3 rounded-xl border border-neon-cyan/20 bg-neon-cyan/10 px-3 py-2 text-sm text-ink-200">
+                À chaque partie, {MAX_ACTIVE_CHARACTERS} personnages sont tirés au hasard parmi les{' '}
+                {deck.characters.length} du deck.
+              </p>
+            )}
             <ul className="mt-5 grid grid-cols-2 gap-2 text-sm text-ink-300">
               <li className="rounded-xl bg-white/5 px-3 py-2">👥 2 joueurs · 1 écran</li>
               <li className="rounded-xl bg-white/5 px-3 py-2">🔒 Secrets masqués</li>

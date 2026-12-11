@@ -25,9 +25,9 @@ export function DeckCard({ deck }: { deck: Deck }) {
           <Link to={`/local/${deck.id}`} className="btn btn-primary flex-1 whitespace-nowrap">
             Jouer en local
           </Link>
-          <span className="chip opacity-70" title="Le mode en ligne arrive dans une prochaine version">
-            En ligne · bientôt
-          </span>
+          <Link to={`/online/new/${deck.id}`} className="btn btn-ghost flex-1 whitespace-nowrap">
+            Créer une partie en ligne
+          </Link>
         </div>
       </div>
     </article>

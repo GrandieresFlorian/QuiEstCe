@@ -6,3 +6,7 @@ dist-ssr
 Thumbs.db
 coverage
 .vite
+
+.env
+.env.local
+.env.*.local

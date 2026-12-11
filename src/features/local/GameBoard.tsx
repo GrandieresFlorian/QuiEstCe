@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { CharacterCard } from '../../components/CharacterCard';
 import { Modal } from '../../components/Modal';
 import { NeonButton } from '../../components/NeonButton';
-import type { Deck } from '../../game/deckSchema';
+import type { Character, Deck } from '../../game/deckSchema';
 import {
   otherPlayer,
   type GameAction,
@@ -13,13 +13,14 @@ import { groupQuestions, type GeneratedQuestion } from '../../game/questions';
 interface GameBoardProps {
   state: GameState;
   deck: Deck;
+  characters: Character[];
   questions: GeneratedQuestion[];
   dispatch: (action: GameAction) => void;
 }
 
 type Mode = 'eliminate' | 'guess';
 
-export function GameBoard({ state, deck, questions, dispatch }: GameBoardProps) {
+export function GameBoard({ state, deck, characters, questions, dispatch }: GameBoardProps) {
   const [mode, setMode] = useState<Mode>('eliminate');
   const [guessId, setGuessId] = useState<string | null>(null);
 
@@ -33,9 +34,9 @@ export function GameBoard({ state, deck, questions, dispatch }: GameBoardProps) 
     () => new Set(state.eliminated[me]),
     [state.eliminated, me],
   );
-  const remaining = deck.characters.length - myEliminated.size;
+  const remaining = characters.length - myEliminated.size;
   const groups = useMemo(() => groupQuestions(deck, questions), [deck, questions]);
-  const guessCharacter = deck.characters.find((character) => character.id === guessId) ?? null;
+  const guessCharacter = characters.find((character) => character.id === guessId) ?? null;
 
   // Chaque joueur repart en mode « Éliminer » et sans sélection en cours.
   useEffect(() => {
@@ -119,7 +120,7 @@ export function GameBoard({ state, deck, questions, dispatch }: GameBoardProps) 
             </div>
 
             <div className="board-grid" style={{ '--cols': deck.grid.cols } as CSSProperties}>
-              {deck.characters.map((character) => (
+              {characters.map((character) => (
                 <CharacterCard
                   key={character.id}
                   deckId={deck.id}

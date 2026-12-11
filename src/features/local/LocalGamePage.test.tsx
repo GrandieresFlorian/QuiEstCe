@@ -24,7 +24,7 @@ describe('parcours de partie locale', () => {
 
     expect(await screen.findByText('Choisis ton deck')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Pokémon — Kanto/i }));
-    expect(await screen.findByRole('heading', { name: 'Pokémon — Kanto' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Pokémon — Kanto (151)' })).toBeInTheDocument();
   });
   it('joue une partie complète jusqu’à la victoire', async () => {
     renderGame();

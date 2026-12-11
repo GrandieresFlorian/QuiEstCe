@@ -1,4 +1,9 @@
+function isAbsoluteUrl(value: string): boolean {
+  return /^https?:\/\//i.test(value);
+}
+
 export function deckAssetUrl(deckId: string, file: string): string {
+  if (isAbsoluteUrl(file)) return file;
   return `${import.meta.env.BASE_URL}decks/${deckId}/${file}`;
 }
 

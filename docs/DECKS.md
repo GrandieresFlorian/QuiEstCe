@@ -11,6 +11,8 @@ Créer le dossier `public/decks/<deck-id>/` et y placer :
 
 Formats recommandés : **WebP 512×512**, ≤ 120 Ko par image. Les SVG sont acceptés (utilisés par le deck de démo).
 
+Il est aussi possible de référencer une image distante via une URL `https://...` dans le champ `image` (ou `cover`) : utile pour s'appuyer sur une API publique d'images (ex. PokéAPI pour les Pokémon). Dans ce cas, l'image n'est pas vérifiée sur disque par `npm run validate:decks`, mais sa présence/format est validé par le schéma.
+
 ## 2. Créer `src/decks/<deck-id>/deck.json`
 
 ```json

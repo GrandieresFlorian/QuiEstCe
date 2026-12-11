@@ -1,22 +1,64 @@
 {
   "id": "pokemon-gen1",
-  "name": "Pokémon — Kanto",
-  "description": "Trente Pokémon emblématiques de la première génération. Un deck fan non officiel, illustré par des visuels originaux générés pour QuiEstCe.",
+  "name": "Pokémon — Kanto (151)",
+  "description": "Les 151 Pokémon de la première génération. Les visuels sont chargés depuis la PokéAPI (official artwork). Une partie utilise un tirage aléatoire de 50 Pokémon. Deck fan non officiel.",
   "theme": "pokemon",
   "cover": "cover.svg",
-  "grid": { "cols": 6, "rows": 5 },
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
   "attributes": {
     "type": {
       "label": "Type",
       "kind": "enum",
-      "values": ["Plante", "Feu", "Eau", "Électrik", "Normal", "Spectre", "Roche", "Vol", "Glace", "Psy"],
+      "values": [
+        "Plante",
+        "Feu",
+        "Eau",
+        "Électrik",
+        "Normal",
+        "Spectre",
+        "Roche",
+        "Vol",
+        "Glace",
+        "Psy",
+        "Poison",
+        "Sol",
+        "Combat",
+        "Insecte",
+        "Dragon",
+        "Fée",
+        "Acier"
+      ],
       "questionPrefix": "Est-ce que ton Pokémon est de type"
     },
     "taille": {
       "label": "Taille",
       "kind": "enum",
-      "values": ["petit", "moyen", "grand"],
+      "values": [
+        "petit",
+        "moyen",
+        "grand"
+      ],
       "questionPrefix": "Est-ce que ton Pokémon est"
+    },
+    "couleur": {
+      "label": "Couleur",
+      "kind": "enum",
+      "values": [
+        "noir",
+        "bleu",
+        "marron",
+        "gris",
+        "vert",
+        "rose",
+        "violet",
+        "rouge",
+        "blanc",
+        "jaune"
+      ],
+      "questionPrefix": "Est-ce que ton Pokémon est de couleur"
     },
     "legendaire": {
       "label": "Légendaire",
@@ -38,182 +80,1965 @@
     {
       "id": "bulbizarre",
       "name": "Bulbizarre",
-      "image": "bulbizarre.svg",
-      "attributes": { "type": "Plante", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "petit",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
     },
     {
       "id": "herbizarre",
       "name": "Herbizarre",
-      "image": "herbizarre.svg",
-      "attributes": { "type": "Plante", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "petit",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
       "id": "florizarre",
       "name": "Florizarre",
-      "image": "florizarre.svg",
-      "attributes": { "type": "Plante", "taille": "grand", "legendaire": false, "ailes": false, "evolue": true }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "moyen",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
       "id": "salameche",
       "name": "Salamèche",
-      "image": "salameche.svg",
-      "attributes": { "type": "Feu", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "petit",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
     },
     {
       "id": "reptincel",
       "name": "Reptincel",
-      "image": "reptincel.svg",
-      "attributes": { "type": "Feu", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "moyen",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
       "id": "dracaufeu",
       "name": "Dracaufeu",
-      "image": "dracaufeu.svg",
-      "attributes": { "type": "Feu", "taille": "grand", "legendaire": false, "ailes": true, "evolue": true }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "moyen",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
     },
     {
       "id": "carapuce",
       "name": "Carapuce",
-      "image": "carapuce.svg",
-      "attributes": { "type": "Eau", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
     },
     {
       "id": "carabaffe",
       "name": "Carabaffe",
-      "image": "carabaffe.svg",
-      "attributes": { "type": "Eau", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
       "id": "tortank",
       "name": "Tortank",
-      "image": "tortank.svg",
-      "attributes": { "type": "Eau", "taille": "grand", "legendaire": false, "ailes": false, "evolue": true }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
-      "id": "pikachu",
-      "name": "Pikachu",
-      "image": "pikachu.svg",
-      "attributes": { "type": "Électrik", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+      "id": "chenipan",
+      "name": "Chenipan",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "petit",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
     },
     {
-      "id": "raichu",
-      "name": "Raichu",
-      "image": "raichu.svg",
-      "attributes": { "type": "Électrik", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+      "id": "chrysacier",
+      "name": "Chrysacier",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/11.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "petit",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
-      "id": "evoli",
-      "name": "Évoli",
-      "image": "evoli.svg",
-      "attributes": { "type": "Normal", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
+      "id": "papilusion",
+      "name": "Papilusion",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "moyen",
+        "couleur": "blanc",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
     },
     {
-      "id": "aquali",
-      "name": "Aquali",
-      "image": "aquali.svg",
-      "attributes": { "type": "Eau", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+      "id": "aspicot",
+      "name": "Aspicot",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/13.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
     },
     {
-      "id": "voltali",
-      "name": "Voltali",
-      "image": "voltali.svg",
-      "attributes": { "type": "Électrik", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
+      "id": "coconfort",
+      "name": "Coconfort",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/14.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
-      "id": "pyroli",
-      "name": "Pyroli",
-      "image": "pyroli.svg",
-      "attributes": { "type": "Feu", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
-    },
-    {
-      "id": "rondoudou",
-      "name": "Rondoudou",
-      "image": "rondoudou.svg",
-      "attributes": { "type": "Normal", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
-    },
-    {
-      "id": "fantominus",
-      "name": "Fantominus",
-      "image": "fantominus.svg",
-      "attributes": { "type": "Spectre", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
-    },
-    {
-      "id": "spectrum",
-      "name": "Spectrum",
-      "image": "spectrum.svg",
-      "attributes": { "type": "Spectre", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
-    },
-    {
-      "id": "ectoplasma",
-      "name": "Ectoplasma",
-      "image": "ectoplasma.svg",
-      "attributes": { "type": "Spectre", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
-    },
-    {
-      "id": "racaillou",
-      "name": "Racaillou",
-      "image": "racaillou.svg",
-      "attributes": { "type": "Roche", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
-    },
-    {
-      "id": "gravalanch",
-      "name": "Gravalanch",
-      "image": "gravalanch.svg",
-      "attributes": { "type": "Roche", "taille": "moyen", "legendaire": false, "ailes": false, "evolue": true }
-    },
-    {
-      "id": "grolem",
-      "name": "Grolem",
-      "image": "grolem.svg",
-      "attributes": { "type": "Roche", "taille": "grand", "legendaire": false, "ailes": false, "evolue": true }
-    },
-    {
-      "id": "magicarpe",
-      "name": "Magicarpe",
-      "image": "magicarpe.svg",
-      "attributes": { "type": "Eau", "taille": "petit", "legendaire": false, "ailes": false, "evolue": false }
-    },
-    {
-      "id": "leviator",
-      "name": "Léviator",
-      "image": "leviator.svg",
-      "attributes": { "type": "Eau", "taille": "grand", "legendaire": false, "ailes": false, "evolue": true }
+      "id": "dardargnan",
+      "name": "Dardargnan",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/15.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
       "id": "roucool",
       "name": "Roucool",
-      "image": "roucool.svg",
-      "attributes": { "type": "Vol", "taille": "petit", "legendaire": false, "ailes": true, "evolue": false }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/16.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": false
+      }
+    },
+    {
+      "id": "roucoups",
+      "name": "Roucoups",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/17.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
     },
     {
       "id": "roucarnage",
       "name": "Roucarnage",
-      "image": "roucarnage.svg",
-      "attributes": { "type": "Vol", "taille": "grand", "legendaire": false, "ailes": true, "evolue": true }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/18.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
+    },
+    {
+      "id": "rattata",
+      "name": "Rattata",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/19.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "rattatac",
+      "name": "Rattatac",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/20.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "piafabec",
+      "name": "Piafabec",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/21.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": false
+      }
+    },
+    {
+      "id": "rapasdepic",
+      "name": "Rapasdepic",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/22.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
+    },
+    {
+      "id": "abo",
+      "name": "Abo",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/23.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "arbok",
+      "name": "Arbok",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/24.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "grand",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "pikachu",
+      "name": "Pikachu",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "raichu",
+      "name": "Raichu",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "sabelette",
+      "name": "Sabelette",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/27.png",
+      "attributes": {
+        "type": "Sol",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "sablaireau",
+      "name": "Sablaireau",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/28.png",
+      "attributes": {
+        "type": "Sol",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "nidoran-f",
+      "name": "Nidoran♀",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "nidorina",
+      "name": "Nidorina",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/30.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "nidoqueen",
+      "name": "Nidoqueen",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/31.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "moyen",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "nidoran-m",
+      "name": "Nidoran♂",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/32.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "nidorino",
+      "name": "Nidorino",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/33.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "nidoking",
+      "name": "Nidoking",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/34.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "melofee",
+      "name": "Mélofée",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/35.png",
+      "attributes": {
+        "type": "Fée",
+        "taille": "petit",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "melodelfe",
+      "name": "Mélodelfe",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/36.png",
+      "attributes": {
+        "type": "Fée",
+        "taille": "moyen",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "goupix",
+      "name": "Goupix",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/37.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "feunard",
+      "name": "Feunard",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/38.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "moyen",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "rondoudou",
+      "name": "Rondoudou",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "grodoudou",
+      "name": "Grodoudou",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/40.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "nosferapti",
+      "name": "Nosferapti",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/41.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "nosferalto",
+      "name": "Nosferalto",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/42.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
+    },
+    {
+      "id": "mystherbe",
+      "name": "Mystherbe",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/43.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "ortide",
+      "name": "Ortide",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/44.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "rafflesia",
+      "name": "Rafflesia",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/45.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "moyen",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "paras",
+      "name": "Paras",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/46.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "petit",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "parasect",
+      "name": "Parasect",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/47.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "petit",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "mimitoss",
+      "name": "Mimitoss",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/48.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "aeromite",
+      "name": "Aéromite",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/49.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "taupiqueur",
+      "name": "Taupiqueur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/50.png",
+      "attributes": {
+        "type": "Sol",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "triopikeur",
+      "name": "Triopikeur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/51.png",
+      "attributes": {
+        "type": "Sol",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "miaouss",
+      "name": "Miaouss",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/52.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "persian",
+      "name": "Persian",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/53.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "psykokwak",
+      "name": "Psykokwak",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/54.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "akwakwak",
+      "name": "Akwakwak",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/55.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "ferosinge",
+      "name": "Férosinge",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/56.png",
+      "attributes": {
+        "type": "Combat",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "colossinge",
+      "name": "Colossinge",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png",
+      "attributes": {
+        "type": "Combat",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "caninos",
+      "name": "Caninos",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/58.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "arcanin",
+      "name": "Arcanin",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "ptitard",
+      "name": "Ptitard",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/60.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "tetarte",
+      "name": "Têtarte",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/61.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "tartard",
+      "name": "Tartard",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/62.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "abra",
+      "name": "Abra",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/63.png",
+      "attributes": {
+        "type": "Psy",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "kadabra",
+      "name": "Kadabra",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/64.png",
+      "attributes": {
+        "type": "Psy",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "alakazam",
+      "name": "Alakazam",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png",
+      "attributes": {
+        "type": "Psy",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "machoc",
+      "name": "Machoc",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/66.png",
+      "attributes": {
+        "type": "Combat",
+        "taille": "petit",
+        "couleur": "gris",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "machopeur",
+      "name": "Machopeur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/67.png",
+      "attributes": {
+        "type": "Combat",
+        "taille": "moyen",
+        "couleur": "gris",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "mackogneur",
+      "name": "Mackogneur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/68.png",
+      "attributes": {
+        "type": "Combat",
+        "taille": "moyen",
+        "couleur": "gris",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "chetiflor",
+      "name": "Chétiflor",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/69.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "petit",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "boustiflor",
+      "name": "Boustiflor",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/70.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "petit",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "empiflor",
+      "name": "Empiflor",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/71.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "moyen",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "tentacool",
+      "name": "Tentacool",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/72.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "tentacruel",
+      "name": "Tentacruel",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/73.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "racaillou",
+      "name": "Racaillou",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/74.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "gravalanch",
+      "name": "Gravalanch",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/75.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "grolem",
+      "name": "Grolem",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/76.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "ponyta",
+      "name": "Ponyta",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/77.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "galopa",
+      "name": "Galopa",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/78.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "moyen",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "ramoloss",
+      "name": "Ramoloss",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/79.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "flagadoss",
+      "name": "Flagadoss",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/80.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "magneti",
+      "name": "Magnéti",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/81.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "petit",
+        "couleur": "gris",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "magneton",
+      "name": "Magnéton",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/82.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "petit",
+        "couleur": "gris",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "canarticho",
+      "name": "Canarticho",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/83.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": false
+      }
+    },
+    {
+      "id": "doduo",
+      "name": "Doduo",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/84.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": false
+      }
+    },
+    {
+      "id": "dodrio",
+      "name": "Dodrio",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/85.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
+    },
+    {
+      "id": "otaria",
+      "name": "Otaria",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/86.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "blanc",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "lamantine",
+      "name": "Lamantine",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/87.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "blanc",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "tadmorv",
+      "name": "Tadmorv",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/88.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "grotadmorv",
+      "name": "Grotadmorv",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/89.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "kokiyas",
+      "name": "Kokiyas",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/90.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "crustabri",
+      "name": "Crustabri",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/91.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "fantominus",
+      "name": "Fantominus",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png",
+      "attributes": {
+        "type": "Spectre",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "spectrum",
+      "name": "Spectrum",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png",
+      "attributes": {
+        "type": "Spectre",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "ectoplasma",
+      "name": "Ectoplasma",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png",
+      "attributes": {
+        "type": "Spectre",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "onix",
+      "name": "Onix",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/95.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "grand",
+        "couleur": "gris",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "soporifik",
+      "name": "Soporifik",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/96.png",
+      "attributes": {
+        "type": "Psy",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "hypnomade",
+      "name": "Hypnomade",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/97.png",
+      "attributes": {
+        "type": "Psy",
+        "taille": "moyen",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "krabby",
+      "name": "Krabby",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/98.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "krabboss",
+      "name": "Krabboss",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/99.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "voltorbe",
+      "name": "Voltorbe",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/100.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "petit",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "electrode",
+      "name": "Électrode",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/101.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "moyen",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "noeunoeuf",
+      "name": "Noeunoeuf",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/102.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "petit",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "noadkoko",
+      "name": "Noadkoko",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/103.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "moyen",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "osselait",
+      "name": "Osselait",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/104.png",
+      "attributes": {
+        "type": "Sol",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "ossatueur",
+      "name": "Ossatueur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/105.png",
+      "attributes": {
+        "type": "Sol",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "kicklee",
+      "name": "Kicklee",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/106.png",
+      "attributes": {
+        "type": "Combat",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "tygnon",
+      "name": "Tygnon",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/107.png",
+      "attributes": {
+        "type": "Combat",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "excelangue",
+      "name": "Excelangue",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/108.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "moyen",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "smogo",
+      "name": "Smogo",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/109.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "smogogo",
+      "name": "Smogogo",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/110.png",
+      "attributes": {
+        "type": "Poison",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "rhinocorne",
+      "name": "Rhinocorne",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/111.png",
+      "attributes": {
+        "type": "Sol",
+        "taille": "petit",
+        "couleur": "gris",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "rhinoferos",
+      "name": "Rhinoféros",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/112.png",
+      "attributes": {
+        "type": "Sol",
+        "taille": "moyen",
+        "couleur": "gris",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "leveinard",
+      "name": "Leveinard",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/113.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "moyen",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "saquedeneu",
+      "name": "Saquedeneu",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/114.png",
+      "attributes": {
+        "type": "Plante",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "kangourex",
+      "name": "Kangourex",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/115.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "grand",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "hypotrempe",
+      "name": "Hypotrempe",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/116.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "hypocean",
+      "name": "Hypocéan",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/117.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "poissirene",
+      "name": "Poissirène",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/118.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "poissoroy",
+      "name": "Poissoroy",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/119.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "stari",
+      "name": "Stari",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/120.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "staross",
+      "name": "Staross",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/121.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "m-mime",
+      "name": "M. Mime",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/122.png",
+      "attributes": {
+        "type": "Psy",
+        "taille": "moyen",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "insecateur",
+      "name": "Insécateur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/123.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "moyen",
+        "couleur": "vert",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": false
+      }
+    },
+    {
+      "id": "lippoutou",
+      "name": "Lippoutou",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/124.png",
+      "attributes": {
+        "type": "Glace",
+        "taille": "moyen",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "elektek",
+      "name": "Élektek",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "moyen",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "magmar",
+      "name": "Magmar",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/126.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "moyen",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "scarabrute",
+      "name": "Scarabrute",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/127.png",
+      "attributes": {
+        "type": "Insecte",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "tauros",
+      "name": "Tauros",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/128.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "magicarpe",
+      "name": "Magicarpe",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/129.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "leviator",
+      "name": "Léviator",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "grand",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
+    },
+    {
+      "id": "lokhlass",
+      "name": "Lokhlass",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/131.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "grand",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "metamorph",
+      "name": "Métamorph",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "evoli",
+      "name": "Évoli",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "aquali",
+      "name": "Aquali",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/134.png",
+      "attributes": {
+        "type": "Eau",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "voltali",
+      "name": "Voltali",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "petit",
+        "couleur": "jaune",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "pyroli",
+      "name": "Pyroli",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "petit",
+        "couleur": "rouge",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "porygon",
+      "name": "Porygon",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/137.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "petit",
+        "couleur": "rose",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "amonita",
+      "name": "Amonita",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/138.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "amonistar",
+      "name": "Amonistar",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/139.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "petit",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "kabuto",
+      "name": "Kabuto",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/140.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "petit",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "kabutops",
+      "name": "Kabutops",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/141.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "moyen",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "ptera",
+      "name": "Ptéra",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/142.png",
+      "attributes": {
+        "type": "Roche",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": false
+      }
+    },
+    {
+      "id": "ronflex",
+      "name": "Ronflex",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
+      "attributes": {
+        "type": "Normal",
+        "taille": "grand",
+        "couleur": "noir",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
     },
     {
       "id": "artikodin",
       "name": "Artikodin",
-      "image": "artikodin.svg",
-      "attributes": { "type": "Glace", "taille": "grand", "legendaire": true, "ailes": true, "evolue": false }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/144.png",
+      "attributes": {
+        "type": "Glace",
+        "taille": "moyen",
+        "couleur": "bleu",
+        "legendaire": true,
+        "ailes": true,
+        "evolue": false
+      }
     },
     {
       "id": "electhor",
       "name": "Électhor",
-      "image": "electhor.svg",
-      "attributes": { "type": "Électrik", "taille": "grand", "legendaire": true, "ailes": true, "evolue": false }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png",
+      "attributes": {
+        "type": "Électrik",
+        "taille": "moyen",
+        "couleur": "jaune",
+        "legendaire": true,
+        "ailes": true,
+        "evolue": false
+      }
     },
     {
       "id": "sulfura",
       "name": "Sulfura",
-      "image": "sulfura.svg",
-      "attributes": { "type": "Feu", "taille": "grand", "legendaire": true, "ailes": true, "evolue": false }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/146.png",
+      "attributes": {
+        "type": "Feu",
+        "taille": "moyen",
+        "couleur": "jaune",
+        "legendaire": true,
+        "ailes": true,
+        "evolue": false
+      }
+    },
+    {
+      "id": "minidraco",
+      "name": "Minidraco",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/147.png",
+      "attributes": {
+        "type": "Dragon",
+        "taille": "moyen",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "draco",
+      "name": "Draco",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/148.png",
+      "attributes": {
+        "type": "Dragon",
+        "taille": "grand",
+        "couleur": "bleu",
+        "legendaire": false,
+        "ailes": false,
+        "evolue": true
+      }
+    },
+    {
+      "id": "dracolosse",
+      "name": "Dracolosse",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png",
+      "attributes": {
+        "type": "Dragon",
+        "taille": "grand",
+        "couleur": "marron",
+        "legendaire": false,
+        "ailes": true,
+        "evolue": true
+      }
     },
     {
       "id": "mewtwo",
       "name": "Mewtwo",
-      "image": "mewtwo.svg",
-      "attributes": { "type": "Psy", "taille": "grand", "legendaire": true, "ailes": false, "evolue": false }
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
+      "attributes": {
+        "type": "Psy",
+        "taille": "moyen",
+        "couleur": "violet",
+        "legendaire": true,
+        "ailes": false,
+        "evolue": false
+      }
+    },
+    {
+      "id": "mew",
+      "name": "Mew",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png",
+      "attributes": {
+        "type": "Psy",
+        "taille": "petit",
+        "couleur": "rose",
+        "legendaire": true,
+        "ailes": false,
+        "evolue": false
+      }
     }
   ]
 }

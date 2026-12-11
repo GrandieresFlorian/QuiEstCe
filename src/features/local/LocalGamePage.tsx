@@ -1,4 +1,4 @@
-import { useMemo, useReducer } from 'react';
+import { useEffect, useMemo, useReducer, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Logo } from '../../components/Logo';
@@ -6,11 +6,15 @@ import { decks, getDeckById } from '../../decks';
 import type { Deck } from '../../game/deckSchema';
 import {
   createInitialState,
+  MAX_ACTIVE_CHARACTERS,
+  pickActiveCharacterIds,
   reduceGame,
+  resolveActiveCharacters,
   type GameAction,
   type GameState,
 } from '../../game/engine';
 import { generateQuestions } from '../../game/questions';
+import { useAuth, useCurrentUser } from '../../lib/authStore';
 import { GameBoard } from './GameBoard';
 import { HandoffScreen } from './HandoffScreen';
 import { ResultScreen } from './ResultScreen';
@@ -33,7 +37,36 @@ function LocalGame({ deck }: { deck: Deck }) {
     deck,
     createInitialState,
   );
+  const activeCharacters = useMemo(
+    () => resolveActiveCharacters(deck, state.activeCharacterIds),
+    [deck, state.activeCharacterIds],
+  );
   const questions = useMemo(() => generateQuestions(deck), [deck]);
+  const isSampled = deck.characters.length > MAX_ACTIVE_CHARACTERS;
+  const currentUser = useCurrentUser();
+  const recordGameResult = useAuth((s) => s.recordGameResult);
+  const recordedResultRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (state.phase !== 'finished' || !state.winner) {
+      recordedResultRef.current = null;
+      return;
+    }
+    if (!currentUser) return;
+    const key = `${deck.id}:${state.log.length}:${state.winner}:${state.finishReason ?? ''}`;
+    if (recordedResultRef.current === key) return;
+    recordedResultRef.current = key;
+
+    // On crédite les stats si le pseudo du compte correspond au joueur gagnant ou perdant.
+    const winnerName = state.names[state.winner].trim().toLowerCase();
+    const accountName = currentUser.pseudo.trim().toLowerCase();
+    if (winnerName === accountName) {
+      recordGameResult('win');
+    } else {
+      const loser = state.winner === 'p1' ? state.names.p2 : state.names.p1;
+      if (loser.trim().toLowerCase() === accountName) recordGameResult('loss');
+    }
+  }, [state.phase, state.winner, state.finishReason, state.log.length, state.names, currentUser, deck.id, recordGameResult]);
 
   const screenKey =
     state.phase === 'handoff'
@@ -63,7 +96,10 @@ function LocalGame({ deck }: { deck: Deck }) {
           </div>
           <div className="flex items-center gap-2">
             <span className="chip">Mode local</span>
-            <span className="chip">{deck.characters.length} persos</span>
+            <span className="chip">
+              {activeCharacters.length} persos
+              {isSampled ? ` / ${deck.characters.length}` : ''}
+            </span>
           </div>
         </div>
       </header>
@@ -82,12 +118,19 @@ function LocalGame({ deck }: { deck: Deck }) {
                 deck={deck}
                 decks={decks}
                 onDeckChange={(nextDeckId) => navigate(`/local/${nextDeckId}`)}
-                onStart={(names) => dispatch({ type: 'START', names })}
+                onStart={(names) =>
+                  dispatch({
+                    type: 'START',
+                    names,
+                    activeCharacterIds: pickActiveCharacterIds(deck),
+                  })
+                }
               />
             )}
             {state.phase === 'pick' && (
               <SecretPicker
                 deck={deck}
+                characters={activeCharacters}
                 playerName={state.names[state.current]}
                 playerLabel={state.current === 'p1' ? 'Joueur 1' : 'Joueur 2'}
                 onConfirm={(characterId) => dispatch({ type: 'PICK_SECRET', characterId })}
@@ -101,13 +144,22 @@ function LocalGame({ deck }: { deck: Deck }) {
               />
             )}
             {state.phase === 'turn' && (
-              <GameBoard state={state} deck={deck} questions={questions} dispatch={dispatch} />
+              <GameBoard
+                state={state}
+                deck={deck}
+                characters={activeCharacters}
+                questions={questions}
+                dispatch={dispatch}
+              />
             )}
             {state.phase === 'finished' && (
               <ResultScreen
                 state={state}
                 deck={deck}
-                onRematch={() => dispatch({ type: 'REMATCH' })}
+                characters={activeCharacters}
+                onRematch={() =>
+                  dispatch({ type: 'REMATCH', activeCharacterIds: pickActiveCharacterIds(deck) })
+                }
                 onReset={() => dispatch({ type: 'RESET' })}
               />
             )}

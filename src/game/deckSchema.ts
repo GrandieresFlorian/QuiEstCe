@@ -47,8 +47,8 @@ const deckSchema = z
     theme: z.string().min(1),
     cover: z.string().min(1),
     grid: z.object({
-      cols: z.number().int().min(2).max(8),
-      rows: z.number().int().min(2).max(8),
+      cols: z.number().int().min(2).max(10),
+      rows: z.number().int().min(2).max(10),
     }),
     attributes: z.record(z.string(), attributeSchema),
     characters: z.array(characterSchema).min(4),
@@ -56,11 +56,16 @@ const deckSchema = z
     questions: z.array(questionSchema).optional(),
   })
   .superRefine((deck, ctx) => {
-    const expected = deck.grid.cols * deck.grid.rows;
-    if (expected !== deck.characters.length) {
+    const gridSize = deck.grid.cols * deck.grid.rows;
+    const expected =
+      deck.characters.length > 50 && gridSize === 50 ? 50 : deck.characters.length;
+    if (gridSize !== expected) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: `La grille ${deck.grid.cols}×${deck.grid.rows} attend ${expected} personnages, mais ${deck.characters.length} sont fournis.`,
+        message:
+          deck.characters.length > 50
+            ? `Pour un deck de plus de 50 personnages, la grille doit faire 50 cases (ex. 10×5) pour le tirage aléatoire. Grille actuelle : ${deck.grid.cols}×${deck.grid.rows} (${gridSize}).`
+            : `La grille ${deck.grid.cols}×${deck.grid.rows} attend ${gridSize} personnages, mais ${deck.characters.length} sont fournis.`,
         path: ['grid'],
       });
     }

@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { decks } from '../../decks';
 import { DeckCard } from '../../components/DeckCard';
@@ -29,6 +30,14 @@ const steps = [
 export default function HomePage() {
   const firstDeck = decks[0];
   const totalCharacters = decks.reduce((sum, deck) => sum + deck.characters.length, 0);
+  const navigate = useNavigate();
+  const [joinCode, setJoinCode] = useState('');
+
+  function handleJoin(e: FormEvent) {
+    e.preventDefault();
+    const code = joinCode.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length >= 4) navigate(`/online/${code}`);
+  }
 
   return (
     <>
@@ -37,7 +46,7 @@ export default function HomePage() {
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24">
           <div>
             <span className="chip border-neon-cyan/30 bg-neon-cyan/10 text-neon-cyan">
-              ✦ Démo jouable · mode local
+              ✦ Jouable en local & en ligne
             </span>
             <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
               Devine qui se cache derrière le <span className="text-gradient">plateau</span>.
@@ -49,13 +58,32 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               {firstDeck && (
                 <Link to={`/local/${firstDeck.id}`} className="btn btn-primary">
-                  Jouer maintenant
+                  Jouer en local
+                </Link>
+              )}
+              {firstDeck && (
+                <Link to={`/online/new/${firstDeck.id}`} className="btn btn-ghost">
+                  Créer une partie en ligne
                 </Link>
               )}
               <Link to="/regles" className="btn btn-ghost">
                 Comment jouer
               </Link>
             </div>
+            <form onSubmit={handleJoin} className="mt-5 flex max-w-md flex-wrap gap-2">
+              <label className="sr-only" htmlFor="join-code">Code de salon</label>
+              <input
+                id="join-code"
+                value={joinCode}
+                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                placeholder="Code salon (ex: ABC12)"
+                maxLength={8}
+                className="min-w-0 flex-1 rounded-xl border border-white/10 bg-night-950/60 px-4 py-3 text-sm text-ink-100 outline-none transition focus:border-neon-cyan/60"
+              />
+              <button type="submit" className="btn btn-subtle whitespace-nowrap" disabled={joinCode.trim().length < 4}>
+                Rejoindre
+              </button>
+            </form>
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-3">
               {[
                 { label: 'Decks', value: String(decks.length) },
@@ -146,23 +174,26 @@ export default function HomePage() {
               aria-hidden
             />
             <div className="relative max-w-2xl">
-              <span className="chip">Prochaine étape</span>
-              <h2 className="mt-4 font-display text-3xl font-bold">Le mode en ligne arrive</h2>
+              <span className="chip border-neon-cyan/30 bg-neon-cyan/10 text-neon-cyan">Mode en ligne</span>
+              <h2 className="mt-4 font-display text-3xl font-bold">Joue à distance avec un code</h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-400 sm:text-base">
-                Salons privés par code, synchronisation temps réel et revanche instantanée. Le
-                moteur de jeu et le deck sont déjà prêts : il ne manque plus que la connexion.
+                Crée un salon privé, partage le code à ton adversaire, puis jouez en temps réel.
+                Le mode en ligne utilise Firebase (voir la configuration du projet).
               </p>
-              <div className="mt-6 flex flex-wrap gap-2 font-mono text-sm">
-                {['ABC12', 'XYZ89', 'QWE45'].map((code) => (
-                  <span
-                    key={code}
-                    className="rounded-xl border border-white/10 bg-night-950/60 px-3 py-2 tracking-[0.2em] text-ink-300"
-                  >
-                    {code}
-                  </span>
-                ))}
-                <span className="rounded-xl px-3 py-2 text-ink-400">bientôt…</span>
-              </div>
+              <form onSubmit={handleJoin} className="mt-6 flex max-w-md flex-wrap gap-2">
+                <label className="sr-only" htmlFor="join-code-bottom">Code de salon</label>
+                <input
+                  id="join-code-bottom"
+                  value={joinCode}
+                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                  placeholder="Code salon (ex: ABC12)"
+                  maxLength={8}
+                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-night-950/60 px-4 py-3 text-sm text-ink-100 outline-none transition focus:border-neon-cyan/60"
+                />
+                <button type="submit" className="btn btn-primary whitespace-nowrap" disabled={joinCode.trim().length < 4}>
+                  Rejoindre
+                </button>
+              </form>
             </div>
           </div>
         </section>

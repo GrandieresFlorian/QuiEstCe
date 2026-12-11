@@ -1,4 +1,4 @@
-import type { Deck } from './deckSchema';
+import type { Character, Deck } from './deckSchema';
 import {
   charactersEliminatedForAnswer,
   type GeneratedQuestion,
@@ -8,6 +8,8 @@ import {
 export type PlayerSlot = 'p1' | 'p2';
 export type GamePhase = 'setup' | 'pick' | 'handoff' | 'turn' | 'finished';
 export type FinishReason = 'correct-guess' | 'wrong-guess';
+
+export const MAX_ACTIVE_CHARACTERS = 50;
 
 export interface QuestionLogEntry {
   id: string;
@@ -30,10 +32,12 @@ export interface GameState {
   log: QuestionLogEntry[];
   winner: PlayerSlot | null;
   finishReason: FinishReason | null;
+  /** Personnages actifs pour la partie (tirage aléatoire si deck > 50). */
+  activeCharacterIds: string[];
 }
 
 export type GameAction =
-  | { type: 'START'; names: Record<PlayerSlot, string> }
+  | { type: 'START'; names: Record<PlayerSlot, string>; activeCharacterIds?: string[] }
   | { type: 'PICK_SECRET'; characterId: string }
   | { type: 'CONFIRM_HANDOFF' }
   | { type: 'ASK_QUESTION'; question: GeneratedQuestion }
@@ -41,7 +45,7 @@ export type GameAction =
   | { type: 'ANSWER_QUESTION'; answer: QuestionAnswer }
   | { type: 'TOGGLE_ELIMINATE'; characterId: string }
   | { type: 'GUESS'; characterId: string }
-  | { type: 'REMATCH' }
+  | { type: 'REMATCH'; activeCharacterIds?: string[] }
   | { type: 'RESET' };
 
 export const otherPlayer = (player: PlayerSlot): PlayerSlot =>
@@ -50,6 +54,37 @@ export const otherPlayer = (player: PlayerSlot): PlayerSlot =>
 function sanitizeName(name: string | undefined, fallback: string): string {
   const trimmed = (name ?? '').trim().slice(0, 16);
   return trimmed.length >= 2 ? trimmed : fallback;
+}
+
+function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function pickActiveCharacterIds(deck: Deck, max = MAX_ACTIVE_CHARACTERS): string[] {
+  if (deck.characters.length <= max) return deck.characters.map((character) => character.id);
+  return shuffle(deck.characters)
+    .slice(0, max)
+    .map((character) => character.id);
+}
+
+export function resolveActiveCharacters(deck: Deck, activeCharacterIds: string[]): Character[] {
+  if (activeCharacterIds.length === 0) return deck.characters;
+  const byId = new Map(deck.characters.map((character) => [character.id, character] as const));
+  const resolved = activeCharacterIds
+    .map((id) => byId.get(id))
+    .filter((character): character is Character => Boolean(character));
+  return resolved.length > 0 ? resolved : deck.characters;
+}
+
+function hasCharacter(state: GameState, deck: Deck, characterId: string): boolean {
+  return resolveActiveCharacters(deck, state.activeCharacterIds).some(
+    (character) => character.id === characterId,
+  );
 }
 
 function withEliminated(
@@ -76,6 +111,7 @@ export function createInitialState(deck: Deck): GameState {
     log: [],
     winner: null,
     finishReason: null,
+    activeCharacterIds: deck.characters.map((character) => character.id),
   };
 }
 
@@ -99,12 +135,16 @@ export function reduceGame(state: GameState, action: GameAction, deck: Deck): Ga
         pendingQuestion: null,
         handoffTo: null,
         handoffNext: null,
+        activeCharacterIds:
+          action.activeCharacterIds && action.activeCharacterIds.length > 0
+            ? action.activeCharacterIds
+            : pickActiveCharacterIds(deck),
       };
     }
 
     case 'PICK_SECRET': {
       if (state.phase !== 'pick') return state;
-      if (!deck.characters.some((character) => character.id === action.characterId)) {
+      if (!hasCharacter(state, deck, action.characterId)) {
         return state;
       }
       const secrets: GameState['secrets'] = {
@@ -147,7 +187,7 @@ export function reduceGame(state: GameState, action: GameAction, deck: Deck): Ga
 
     case 'TOGGLE_ELIMINATE': {
       if (state.phase !== 'turn') return state;
-      if (!deck.characters.some((character) => character.id === action.characterId)) {
+      if (!hasCharacter(state, deck, action.characterId)) {
         return state;
       }
       const currentIds = state.eliminated[state.current];
@@ -170,10 +210,12 @@ export function reduceGame(state: GameState, action: GameAction, deck: Deck): Ga
     case 'ANSWER_QUESTION': {
       if (state.phase !== 'turn' || !state.pendingQuestion) return state;
       const question = state.pendingQuestion;
+      const activeCharacters = resolveActiveCharacters(deck, state.activeCharacterIds);
       const newlyEliminated = charactersEliminatedForAnswer(
         deck,
         question,
         action.answer,
+        activeCharacters,
       );
       const merged = Array.from(
         new Set([...state.eliminated[state.current], ...newlyEliminated]),
@@ -199,7 +241,7 @@ export function reduceGame(state: GameState, action: GameAction, deck: Deck): Ga
       const opponent = otherPlayer(state.current);
       const secret = state.secrets[opponent];
       if (!secret) return state;
-      if (!deck.characters.some((character) => character.id === action.characterId)) {
+      if (!hasCharacter(state, deck, action.characterId)) {
         return state;
       }
       const correct = secret === action.characterId;
@@ -226,6 +268,10 @@ export function reduceGame(state: GameState, action: GameAction, deck: Deck): Ga
         finishReason: null,
         handoffTo: null,
         handoffNext: null,
+        activeCharacterIds:
+          action.activeCharacterIds && action.activeCharacterIds.length > 0
+            ? action.activeCharacterIds
+            : pickActiveCharacterIds(deck),
       };
     }
 

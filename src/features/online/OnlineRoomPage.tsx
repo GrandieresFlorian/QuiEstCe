@@ -1,0 +1,707 @@
+import { useEffect, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { getDeckById } from '../../decks';
+import { CharacterCard } from '../../components/CharacterCard';
+import { Logo } from '../../components/Logo';
+import { Modal } from '../../components/Modal';
+import { NeonButton } from '../../components/NeonButton';
+import { useCurrentUser } from '../../lib/authStore';
+import {
+  answerQuestion,
+  askQuestion,
+  cancelQuestion,
+  ensureSignedIn,
+  isOnlineAvailable,
+  joinRoom,
+  pickSecret,
+  requestRematch,
+  resolvePendingGuessIfNeeded,
+  setReady,
+  startGame,
+  submitGuess,
+  subscribePrivate,
+  subscribeRoom,
+  toggleEliminate,
+  type OnlineRoom,
+  type PrivateState,
+} from '../../lib/online';
+import { generateQuestions, groupQuestions, type GeneratedQuestion, type QuestionAnswer } from '../../game/questions';
+import type { Character, Deck } from '../../game/deckSchema';
+
+export default function OnlineRoomPage() {
+  const { code: codeParam } = useParams<{ code: string }>();
+  const code = (codeParam ?? '').toUpperCase();
+  const user = useCurrentUser();
+  const location = useLocation();
+  const [uid, setUid] = useState<string | null>((location.state as { uid?: string } | null)?.uid ?? null);
+  const [room, setRoom] = useState<OnlineRoom | null | undefined>(undefined);
+  const [priv, setPriv] = useState<PrivateState>({ secret: null, eliminated: [] });
+  const [joinName, setJoinName] = useState(user?.pseudo ?? '');
+  const [joinError, setJoinError] = useState<string | null>(null);
+  const [joining, setJoining] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (uid) return;
+    void ensureSignedIn().then((id) => {
+      if (id) setUid(id);
+    });
+  }, [uid]);
+
+  useEffect(() => {
+    if (!code) return;
+    return subscribeRoom(code, (r) => setRoom(r));
+  }, [code]);
+
+  useEffect(() => {
+    if (!code || !uid) return;
+    return subscribePrivate(code, uid, setPriv);
+  }, [code, uid]);
+
+  // Résoudre la devinette côté propriétaire du secret (le secret reste privé).
+  useEffect(() => {
+    if (!room || !uid || !room.pendingGuess) return;
+    if (room.pendingGuess.targetUid === uid && priv.secret) {
+      void resolvePendingGuessIfNeeded(code, uid, priv.secret);
+    }
+  }, [room, uid, code, priv.secret]);
+
+  const deck = room ? getDeckById(room.deckId) : undefined;
+  const activeCharacters = useMemo(() => {
+    if (!deck || !room) return [];
+    if (!room.activeCharacterIds || room.activeCharacterIds.length === 0) return deck.characters;
+    const byId = new Map(deck.characters.map((c) => [c.id, c] as const));
+    return room.activeCharacterIds
+      .map((id) => byId.get(id))
+      .filter((c): c is Character => Boolean(c));
+  }, [deck, room]);
+
+  const isMember = Boolean(uid && room && room.players[uid]);
+  const isHost = Boolean(uid && room && room.hostUid === uid);
+  const opponentUid = room && uid ? (room.hostUid === uid ? room.guestUid : room.hostUid) : null;
+  const me = uid && room ? room.players[uid] : undefined;
+  const opponent = opponentUid && room ? room.players[opponentUid] : undefined;
+
+  async function handleJoin(e: FormEvent) {
+    e.preventDefault();
+    setJoining(true);
+    setJoinError(null);
+    const res = await joinRoom(code, joinName || user?.pseudo || 'Invité');
+    setJoining(false);
+    if (res.ok) setUid(res.uid);
+    else setJoinError(res.error);
+  }
+
+  async function handleCopy() {
+    const url = `${window.location.origin}${window.location.pathname}#/online/${code}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // ignore
+    }
+  }
+
+  if (!isOnlineAvailable()) {
+    return (
+      <Shell>
+        <div className="glass mx-auto max-w-lg p-8 text-center">
+          <p className="text-4xl">⚠️</p>
+          <h1 className="mt-4 font-display text-2xl font-bold">Mode en ligne indisponible</h1>
+          <p className="mt-2 text-sm text-ink-400">Firebase n'est pas configuré sur cette build.</p>
+          <Link to="/" className="btn btn-primary mt-6">Retour</Link>
+        </div>
+      </Shell>
+    );
+  }
+
+  // room === undefined => chargement initial
+  if (room === undefined) {
+    return (
+      <Shell>
+        <div className="glass mx-auto max-w-lg p-8 text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-neon-cyan border-t-transparent" />
+          <p className="mt-4 text-ink-300">Connexion au salon {code}…</p>
+        </div>
+      </Shell>
+    );
+  }
+
+  // room === null => pas trouvé / pas encore créé => proposer de rejoindre
+  if (room === null || !isMember) {
+    return (
+      <Shell>
+        <div className="glass mx-auto max-w-lg p-8">
+          <p className="text-xs uppercase tracking-[0.3em] text-neon-cyan">Salon en ligne</p>
+          <h1 className="mt-2 font-display text-2xl font-bold">Rejoindre la partie</h1>
+          <p className="mt-2 text-sm text-ink-400">
+            Code : <span className="font-mono text-neon-cyan">{code}</span>
+            {room?.deckId ? <> · Deck : <span className="text-ink-100">{getDeckById(room.deckId)?.name ?? room.deckId}</span></> : null}
+          </p>
+          {room === null && (
+            <p className="mt-2 text-xs text-ink-400">Si tu es l'hôte, le salon peut mettre un instant à apparaître. Sinon vérifie le code.</p>
+          )}
+          <form onSubmit={handleJoin} className="mt-6 space-y-4">
+            <label className="block text-sm font-medium text-ink-300">
+              Ton pseudo
+              <input
+                className="mt-1 w-full rounded-xl border border-white/10 bg-night-950/60 px-4 py-3 text-ink-100 outline-none transition focus:border-neon-cyan/60"
+                value={joinName}
+                onChange={(e) => setJoinName(e.target.value)}
+                maxLength={16}
+                placeholder="Ton pseudo"
+              />
+            </label>
+            {joinError && <p className="text-sm text-rose-300">{joinError}</p>}
+            <NeonButton type="submit" className="w-full" disabled={joining || joinName.trim().length < 2}>
+              {joining ? 'Connexion…' : 'Rejoindre'}
+            </NeonButton>
+          </form>
+        </div>
+      </Shell>
+    );
+  }
+
+  if (!deck) {
+    return (
+      <Shell>
+        <div className="glass mx-auto max-w-lg p-8 text-center">
+          <h1 className="font-display text-2xl font-bold">Deck introuvable</h1>
+          <p className="mt-2 text-sm text-ink-400">Le deck de ce salon n'est pas disponible sur ce client.</p>
+          <Link to="/" className="btn btn-primary mt-6">Retour</Link>
+        </div>
+      </Shell>
+    );
+  }
+
+  return (
+    <div className="min-h-dvh">
+      <header className="sticky top-0 z-30 border-b border-white/5 bg-night-950/75 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            <Link to="/" className="btn btn-subtle px-2" aria-label="Retour">←</Link>
+            <Logo />
+            <span className="hidden h-5 w-px bg-white/10 sm:block" aria-hidden />
+            <div className="hidden sm:block">
+              <p className="text-[10px] uppercase tracking-widest text-ink-400">En ligne</p>
+              <p className="text-sm font-semibold">{deck.name}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="chip font-mono tracking-widest">{code}</span>
+            <span className="chip">{activeCharacters.length} persos</span>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+        {room.status === 'lobby' && (
+          <Lobby
+            room={room}
+            deck={deck}
+            isHost={isHost}
+            uid={uid!}
+            copied={copied}
+            onCopy={handleCopy}
+            onReady={() => void setReady(code, uid!, !me?.ready)}
+            onStart={() => void startGame(code, deck)}
+          />
+        )}
+        {room.status === 'picking' && (
+          <PickSecret
+            deck={deck}
+            characters={activeCharacters}
+            meName={me?.name ?? 'Moi'}
+            hasSecret={Boolean(me?.hasSecret)}
+            opponentName={opponent?.name ?? 'Adversaire'}
+            opponentHasSecret={Boolean(opponent?.hasSecret)}
+            onPick={(id) => void pickSecret(code, uid!, id)}
+          />
+        )}
+        {room.status === 'playing' && (
+          <OnlineBoard
+            room={room}
+            deck={deck}
+            characters={activeCharacters}
+            uid={uid!}
+            priv={priv}
+            onToggle={(id) => void toggleEliminate(code, uid!, id)}
+            onAsk={(q) => void askQuestion(code, uid!, q)}
+            onCancel={() => void cancelQuestion(code)}
+            onAnswer={(a) => void answerQuestion(code, uid!, a, deck)}
+            onGuess={(characterId) => {
+              if (opponentUid) void submitGuess(code, uid!, characterId, opponentUid);
+            }}
+          />
+        )}
+        {room.status === 'finished' && (
+          <OnlineResult
+            room={room}
+            deck={deck}
+            uid={uid!}
+            onRematch={() => void requestRematch(code, uid!, deck)}
+          />
+        )}
+      </main>
+    </div>
+  );
+}
+
+function Shell({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-dvh">
+      <header className="sticky top-0 z-30 border-b border-white/5 bg-night-950/75 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
+          <Link to="/" className="btn btn-subtle px-2" aria-label="Retour">←</Link>
+          <Logo />
+        </div>
+      </header>
+      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">{children}</main>
+    </div>
+  );
+}
+
+function Lobby({
+  room,
+  deck,
+  isHost,
+  uid,
+  copied,
+  onCopy,
+  onReady,
+  onStart,
+}: {
+  room: OnlineRoom;
+  deck: Deck;
+  isHost: boolean;
+  uid: string;
+  copied: boolean;
+  onCopy: () => void;
+  onReady: () => void;
+  onStart: () => void;
+}) {
+  const players = Object.values(room.players);
+  const me = room.players[uid];
+  const guest = players.find((p) => p.uid !== room.hostUid);
+  const canStart = isHost && players.length === 2 && Boolean(guest);
+  const shareUrl = `${window.location.origin}${window.location.pathname}#/online/${room.code}`;
+
+  return (
+    <div className="mx-auto grid max-w-3xl gap-6">
+      <section className="glass p-6 sm:p-8">
+        <p className="text-xs uppercase tracking-[0.3em] text-neon-cyan">Salon privé</p>
+        <h1 className="mt-2 font-display text-3xl font-bold">Invite un adversaire</h1>
+        <p className="mt-2 text-sm text-ink-400">Partage ce code ou ce lien pour qu'un ami rejoigne la partie.</p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="rounded-2xl border border-neon-cyan/30 bg-neon-cyan/10 px-6 py-4">
+            <p className="text-[10px] uppercase tracking-widest text-ink-400">Code du salon</p>
+            <p className="mt-1 font-mono text-3xl font-bold tracking-[0.35em] text-neon-cyan">{room.code}</p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <NeonButton variant="ghost" onClick={onCopy}>{copied ? 'Copié !' : 'Copier le lien'}</NeonButton>
+            <p className="max-w-xs break-all text-[11px] text-ink-400">{shareUrl}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="glass p-6">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs uppercase tracking-widest text-ink-400">Deck</p>
+            <p className="font-display text-xl font-bold">{deck.name}</p>
+          </div>
+          <span className="chip">{room.activeCharacterIds.length} persos tirés</span>
+        </div>
+        <p className="mt-2 text-sm text-ink-400">{deck.description}</p>
+      </section>
+
+      <section className="glass p-6">
+        <h2 className="font-display text-xl font-bold">Joueurs ({players.length}/2)</h2>
+        <ul className="mt-4 space-y-2">
+          {players.map((p) => (
+            <li key={p.uid} className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
+              <span className="font-semibold">
+                {p.name} {p.uid === room.hostUid ? <span className="text-xs text-neon-cyan">(hôte)</span> : null}
+                {p.uid === uid ? <span className="text-xs text-ink-400"> (toi)</span> : null}
+              </span>
+              <span className={`chip ${p.ready ? 'border-emerald-400/40 text-emerald-300' : ''}`}>
+                {p.ready ? 'Prêt' : 'Pas prêt'}
+              </span>
+            </li>
+          ))}
+          {!guest && (
+            <li className="rounded-xl border border-dashed border-white/10 px-4 py-3 text-sm text-ink-400">
+              En attente d'un adversaire…
+            </li>
+          )}
+        </ul>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <NeonButton variant={me?.ready ? 'ghost' : 'primary'} onClick={onReady}>
+            {me?.ready ? 'Annuler prêt' : 'Je suis prêt'}
+          </NeonButton>
+          {isHost && (
+            <NeonButton onClick={onStart} disabled={!canStart}>
+              Lancer la partie
+            </NeonButton>
+          )}
+        </div>
+        {isHost && !canStart && (
+          <p className="mt-3 text-xs text-ink-400">Il faut 2 joueurs dans le salon pour lancer la partie.</p>
+        )}
+      </section>
+    </div>
+  );
+}
+function PickSecret({
+  deck,
+  characters,
+  meName,
+  hasSecret,
+  opponentName,
+  opponentHasSecret,
+  onPick,
+}: {
+  deck: Deck;
+  characters: Character[];
+  meName: string;
+  hasSecret: boolean;
+  opponentName: string;
+  opponentHasSecret: boolean;
+  onPick: (id: string) => void;
+}) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const selectedChar = useMemo(() => characters.find((c) => c.id === selected) ?? null, [characters, selected]);
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-6">
+      <section className="glass p-6">
+        <p className="text-xs uppercase tracking-[0.3em] text-neon-cyan">Choix du secret</p>
+        <h1 className="mt-2 font-display text-2xl font-bold">
+          {hasSecret ? 'Secret verrouillé' : `${meName}, choisis ton personnage secret`}
+        </h1>
+        <p className="mt-2 text-sm text-ink-400">
+          {hasSecret
+            ? `En attente de ${opponentName}…`
+            : "Ton adversaire ne le verra pas. Clique sur un personnage puis valide."}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          <span className={`chip ${hasSecret ? 'border-emerald-400/40 text-emerald-300' : ''}`}>{hasSecret ? 'Toi : prêt' : 'Toi : en choix'}</span>
+          <span className={`chip ${opponentHasSecret ? 'border-emerald-400/40 text-emerald-300' : ''}`}>{opponentHasSecret ? `${opponentName} : prêt` : `${opponentName} : en choix`}</span>
+        </div>
+      </section>
+
+      {!hasSecret && (
+        <>
+          <div className="board-grid" style={{ '--cols': deck.grid.cols } as CSSProperties}>
+            {characters.map((c) => (
+              <CharacterCard
+                key={c.id}
+                deckId={deck.id}
+                character={c}
+                selected={selected === c.id}
+                onSelect={setSelected}
+              />
+            ))}
+          </div>
+          <div className="sticky bottom-4 glass flex flex-wrap items-center justify-between gap-3 p-4">
+            <p className="text-sm text-ink-300">
+              {selectedChar ? <>Secret choisi : <span className="font-semibold text-ink-100">{selectedChar.name}</span></> : 'Aucun personnage sélectionné.'}
+            </p>
+            <NeonButton disabled={!selected} onClick={() => selected && onPick(selected)}>
+              Valider mon secret
+            </NeonButton>
+          </div>
+        </>
+      )}
+
+      {hasSecret && (
+        <div className="glass p-8 text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-neon-cyan border-t-transparent" />
+          <p className="mt-4 text-ink-300">En attente de {opponentName}…</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function OnlineBoard({
+  room,
+  deck,
+  characters,
+  uid,
+  priv,
+  onToggle,
+  onAsk,
+  onCancel,
+  onAnswer,
+  onGuess,
+}: {
+  room: OnlineRoom;
+  deck: Deck;
+  characters: Character[];
+  uid: string;
+  priv: PrivateState;
+  onToggle: (id: string) => void;
+  onAsk: (q: GeneratedQuestion) => void;
+  onCancel: () => void;
+  onAnswer: (a: QuestionAnswer) => void;
+  onGuess: (characterId: string) => void;
+}) {
+  const [mode, setMode] = useState<'eliminate' | 'guess'>('eliminate');
+  const [guessId, setGuessId] = useState<string | null>(null);
+  const isMyTurn = room.turnUid === uid;
+  const myName = room.players[uid]?.name ?? 'Moi';
+  const opponentUid = room.hostUid === uid ? room.guestUid : room.hostUid;
+  const opponentName = (opponentUid && room.players[opponentUid]?.name) || 'Adversaire';
+  const mySecret = priv.secret
+    ? characters.find((c) => c.id === priv.secret) ?? deck.characters.find((c) => c.id === priv.secret)
+    : null;
+  const eliminated = useMemo(() => new Set(priv.eliminated), [priv.eliminated]);
+  const remaining = characters.length - eliminated.size;
+  const questions = useMemo(() => generateQuestions(deck), [deck]);
+  const groups = useMemo(() => groupQuestions(deck, questions), [deck, questions]);
+  const pending = room.pendingQuestion;
+  const pendingIsMine = pending?.askedByUid === uid;
+  const pendingIsForMe = Boolean(pending && pending.askedByUid !== uid);
+  const guessChar = characters.find((c) => c.id === guessId) ?? null;
+
+  useEffect(() => { setMode('eliminate'); setGuessId(null); }, [room.turnUid]);
+
+  function handleCard(id: string) {
+    if (room.pendingQuestion || room.pendingGuess) return;
+    if (!isMyTurn) return;
+    if (mode === 'eliminate') onToggle(id);
+    else setGuessId(id);
+  }
+
+  const modeButtonClass = (value: 'eliminate' | 'guess') =>
+    `rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+      mode === value ? 'bg-white/10 text-ink-100' : 'text-ink-400 hover:text-ink-100'
+    }`;
+
+  return (
+    <>
+      <div className="space-y-5">
+        <div className="glass flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-3 w-3" aria-hidden>
+              <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${isMyTurn ? 'bg-neon-cyan' : 'bg-neon-pink'}`} />
+              <span className={`relative inline-flex h-3 w-3 rounded-full ${isMyTurn ? 'bg-neon-cyan' : 'bg-neon-pink'}`} />
+            </span>
+            <div>
+              <p className="text-[11px] uppercase tracking-widest text-ink-400">{isMyTurn ? 'À ton tour' : `Tour de ${opponentName}`}</p>
+              <p className="font-display text-xl font-bold">{isMyTurn ? myName : opponentName}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-400">
+            <span className="chip">🕵️ Adversaire : {opponentName}</span>
+            <span className="chip">🎯 {remaining} candidats</span>
+            {mySecret && <span className="chip">🤫 Ton secret : <span className="ml-1 font-semibold text-ink-100">{mySecret.name}</span></span>}
+          </div>
+          <div className="inline-flex rounded-full border border-white/10 bg-white/5 p-1" role="group" aria-label="Mode d'action">
+            <button type="button" className={modeButtonClass('eliminate')} aria-pressed={mode === 'eliminate'} onClick={() => setMode('eliminate')} disabled={!isMyTurn}>Éliminer</button>
+            <button type="button" className={modeButtonClass('guess')} aria-pressed={mode === 'guess'} onClick={() => setMode('guess')} disabled={!isMyTurn}>Deviner</button>
+          </div>
+        </div>
+
+        {room.pendingGuess && (
+          <div className="glass border border-neon-pink/30 bg-neon-pink/10 p-4 text-sm text-ink-200">
+            {room.pendingGuess.byUid === uid
+              ? 'Ta tentative de devinette est en cours de vérification…'
+              : `${opponentName} tente de deviner ton personnage…`}
+          </div>
+        )}
+
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <section aria-label="Plateau de jeu">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-ink-400">
+              <p>
+                {!isMyTurn
+                  ? `En attente de ${opponentName}…`
+                  : mode === 'eliminate'
+                    ? 'Clique un personnage pour l’éliminer ou le rétablir.'
+                    : 'Clique le personnage que tu veux deviner.'}
+              </p>
+            </div>
+            <div className="board-grid" style={{ '--cols': deck.grid.cols } as CSSProperties}>
+              {characters.map((character) => (
+                <CharacterCard
+                  key={character.id}
+                  deckId={deck.id}
+                  character={character}
+                  eliminated={eliminated.has(character.id)}
+                  selected={mode === 'guess' && guessId === character.id}
+                  disabled={!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess)}
+                  onSelect={handleCard}
+                />
+              ))}
+            </div>
+          </section>
+
+          <aside className="space-y-4">
+            <section className="glass p-4">
+              <h2 className="font-display text-lg font-bold">Poser une question</h2>
+              <p className="mt-1 text-xs leading-relaxed text-ink-400">
+                {isMyTurn ? `Choisis une question à poser à ${opponentName}.` : `C'est au tour de ${opponentName}.`}
+              </p>
+              <div className="mt-4 space-y-4">
+                {groups.map((group) => (
+                  <div key={group.attribute}>
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-ink-400">{group.label}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.questions.map((question) => (
+                        <button
+                          key={question.id}
+                          type="button"
+                          title={question.text}
+                          disabled={!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess)}
+                          onClick={() => onAsk(question)}
+                          className="chip"
+                        >
+                          {group.questions.length > 1 ? String(question.value) : question.text}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="glass p-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-lg font-bold">Journal</h2>
+                <span className="chip">{room.log.length} Q/R</span>
+              </div>
+              {room.log.length === 0 ? (
+                <p className="mt-3 text-sm text-ink-400">Aucune question posée pour l’instant.</p>
+              ) : (
+                <ul className="mt-3 space-y-2">
+                  {room.log.slice(-6).reverse().map((entry) => {
+                    const author = room.players[entry.askedByUid]?.name ?? 'Joueur';
+                    return (
+                      <li key={entry.id} className="rounded-xl border border-white/5 bg-white/5 p-2.5 text-xs">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-ink-400">{author}</span>
+                          <span className={entry.answer === 'yes' ? 'text-emerald-300' : 'text-rose-300'}>
+                            {entry.answer === 'yes' ? 'Oui' : 'Non'}
+                          </span>
+                        </div>
+                        <p className="mt-1 leading-relaxed text-ink-100">{entry.text}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <Modal open={pendingIsForMe} labelledBy="question-title" onClose={() => { /* réponse obligatoire */ }}>
+        {pending && pendingIsForMe && (
+          <div>
+            <p className="text-xs uppercase tracking-widest text-ink-400">Question de {opponentName}</p>
+            <h2 id="question-title" className="mt-2 font-display text-2xl font-bold">{pending.text}</h2>
+            <p className="mt-3 text-sm text-ink-400">Réponds honnêtement :</p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <NeonButton variant="success" onClick={() => onAnswer('yes')}>Oui</NeonButton>
+              <NeonButton variant="danger" onClick={() => onAnswer('no')}>Non</NeonButton>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      <Modal open={pendingIsMine} labelledBy="waiting-title" onClose={() => onCancel()}>
+        {pending && pendingIsMine && (
+          <div>
+            <p className="text-xs uppercase tracking-widest text-ink-400">Ta question</p>
+            <h2 id="waiting-title" className="mt-2 font-display text-2xl font-bold">{pending.text}</h2>
+            <p className="mt-3 text-sm text-ink-400">En attente de la réponse de {opponentName}…</p>
+            <div className="mt-6">
+              <NeonButton variant="ghost" onClick={() => onCancel()} className="w-full">Annuler la question</NeonButton>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      <Modal open={Boolean(guessChar)} labelledBy="guess-title" onClose={() => setGuessId(null)}>
+        {guessChar && (
+          <div>
+            <p className="text-xs uppercase tracking-widest text-ink-400">Réponse finale</p>
+            <h2 id="guess-title" className="mt-2 font-display text-2xl font-bold">
+              Le secret de {opponentName} est-il <span className="text-gradient">{guessChar.name}</span> ?
+            </h2>
+            <p className="mt-4 rounded-xl border border-rose-400/20 bg-rose-500/10 p-3 text-sm text-rose-200">
+              Une mauvaise réponse te fait perdre la partie.
+            </p>
+            <div className="mt-6 flex gap-3">
+              <NeonButton className="flex-1" onClick={() => { onGuess(guessChar.id); setGuessId(null); }}>Oui, je devine</NeonButton>
+              <NeonButton variant="ghost" onClick={() => setGuessId(null)}>Annuler</NeonButton>
+            </div>
+          </div>
+        )}
+      </Modal>
+    </>
+  );
+}
+
+function OnlineResult({
+  room,
+  deck,
+  uid,
+  onRematch,
+}: {
+  room: OnlineRoom;
+  deck: Deck;
+  uid: string;
+  onRematch: () => void;
+}) {
+  const meWon = room.winnerUid === uid;
+  const opponentUid = room.hostUid === uid ? room.guestUid : room.hostUid;
+  const opponentName = (opponentUid && room.players[opponentUid]?.name) || 'Adversaire';
+  const winnerName = room.winnerUid ? room.players[room.winnerUid]?.name ?? 'Joueur' : '—';
+  const myAskedRematch = uid === room.hostUid ? room.rematchHost : room.rematchGuest;
+  const otherAskedRematch = uid === room.hostUid ? room.rematchGuest : room.rematchHost;
+
+  return (
+    <div className="mx-auto max-w-3xl">
+      <div className="glass relative overflow-hidden p-6 text-center sm:p-10">
+        <div className={`absolute left-1/2 top-0 h-56 w-56 -translate-x-1/2 rounded-full blur-3xl ${meWon ? 'bg-neon-cyan/25' : 'bg-rose-500/20'}`} aria-hidden />
+        <div className="relative">
+          <p className="text-xs uppercase tracking-[0.3em] text-ink-400">Partie terminée</p>
+          <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
+            {meWon ? '🏆 ' : '💥 '}
+            <span className="text-gradient">{meWon ? 'Tu as gagné !' : `${winnerName} gagne`}</span>
+          </h1>
+          <p className="mt-2 text-sm text-ink-400">
+            {room.finishReason === 'correct-guess'
+              ? 'Le personnage secret a été démasqué.'
+              : 'Mauvaise devinette : la partie bascule.'}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs text-ink-400">
+            <span className="chip">{room.log.length} question(s) posée(s)</span>
+            <span className="chip">Salon {room.code}</span>
+            <span className="chip">{deck.name}</span>
+          </div>
+
+          {otherAskedRematch && !myAskedRematch && (
+            <p className="mt-6 rounded-xl border border-neon-cyan/20 bg-neon-cyan/10 px-4 py-3 text-sm text-ink-200">
+              {opponentName} veut une revanche !
+            </p>
+          )}
+
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <NeonButton onClick={onRematch} disabled={myAskedRematch}>
+              {myAskedRematch ? 'En attente de l’adversaire…' : 'Revanche'}
+            </NeonButton>
+            <Link to="/" className="btn btn-ghost">Retour aux decks</Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -6,6 +6,10 @@ import { parseDeck } from '../game/deckSchema';
 import { decks } from './index';
 import { generateQuestions } from '../game/questions';
 
+function isRemoteImage(value: string): boolean {
+  return /^https?:\/\//i.test(value);
+}
+
 describe('decks fournis', () => {
   it('valide le deck de démo', () => {
     expect(() => parseDeck(demoDeckJson)).not.toThrow();
@@ -23,6 +27,12 @@ describe('decks fournis', () => {
       const directory = resolve(process.cwd(), 'public', 'decks', deck.id);
       expect(existsSync(resolve(directory, deck.cover)), deck.cover).toBe(true);
       for (const character of deck.characters) {
+        if (isRemoteImage(character.image)) {
+          expect(character.image, `${deck.id}/${character.id} image URL`).toMatch(
+            /^https:\/\/.+/i,
+          );
+          continue;
+        }
         expect(
           existsSync(resolve(directory, character.image)),
           `${deck.id}/${character.image}`,

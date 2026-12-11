@@ -1,18 +1,25 @@
 import { useState, type CSSProperties } from 'react';
 import { CharacterCard } from '../../components/CharacterCard';
 import { NeonButton } from '../../components/NeonButton';
-import type { Deck } from '../../game/deckSchema';
+import type { Character, Deck } from '../../game/deckSchema';
 
 interface SecretPickerProps {
   deck: Deck;
+  characters: Character[];
   playerName: string;
   playerLabel: string;
   onConfirm: (characterId: string) => void;
 }
 
-export function SecretPicker({ deck, playerName, playerLabel, onConfirm }: SecretPickerProps) {
+export function SecretPicker({
+  deck,
+  characters,
+  playerName,
+  playerLabel,
+  onConfirm,
+}: SecretPickerProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = deck.characters.find((character) => character.id === selectedId) ?? null;
+  const selected = characters.find((character) => character.id === selectedId) ?? null;
 
   return (
     <div className="space-y-5">
@@ -32,7 +39,7 @@ export function SecretPicker({ deck, playerName, playerLabel, onConfirm }: Secre
       </div>
 
       <div className="board-grid" style={{ '--cols': deck.grid.cols } as CSSProperties}>
-        {deck.characters.map((character) => (
+        {characters.map((character) => (
           <CharacterCard
             key={character.id}
             deckId={deck.id}
