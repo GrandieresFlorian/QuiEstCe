@@ -3,7 +3,7 @@
   "name": "Pokémon — Kanto (151)",
   "description": "Les 151 Pokémon de la première génération. Les visuels sont chargés depuis la PokéAPI (official artwork). Une partie utilise un tirage aléatoire de 50 Pokémon. Deck fan non officiel.",
   "theme": "pokemon",
-  "cover": "cover.svg",
+  "cover": "cover.jpg",
   "grid": {
     "cols": 10,
     "rows": 5

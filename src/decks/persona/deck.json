@@ -1,0 +1,640 @@
+{
+    "id": "persona",
+    "name": "Persona — 3, 4 & 5",
+    "description": "95 personnages de Persona 3, Persona 4 et Persona 5 : héros, alliés, Social Links / Confidants et antagonistes majeurs. Une partie utilise un tirage aléatoire de 50 personnages.",
+    "theme": "persona",
+    "cover": "cover.jpg",
+    "grid": {
+      "cols": 10,
+      "rows": 5
+    },
+    "attributes": {
+      "jeu": {
+        "label": "Jeu",
+        "kind": "enum",
+        "values": [
+          "Persona 3",
+          "Persona 4",
+          "Persona 5"
+        ],
+        "questionPrefix": "Ton personnage vient-il de"
+      },
+      "genre": {
+        "label": "Genre",
+        "kind": "enum",
+        "values": [
+          "Homme",
+          "Femme",
+          "Autre"
+        ],
+        "questionPrefix": "Ton personnage est-il"
+      },
+      "cheveux": {
+        "label": "Cheveux / Fourrure",
+        "kind": "enum",
+        "values": [
+          "noir",
+          "brun",
+          "blond",
+          "bleu",
+          "rouge",
+          "argent",
+          "vert",
+          "autre"
+        ],
+        "questionPrefix": "Ton personnage a-t-il les cheveux (ou le pelage)"
+      },
+      "equipe": {
+        "label": "Membre de l'équipe",
+        "kind": "boolean",
+        "question": "Ton personnage fait-il partie de l'équipe principale jouable ?"
+      },
+      "antagoniste": {
+        "label": "Antagoniste / Boss",
+        "kind": "boolean",
+        "question": "Ton personnage est-il un méchant ou un antagoniste majeur ?"
+      },
+      "lunettes": {
+        "label": "Lunettes / Masque",
+        "kind": "boolean",
+        "question": "Ton personnage porte-t-il des lunettes ou un masque sur son portrait ?"
+      },
+      "mascotte": {
+        "label": "Non-humain / Velvet Room",
+        "kind": "boolean",
+        "question": "Ton personnage est-il une mascotte, un robot ou un habitant de la Velvet Room ?"
+      }
+    },
+    "characters": [
+      {
+        "id": "makoto-yuki",
+        "name": "Makoto Yuki (P3)",
+        "image": "makoto-yuki.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "bleu", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "kotone-shiomi",
+        "name": "Kotone Shiomi (P3P)",
+        "image": "kotone-shiomi.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "yukari-takeba",
+        "name": "Yukari Takeba",
+        "image": "yukari-takeba.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "junpei-iori",
+        "name": "Junpei Iori",
+        "image": "junpei-iori.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "noir", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "akihiko-sanada",
+        "name": "Akihiko Sanada",
+        "image": "akihiko-sanada.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "argent", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "mitsuru-kirijo",
+        "name": "Mitsuru Kirijo",
+        "image": "mitsuru-kirijo.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "rouge", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "fuuka-yamagishi",
+        "name": "Fuuka Yamagishi",
+        "image": "fuuka-yamagishi.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "bleu", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "aigis",
+        "name": "Aigis",
+        "image": "aigis.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "blond", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "koromaru",
+        "name": "Koromaru",
+        "image": "koromaru.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Autre", "cheveux": "argent", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "ken-amada",
+        "name": "Ken Amada",
+        "image": "ken-amada.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "shinjiro-aragaki",
+        "name": "Shinjiro Aragaki",
+        "image": "shinjiro-aragaki.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "metis",
+        "name": "Metis",
+        "image": "metis.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "argent", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": true }
+      },
+      {
+        "id": "elizabeth",
+        "name": "Elizabeth",
+        "image": "elizabeth.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "theodore",
+        "name": "Theodore",
+        "image": "theodore.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "igor",
+        "name": "Igor",
+        "image": "igor.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "takaya-sakaki",
+        "name": "Takaya Sakaki",
+        "image": "takaya-sakaki.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "argent", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "jin-shirato",
+        "name": "Jin Shirato",
+        "image": "jin-shirato.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "brun", "equipe": false, "antagoniste": true, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "chidori-yoshino",
+        "name": "Chidori Yoshino",
+        "image": "chidori-yoshino.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "rouge", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "shuji-ikutsuki",
+        "name": "Shuji Ikutsuki",
+        "image": "shuji-ikutsuki.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "brun", "equipe": false, "antagoniste": true, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "ryoji-mochizuki",
+        "name": "Ryoji Mochizuki",
+        "image": "ryoji-mochizuki.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "pharos",
+        "name": "Pharos",
+        "image": "pharos.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "bleu", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "nyx-avatar",
+        "name": "Nyx Avatar",
+        "image": "nyx-avatar.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Autre", "cheveux": "argent", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "kenji-tomochika",
+        "name": "Kenji Tomochika",
+        "image": "kenji-tomochika.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "hidetoshi-odagiri",
+        "name": "Hidetoshi Odagiri",
+        "image": "hidetoshi-odagiri.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "chihiro-fushimi",
+        "name": "Chihiro Fushimi",
+        "image": "chihiro-fushimi.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "yuko-nishiwaki",
+        "name": "Yuko Nishiwaki",
+        "image": "yuko-nishiwaki.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "kazushi-miyamoto",
+        "name": "Kazushi Miyamoto",
+        "image": "kazushi-miyamoto.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "keisuke-hiraga",
+        "name": "Keisuke Hiraga",
+        "image": "keisuke-hiraga.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "maiko-oohashi",
+        "name": "Maiko Oohashi",
+        "image": "maiko-oohashi.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Femme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "bunkichi-mitsuko",
+        "name": "Bunkichi & Mitsuko",
+        "image": "bunkichi-mitsuko.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Autre", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "akinari-kamiki",
+        "name": "Akinari Kamiki",
+        "image": "akinari-kamiki.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "president-tanaka",
+        "name": "Président Tanaka",
+        "image": "president-tanaka.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "mutatsu",
+        "name": "Mutatsu",
+        "image": "mutatsu.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "autre", "equipe": false, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "mamoru-hayase",
+        "name": "Mamoru Hayase",
+        "image": "mamoru-hayase.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "nozomi-suemitsu",
+        "name": "Nozomi Suemitsu",
+        "image": "nozomi-suemitsu.png",
+        "attributes": { "jeu": "Persona 3", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "yu-narukami",
+        "name": "Yu Narukami",
+        "image": "yu-narukami.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "argent", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "yosuke-hanamura",
+        "name": "Yosuke Hanamura",
+        "image": "yosuke-hanamura.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "chie-satonaka",
+        "name": "Chie Satonaka",
+        "image": "chie-satonaka.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "yukiko-amagi",
+        "name": "Yukiko Amagi",
+        "image": "yukiko-amagi.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "noir", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "kanji-tatsumi",
+        "name": "Kanji Tatsumi",
+        "image": "kanji-tatsumi.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "blond", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "rise-kujikawa",
+        "name": "Rise Kujikawa",
+        "image": "rise-kujikawa.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "teddie",
+        "name": "Teddie (Kuma)",
+        "image": "teddie.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Autre", "cheveux": "bleu", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "naoto-shirogane",
+        "name": "Naoto Shirogane",
+        "image": "naoto-shirogane.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "bleu", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "marie",
+        "name": "Marie",
+        "image": "marie.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "margaret",
+        "name": "Margaret",
+        "image": "margaret.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "blond", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "ryotaro-dojima",
+        "name": "Ryotaro Dojima",
+        "image": "ryotaro-dojima.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "nanako-dojima",
+        "name": "Nanako Dojima",
+        "image": "nanako-dojima.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "tohru-adachi",
+        "name": "Tohru Adachi",
+        "image": "tohru-adachi.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "taro-namatame",
+        "name": "Taro Namatame",
+        "image": "taro-namatame.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "brun", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "mitsuo-kubo",
+        "name": "Mitsuo Kubo",
+        "image": "mitsuo-kubo.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "izanami",
+        "name": "Izanami",
+        "image": "izanami.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "noir", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "kou-ichijo",
+        "name": "Kou Ichijo",
+        "image": "kou-ichijo.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "daisuke-nagase",
+        "name": "Daisuke Nagase",
+        "image": "daisuke-nagase.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "ai-ebihara",
+        "name": "Ai Ebihara",
+        "image": "ai-ebihara.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "blond", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "naoki-konishi",
+        "name": "Naoki Konishi",
+        "image": "naoki-konishi.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "yumi-ozawa",
+        "name": "Yumi Ozawa",
+        "image": "yumi-ozawa.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "ayane-matsunaga",
+        "name": "Ayane Matsunaga",
+        "image": "ayane-matsunaga.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "sayoko-uehara",
+        "name": "Sayoko Uehara",
+        "image": "sayoko-uehara.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "shu-nakajima",
+        "name": "Shu Nakajima",
+        "image": "shu-nakajima.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "eri-minami",
+        "name": "Eri Minami",
+        "image": "eri-minami.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "hisano-kuroda",
+        "name": "Hisano Kuroda",
+        "image": "hisano-kuroda.png",
+        "attributes": { "jeu": "Persona 4", "genre": "Femme", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "ren-amamiya",
+        "name": "Ren Amamiya (Joker)",
+        "image": "ren-amamiya.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "ryuji-sakamoto",
+        "name": "Ryuji Sakamoto (Skull)",
+        "image": "ryuji-sakamoto.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "blond", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "morgana",
+        "name": "Morgana (Mona)",
+        "image": "morgana.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Autre", "cheveux": "noir", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "ann-takamaki",
+        "name": "Ann Takamaki (Panther)",
+        "image": "ann-takamaki.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "blond", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "yusuke-kitagawa",
+        "name": "Yusuke Kitagawa (Fox)",
+        "image": "yusuke-kitagawa.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "bleu", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "makoto-niijima",
+        "name": "Makoto Niijima (Queen)",
+        "image": "makoto-niijima.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "futaba-sakura",
+        "name": "Futaba Sakura (Oracle)",
+        "image": "futaba-sakura.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "rouge", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "haru-okumura",
+        "name": "Haru Okumura (Noir)",
+        "image": "haru-okumura.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "brun", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "goro-akechi",
+        "name": "Goro Akechi (Crow)",
+        "image": "goro-akechi.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "brun", "equipe": true, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "kasumi-yoshizawa",
+        "name": "Sumire Yoshizawa (Violet)",
+        "image": "kasumi-yoshizawa.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "rouge", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "zenkichi-hasegawa",
+        "name": "Zenkichi Hasegawa (Wolf)",
+        "image": "zenkichi-hasegawa.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": true, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "sophia",
+        "name": "Sophia (Sophie)",
+        "image": "sophia.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "rouge", "equipe": true, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "sojiro-sakura",
+        "name": "Sojiro Sakura",
+        "image": "sojiro-sakura.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "sae-niijima",
+        "name": "Sae Niijima",
+        "image": "sae-niijima.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "argent", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "takuto-maruki",
+        "name": "Takuto Maruki",
+        "image": "takuto-maruki.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "brun", "equipe": false, "antagoniste": true, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "caroline-justine",
+        "name": "Caroline & Justine",
+        "image": "caroline-justine.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "lavenza",
+        "name": "Lavenza",
+        "image": "lavenza.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "tae-takemi",
+        "name": "Tae Takemi",
+        "image": "tae-takemi.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "bleu", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "sadayo-kawakami",
+        "name": "Sadayo Kawakami",
+        "image": "sadayo-kawakami.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "brun", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "hifumi-togo",
+        "name": "Hifumi Togo",
+        "image": "hifumi-togo.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "munehisa-iwai",
+        "name": "Munehisa Iwai",
+        "image": "munehisa-iwai.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "chihaya-mifune",
+        "name": "Chihaya Mifune",
+        "image": "chihaya-mifune.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "blond", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "ichiko-ohya",
+        "name": "Ichiko Ohya",
+        "image": "ichiko-ohya.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "shinya-oda",
+        "name": "Shinya Oda",
+        "image": "shinya-oda.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "toranosuke-yoshida",
+        "name": "Toranosuke Yoshida",
+        "image": "toranosuke-yoshida.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "argent", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "yuuki-mishima",
+        "name": "Yuuki Mishima",
+        "image": "yuuki-mishima.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": false, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "suguru-kamoshida",
+        "name": "Suguru Kamoshida",
+        "image": "suguru-kamoshida.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "ichiryusai-madarame",
+        "name": "Ichiryusai Madarame",
+        "image": "ichiryusai-madarame.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "argent", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "junya-kaneshiro",
+        "name": "Junya Kaneshiro",
+        "image": "junya-kaneshiro.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": true, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "kunikazu-okumura",
+        "name": "Kunikazu Okumura",
+        "image": "kunikazu-okumura.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "brun", "equipe": false, "antagoniste": true, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "masayoshi-shido",
+        "name": "Masayoshi Shido",
+        "image": "masayoshi-shido.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "autre", "equipe": false, "antagoniste": true, "lunettes": true, "mascotte": false }
+      },
+      {
+        "id": "yaldabaoth",
+        "name": "Yaldabaoth",
+        "image": "yaldabaoth.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Autre", "cheveux": "autre", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": true }
+      },
+      {
+        "id": "akira-konoe",
+        "name": "Akira Konoe",
+        "image": "akira-konoe.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Homme", "cheveux": "noir", "equipe": false, "antagoniste": true, "lunettes": false, "mascotte": false }
+      },
+      {
+        "id": "kuon-ichinose",
+        "name": "Kuon Ichinose",
+        "image": "kuon-ichinose.png",
+        "attributes": { "jeu": "Persona 5", "genre": "Femme", "cheveux": "argent", "equipe": false, "antagoniste": true, "lunettes": true, "mascotte": false }
+      }
+    ]
+  }

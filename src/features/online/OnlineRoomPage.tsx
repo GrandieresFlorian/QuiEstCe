@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { getDeckById } from '../../decks';
+import { decks, getDeckById } from '../../decks';
 
 import { CharacterCard } from '../../components/CharacterCard';
 import { Logo } from '../../components/Logo';
@@ -13,6 +13,7 @@ import {
   answerQuestion,
   askQuestion,
   cancelQuestion,
+  changeRoomDeck,
   ensureSignedIn,
   isOnlineAvailable,
   joinRoom,
@@ -220,17 +221,18 @@ export default function OnlineRoomPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         {room.status === 'lobby' && (
-          <Lobby
-            room={room}
-            deck={deck}
-            isHost={isHost}
-            uid={uid!}
-            copied={copied}
-            onCopy={handleCopy}
-            onReady={() => void setReady(code, uid!, !me?.ready)}
-            onStart={() => void startGame(code, deck)}
-          />
-        )}
+            <Lobby
+              room={room}
+              deck={deck}
+              isHost={isHost}
+              uid={uid!}
+              copied={copied}
+              onCopy={handleCopy}
+              onReady={() => void setReady(code, uid!, !me?.ready)}
+              onStart={() => void startGame(code, deck)}
+              onChangeDeck={(nextDeck) => void changeRoomDeck(code, nextDeck)}
+            />
+          )}
         {room.status === 'picking' && (
           <PickSecret
             deck={deck}
@@ -295,6 +297,7 @@ function Lobby({
   onCopy,
   onReady,
   onStart,
+  onChangeDeck,
 }: {
   room: OnlineRoom;
   deck: Deck;
@@ -304,6 +307,7 @@ function Lobby({
   onCopy: () => void;
   onReady: () => void;
   onStart: () => void;
+  onChangeDeck: (deck: Deck) => void;
 }) {
   const players = Object.values(room.players);
   const me = room.players[uid];
@@ -362,10 +366,30 @@ function Lobby({
       </section>
 
       <section className="glass p-6">
-        <div className="flex items-center justify-between gap-3">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
             <p className="text-xs uppercase tracking-widest text-ink-400">Deck</p>
-            <p className="font-display text-xl font-bold">{deck.name}</p>
+            {isHost ? (
+              <select
+                aria-label="Choisir un deck"
+                value={deck.id}
+                onChange={(e) => {
+                  const selected = decks.find((d) => d.id === e.target.value);
+                  if (selected && selected.id !== deck.id) {
+                    onChangeDeck(selected);
+                  }
+                }}
+                className="mt-1.5 w-full max-w-md rounded-xl border border-white/10 bg-night-950/60 px-3.5 py-2 font-display text-lg font-bold text-ink-100 outline-none transition focus:border-neon-cyan/60"
+              >
+                {decks.map((d) => (
+                  <option key={d.id} value={d.id} className="bg-night-950 text-ink-100">
+                    {d.name}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <p className="font-display text-xl font-bold">{deck.name}</p>
+            )}
           </div>
           <span className="chip">{room.activeCharacterIds.length} persos tirés</span>
         </div>

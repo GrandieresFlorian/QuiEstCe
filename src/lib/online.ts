@@ -535,3 +535,25 @@ export async function revealMySecretOnFinish(
     [`revealedSecrets.${uid}`]: secret,
   });
 }
+
+export async function changeRoomDeck(code: string, deck: Deck): Promise<void> {
+  const db = await getDb();
+  if (!db) return;
+  const snap = await getDoc(doc(db, 'rooms', code));
+  if (!snap.exists()) return;
+  const room = snap.data() as OnlineRoom;
+  if (room.status !== 'lobby') return;
+
+  const activeCharacterIds = pickActiveCharacterIds(deck);
+  const updates: Record<string, unknown> = {
+    deckId: deck.id,
+    activeCharacterIds,
+    updatedAt: serverTimestamp(),
+  };
+
+  for (const pid of Object.keys(room.players)) {
+    updates[`players.${pid}.ready`] = false;
+  }
+
+  await updateDoc(doc(db, 'rooms', code), updates);
+}
