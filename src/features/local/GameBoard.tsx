@@ -10,7 +10,7 @@ import {
   type GameAction,
   type GameState,
 } from '../../game/engine';
-import { createCustomQuestion, generateQuestions, groupQuestions, type GeneratedQuestion } from '../../game/questions';
+import { createCustomQuestion, groupQuestions, type GeneratedQuestion } from '../../game/questions';
 
 interface GameBoardProps {
   state: GameState;
