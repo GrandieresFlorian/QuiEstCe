@@ -33,19 +33,13 @@ describe('génération des questions', () => {
     ]);
   });
 
-  it('calcule les éliminations selon la réponse', () => {
-    const question = generateQuestions(deck).find(
-      (candidate) => candidate.attribute === 'ailes',
-    );
-    if (!question) throw new Error('Question ailes introuvable');
-
+  it('ne calcule aucune élimination automatique (élimination manuelle)', () => {
+    const questions = generateQuestions(deck);
+    const question = questions.find((q) => q.attribute === 'element' && q.value === 'Feu')!;
     const yes = charactersEliminatedForAnswer(deck, question, 'yes');
     const no = charactersEliminatedForAnswer(deck, question, 'no');
 
-    expect(yes).toContain('flamillon');
-    expect(yes).not.toContain('pyrofou');
-    expect(no).toContain('pyrofou');
-    expect(no).not.toContain('flamillon');
-    expect(yes.length + no.length).toBe(deck.characters.length);
+    expect(yes).toEqual([]);
+    expect(no).toEqual([]);
   });
 });

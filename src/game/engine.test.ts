@@ -54,7 +54,7 @@ describe('moteur de jeu local', () => {
     expect(state.log[0]?.answer).toBe('yes');
   });
 
-  it('élimine les personnages incompatibles uniquement sur le plateau du demandeur', () => {
+  it("n'élimine aucun personnage automatiquement quand la réponse est oui", () => {
     let state = playToTurns();
     state = reduceGame(
       state,
@@ -63,13 +63,11 @@ describe('moteur de jeu local', () => {
     );
     state = reduceGame(state, { type: 'ANSWER_QUESTION', answer: 'yes' }, deck);
 
-    expect(state.eliminated.p1).toContain('flamillon');
-    expect(state.eliminated.p1).not.toContain('ondine');
-    expect(state.eliminated.p1).not.toContain('gouttelune');
+    expect(state.eliminated.p1).toEqual([]);
     expect(state.eliminated.p2).toEqual([]);
   });
 
-  it('élimine les personnages correspondants quand la réponse est non', () => {
+  it("n'élimine aucun personnage automatiquement quand la réponse est non", () => {
     let state = playToTurns();
     state = reduceGame(
       state,
@@ -78,17 +76,15 @@ describe('moteur de jeu local', () => {
     );
     state = reduceGame(state, { type: 'ANSWER_QUESTION', answer: 'no' }, deck);
 
-    expect(state.eliminated.p1).toContain('ondine');
-    expect(state.eliminated.p1).toContain('gouttelune');
-    expect(state.eliminated.p1).not.toContain('flamillon');
+    expect(state.eliminated.p1).toEqual([]);
   });
 
   it('bascule manuellement un personnage entre éliminé et présent', () => {
     let state = playToTurns();
     state = reduceGame(state, { type: 'TOGGLE_ELIMINATE', characterId: 'flamillon' }, deck);
-    expect(state.eliminated.p1).toContain('flamillon');
+    expect(state.eliminated.p1).toEqual(['flamillon']);
     state = reduceGame(state, { type: 'TOGGLE_ELIMINATE', characterId: 'flamillon' }, deck);
-    expect(state.eliminated.p1).not.toContain('flamillon');
+    expect(state.eliminated.p1).toEqual([]);
   });
 
   it('termine la partie sur une bonne réponse', () => {
