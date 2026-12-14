@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react';
 import { CharacterCard } from '../../components/CharacterCard';
 import { Modal } from '../../components/Modal';
 import { NeonButton } from '../../components/NeonButton';
 import type { Character, Deck } from '../../game/deckSchema';
+import { deckAssetUrl } from '../../lib/assets';
+
 import {
   otherPlayer,
   type GameAction,
   type GameState,
 } from '../../game/engine';
-import { groupQuestions, type GeneratedQuestion } from '../../game/questions';
+import { createCustomQuestion, generateQuestions, groupQuestions, type GeneratedQuestion } from '../../game/questions';
 
 interface GameBoardProps {
   state: GameState;
@@ -37,6 +39,19 @@ export function GameBoard({ state, deck, characters, questions, dispatch }: Game
   const remaining = characters.length - myEliminated.size;
   const groups = useMemo(() => groupQuestions(deck, questions), [deck, questions]);
   const guessCharacter = characters.find((character) => character.id === guessId) ?? null;
+  const responderSecretId = state.secrets[opponent];
+  const responderSecret =
+    characters.find((c) => c.id === responderSecretId) ??
+    deck.characters.find((c) => c.id === responderSecretId) ??
+    null;
+  const [customQuestion, setCustomQuestion] = useState('');
+
+  function handleCustomSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!customQuestion.trim()) return;
+    dispatch({ type: 'ASK_QUESTION', question: createCustomQuestion(customQuestion) });
+    setCustomQuestion('');
+  }
 
   // Chaque joueur repart en mode « Éliminer » et sans sélection en cours.
   useEffect(() => {
@@ -138,9 +153,28 @@ export function GameBoard({ state, deck, characters, questions, dispatch }: Game
             <section className="glass p-4">
               <h2 className="font-display text-lg font-bold">Poser une question</h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-400">
-                {opponentName} répond par Oui ou Non. Les puces éliminent automatiquement les
-                personnages incompatibles.
+                {opponentName} répond par Oui ou Non. Élimine ensuite manuellement les personnages
+                incompatibles sur ton plateau.
               </p>
+              <form onSubmit={handleCustomSubmit} className="mt-3 flex gap-2">
+                <input
+                  type="text"
+                  value={customQuestion}
+                  onChange={(e) => setCustomQuestion(e.target.value)}
+                  maxLength={140}
+                  placeholder="Question libre (ex: A-t-il l'air gentil ?)"
+                  disabled={Boolean(state.pendingQuestion)}
+                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-night-950/60 px-3 py-2 text-xs text-ink-100 outline-none transition focus:border-neon-cyan/60"
+                />
+                <NeonButton
+                  type="submit"
+                  variant="ghost"
+                  className="px-3 py-1.5 text-xs"
+                  disabled={Boolean(state.pendingQuestion) || customQuestion.trim().length < 3}
+                >
+                  Poser
+                </NeonButton>
+              </form>
               <div className="mt-4 space-y-4">
                 {groups.map((group) => (
                   <div key={group.attribute}>
@@ -216,6 +250,23 @@ export function GameBoard({ state, deck, characters, questions, dispatch }: Game
             <h2 id="question-title" className="mt-2 font-display text-2xl font-bold">
               {pending.text}
             </h2>
+            {responderSecret && (
+              <div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3">
+                <img
+                  src={deckAssetUrl(deck.id, responderSecret.image)}
+                  alt={responderSecret.name}
+                  className="h-16 w-16 shrink-0 rounded-xl bg-night-900/60 object-contain p-1.5"
+                />
+                <div className="min-w-0">
+                  <p className="text-[11px] uppercase tracking-widest text-ink-400">
+                    Ton personnage secret
+                  </p>
+                  <p className="truncate font-display text-lg font-bold text-ink-100">
+                    {responderSecret.name}
+                  </p>
+                </div>
+              </div>
+            )}
             <p className="mt-3 text-sm text-ink-400">
               <strong className="text-ink-100">{opponentName}</strong>, réponds honnêtement :
             </p>

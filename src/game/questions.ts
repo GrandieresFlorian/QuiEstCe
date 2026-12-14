@@ -75,21 +75,22 @@ export function groupQuestions(deck: Deck, questions: GeneratedQuestion[]): Ques
  * Ex. « Est-ce de type Feu ? » + « Oui » élimine tous les non-Feu.
  */
 export function charactersEliminatedForAnswer(
-  deck: Deck,
-  question: GeneratedQuestion,
-  answer: QuestionAnswer,
-  characters: Deck['characters'] = deck.characters,
+  _deck: Deck,
+  _question: GeneratedQuestion,
+  _answer: QuestionAnswer,
+  _characters?: Deck['characters'],
 ): string[] {
-  if (!question.autoEliminate) return [];
+  return [];
+}
 
-  return characters
-    .filter((character) => {
-      const attrVal = character.attributes[question.attribute];
-      const matches = Array.isArray(attrVal)
-        ? attrVal.includes(String(question.value))
-        : attrVal === question.value;
-      const survives = answer === 'yes' ? matches : !matches;
-      return !survives;
-    })
-    .map((character) => character.id);
+export function createCustomQuestion(rawText: string): GeneratedQuestion {
+  const cleaned = rawText.trim().slice(0, 140);
+  const text = cleaned.endsWith('?') ? cleaned : `${cleaned} ?`;
+  return {
+    id: `custom:${Date.now()}`,
+    attribute: 'custom',
+    value: cleaned,
+    text,
+    autoEliminate: false,
+  };
 }

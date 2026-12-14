@@ -26,7 +26,7 @@ const steps = [
     number: '03',
     title: 'Pose les bonnes questions',
     description:
-      'Questions Oui/Non, élimination automatique des candidats, puis une réponse finale. Une mauvaise réponse coûte la partie.',
+      'Questions Oui/Non (prédéfinies ou libres), élimination manuelle des candidats, puis une réponse finale. Une mauvaise réponse coûte la partie.',
   },
 ];
 

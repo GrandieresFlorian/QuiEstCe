@@ -22,7 +22,7 @@ const sections = [
   {
     title: 'Les questions',
     paragraphs: [
-      "Le jeu propose des questions prédéfinies générées depuis les attributs du deck (élément, chapeau, ailes, cornes…). Quand la réponse est Oui, tous les personnages qui ne correspondent pas sont automatiquement éliminés, et inversement. Tu peux aussi rétablir un personnage éliminé par erreur d'un simple clic.",
+      "Le jeu propose des questions prédéfinies générées depuis les attributs du deck (élément, chapeau, ailes, cornes…), mais tu peux aussi écrire ta propre question libre. Après la réponse Oui ou Non de ton adversaire, clique sur les personnages pour les éliminer (ou les rétablir d'un simple clic).",
     ],
   },
   {

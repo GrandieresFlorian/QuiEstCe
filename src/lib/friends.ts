@@ -10,6 +10,7 @@ import {
   serverTimestamp,
   setDoc,
   where,
+  writeBatch,
   type Unsubscribe,
 } from 'firebase/firestore';
 import { getFirebase, useAuth } from './authStore';
@@ -135,9 +136,12 @@ export async function addFriendByCode(
   if (!target) return { ok: false, error: 'Aucun joueur trouvé pour ce code.' };
   if (target.uid === me.id) return { ok: false, error: "Tu ne peux pas t'ajouter toi-même." };
 
-  const myFriendRef = doc(db, 'users', me.id, 'friends', target.uid);
-  await setDoc(
-    myFriendRef,
+  const myPublic = await ensurePublicProfile();
+  const myFriendCode = myPublic?.friendCode ?? '';
+
+  const batch = writeBatch(db);
+  batch.set(
+    doc(db, 'users', me.id, 'friends', target.uid),
     {
       uid: target.uid,
       pseudo: target.pseudo,
@@ -146,6 +150,17 @@ export async function addFriendByCode(
     },
     { merge: true },
   );
+  batch.set(
+    doc(db, 'users', target.uid, 'friends', me.id),
+    {
+      uid: me.id,
+      pseudo: me.pseudo,
+      friendCode: myFriendCode,
+      since: serverTimestamp(),
+    },
+    { merge: true },
+  );
+  await batch.commit();
 
   return { ok: true, friend: { uid: target.uid, pseudo: target.pseudo, friendCode: target.friendCode } };
 }
@@ -154,7 +169,11 @@ export async function removeFriend(friendUid: string): Promise<void> {
   const db = await getDb();
   const me = currentProfile();
   if (!db || !me) return;
-  await deleteDoc(doc(db, 'users', me.id, 'friends', friendUid));
+
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'users', me.id, 'friends', friendUid));
+  batch.delete(doc(db, 'users', friendUid, 'friends', me.id));
+  await batch.commit();
 }
 
 export function subscribeFriends(onFriends: (friends: Friend[]) => void): Unsubscribe {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getDeckById } from '../../decks';
+
 import { CharacterCard } from '../../components/CharacterCard';
 import { Logo } from '../../components/Logo';
 import { Modal } from '../../components/Modal';
@@ -31,7 +32,7 @@ import {
   type OnlineRoom,
   type PrivateState,
 } from '../../lib/online';
-import { generateQuestions, groupQuestions, type GeneratedQuestion, type QuestionAnswer } from '../../game/questions';
+import { createCustomQuestion, generateQuestions, groupQuestions, type GeneratedQuestion, type QuestionAnswer } from '../../game/questions';
 import type { Character, Deck } from '../../game/deckSchema';
 
 export default function OnlineRoomPage() {
@@ -549,6 +550,14 @@ function OnlineBoard({
 }) {
   const [mode, setMode] = useState<'eliminate' | 'guess'>('eliminate');
   const [guessId, setGuessId] = useState<string | null>(null);
+  const [customQuestion, setCustomQuestion] = useState('');
+
+  function handleCustomSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!customQuestion.trim() || !isMyTurn || pending || room.pendingGuess) return;
+    onAsk(createCustomQuestion(customQuestion));
+    setCustomQuestion('');
+  }
   const isMyTurn = room.turnUid === uid;
   const myName = room.players[uid]?.name ?? 'Moi';
   const opponentUid = room.hostUid === uid ? room.guestUid : room.hostUid;
@@ -644,6 +653,25 @@ function OnlineBoard({
               <p className="mt-1 text-xs leading-relaxed text-ink-400">
                 {isMyTurn ? `Choisis une question à poser à ${opponentName}.` : `C'est au tour de ${opponentName}.`}
               </p>
+              <form onSubmit={handleCustomSubmit} className="mt-3 flex gap-2">
+                <input
+                  type="text"
+                  value={customQuestion}
+                  onChange={(e) => setCustomQuestion(e.target.value)}
+                  maxLength={140}
+                  placeholder="Question libre…"
+                  disabled={!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess)}
+                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-night-950/60 px-3 py-2 text-xs text-ink-100 outline-none transition focus:border-neon-cyan/60"
+                />
+                <NeonButton
+                  type="submit"
+                  variant="ghost"
+                  className="px-3 py-1.5 text-xs"
+                  disabled={!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess) || customQuestion.trim().length < 3}
+                >
+                  Poser
+                </NeonButton>
+              </form>
               <div className="mt-4 space-y-4">
                 {groups.map((group) => (
                   <div key={group.attribute}>
@@ -703,6 +731,23 @@ function OnlineBoard({
           <div>
             <p className="text-xs uppercase tracking-widest text-ink-400">Question de {opponentName}</p>
             <h2 id="question-title" className="mt-2 font-display text-2xl font-bold">{pending.text}</h2>
+            {mySecret && (
+              <div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3">
+                <img
+                  src={deckAssetUrl(deck.id, mySecret.image)}
+                  alt={mySecret.name}
+                  className="h-16 w-16 shrink-0 rounded-xl bg-night-900/60 object-contain p-1.5"
+                />
+                <div className="min-w-0">
+                  <p className="text-[11px] uppercase tracking-widest text-ink-400">
+                    Ton personnage secret
+                  </p>
+                  <p className="truncate font-display text-lg font-bold text-ink-100">
+                    {mySecret.name}
+                  </p>
+                </div>
+              </div>
+            )}
             <p className="mt-3 text-sm text-ink-400">Réponds honnêtement :</p>
             <div className="mt-6 grid grid-cols-2 gap-3">
               <NeonButton variant="success" onClick={() => onAnswer('yes')}>Oui</NeonButton>
