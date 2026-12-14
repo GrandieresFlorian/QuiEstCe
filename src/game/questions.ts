@@ -84,7 +84,10 @@ export function charactersEliminatedForAnswer(
 
   return characters
     .filter((character) => {
-      const matches = character.attributes[question.attribute] === question.value;
+      const attrVal = character.attributes[question.attribute];
+      const matches = Array.isArray(attrVal)
+        ? attrVal.includes(String(question.value))
+        : attrVal === question.value;
       const survives = answer === 'yes' ? matches : !matches;
       return !survives;
     })

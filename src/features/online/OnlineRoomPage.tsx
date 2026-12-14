@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getDeckById } from '../../decks';
 import { CharacterCard } from '../../components/CharacterCard';
 import { Logo } from '../../components/Logo';
 import { Modal } from '../../components/Modal';
 import { NeonButton } from '../../components/NeonButton';
-import { useCurrentUser } from '../../lib/authStore';
+import { useCurrentUser,useAuth } from '../../lib/authStore';
+import { deckAssetUrl } from '../../lib/assets';
 import { isFriendsAvailable, sendGameInvite, subscribeFriends, type Friend } from '../../lib/friends';
 import {
   answerQuestion,
@@ -16,8 +17,12 @@ import {
   joinRoom,
   pickSecret,
   requestRematch,
+  revealMySecretOnFinish,
   resolvePendingGuessIfNeeded,
   setReady,
+  sendChatMessage,
+  subscribeChat,
+  type ChatMessage,
   startGame,
   submitGuess,
   subscribePrivate,
@@ -41,6 +46,22 @@ export default function OnlineRoomPage() {
   const [joinError, setJoinError] = useState<string | null>(null);
   const [joining, setJoining] = useState(false);
   const [copied, setCopied] = useState(false);
+  const recordGameResult = useAuth((s) => s.recordGameResult);
+  const recordedOnlineRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!room || !uid || room.status !== 'finished') return;
+    if (priv.secret && !room.revealedSecrets?.[uid]) {
+      void revealMySecretOnFinish(code, uid, priv.secret);
+    }
+    if (user && room.winnerUid) {
+      const key = `${code}:${room.log.length}:${room.winnerUid}`;
+      if (recordedOnlineRef.current !== key) {
+        recordedOnlineRef.current = key;
+        void recordGameResult(room.winnerUid === uid ? 'win' : 'loss');
+      }
+    }
+  }, [room, uid, code, priv.secret, user, recordGameResult]);
 
   useEffect(() => {
     if (uid) return;
@@ -240,6 +261,7 @@ export default function OnlineRoomPage() {
           <OnlineResult
             room={room}
             deck={deck}
+            characters={activeCharacters}
             uid={uid!}
             onRematch={() => void requestRematch(code, uid!, deck)}
           />
@@ -671,6 +693,7 @@ function OnlineBoard({
                 </ul>
               )}
             </section>
+            <RoomChat code={room.code} uid={uid} myName={myName} />
           </aside>
         </div>
       </div>
@@ -726,11 +749,13 @@ function OnlineBoard({
 function OnlineResult({
   room,
   deck,
+  characters,
   uid,
   onRematch,
 }: {
   room: OnlineRoom;
   deck: Deck;
+  characters: Character[];
   uid: string;
   onRematch: () => void;
 }) {
@@ -757,7 +782,42 @@ function OnlineResult({
               : 'Mauvaise devinette : la partie bascule.'}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs text-ink-400">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {[uid, opponentUid].filter((id): id is string => Boolean(id)).map((playerId) => {
+              const secretId = room.revealedSecrets?.[playerId];
+              const char =
+                characters.find((c) => c.id === secretId) ??
+                deck.characters.find((c) => c.id === secretId);
+              const playerName = room.players[playerId]?.name ?? 'Joueur';
+              const isWinner = room.winnerUid === playerId;
+              return (
+                <div
+                  key={playerId}
+                  className={`rounded-2xl border p-4 ${
+                    isWinner ? 'border-neon-cyan/40 bg-neon-cyan/10' : 'border-white/10 bg-white/5'
+                  }`}
+                >
+                  <p className="text-xs uppercase tracking-widest text-ink-400">
+                    Secret de {playerName}
+                  </p>
+                  {char ? (
+                    <>
+                      <img
+                        src={deckAssetUrl(deck.id, char.image)}
+                        alt={char.name}
+                        className="mx-auto mt-3 h-32 w-32 rounded-2xl bg-night-900/60 object-contain p-2"
+                      />
+                      <p className="mt-3 font-display text-lg font-bold">{char.name}</p>
+                    </>
+                  ) : (
+                    <p className="mt-6 text-xs text-ink-400">En attente de révélation…</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-ink-400">
             <span className="chip">{room.log.length} question(s) posée(s)</span>
             <span className="chip">Salon {room.code}</span>
             <span className="chip">{deck.name}</span>
@@ -778,5 +838,49 @@ function OnlineResult({
         </div>
       </div>
     </div>
+  );
+}
+function RoomChat({ code, uid, myName }: { code: string; uid: string; myName: string }) {
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [draft, setDraft] = useState('');
+
+  useEffect(() => subscribeChat(code, setMessages), [code]);
+
+  async function handleSend(e: FormEvent) {
+    e.preventDefault();
+    if (!draft.trim()) return;
+    const text = draft;
+    setDraft('');
+    await sendChatMessage(code, uid, myName, text);
+  }
+
+  return (
+    <section className="glass p-4">
+      <h2 className="font-display text-lg font-bold">Chat</h2>
+      <div className="mt-3 max-h-44 space-y-2 overflow-y-auto pr-1 text-xs">
+        {messages.length === 0 ? (
+          <p className="text-ink-400">Aucun message.</p>
+        ) : (
+          messages.map((m) => (
+            <div key={m.id} className="rounded-xl bg-white/5 px-3 py-2">
+              <span className="font-semibold text-neon-cyan">{m.name} : </span>
+              <span className="text-ink-100">{m.text}</span>
+            </div>
+          ))
+        )}
+      </div>
+      <form onSubmit={handleSend} className="mt-3 flex gap-2">
+        <input
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          maxLength={200}
+          placeholder="Message…"
+          className="min-w-0 flex-1 rounded-xl border border-white/10 bg-night-950/60 px-3 py-2 text-xs text-ink-100 outline-none focus:border-neon-cyan/60"
+        />
+        <NeonButton type="submit" variant="ghost" className="px-3 py-1.5 text-xs" disabled={!draft.trim()}>
+          Envoyer
+        </NeonButton>
+      </form>
+    </section>
   );
 }

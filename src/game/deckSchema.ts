@@ -26,7 +26,7 @@ const characterSchema = z.object({
   image: z.string().min(1),
   attributes: z.record(
     z.string(),
-    z.union([z.string(), z.boolean()]),
+    z.union([z.string(), z.boolean(), z.array(z.string())]),
   ),
 });
 
@@ -98,15 +98,18 @@ const deckSchema = z
             path: ['characters', index, 'attributes', key],
           });
         }
-        if (
-          definition.kind === 'enum' &&
-          (typeof value !== 'string' || !definition.values.includes(value))
-        ) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: `Valeur invalide "${String(value)}" pour "${key}" (attendu : ${definition.values.join(', ')}).`,
-            path: ['characters', index, 'attributes', key],
-          });
+        if (definition.kind === 'enum') {
+          const vals = Array.isArray(value) ? value : [value];
+          if (
+            vals.length === 0 ||
+            vals.some((v) => typeof v !== 'string' || !definition.values.includes(v))
+          ) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              message: `Valeur invalide "${String(value)}" pour "${key}" (attendu : ${definition.values.join(', ')}).`,
+              path: ['characters', index, 'attributes', key],
+            });
+          }
         }
       });
     });

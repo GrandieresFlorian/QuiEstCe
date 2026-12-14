@@ -44,7 +44,7 @@ const sections = [
   {
     title: 'Et en ligne ?',
     paragraphs: [
-      "Le mode en ligne (salon privé, code à partager, synchronisation temps réel et chat) est en cours de développement. Il rejoindra le mode local dans une prochaine version.",
+      "Crée un salon privé depuis n'importe quel deck et partage le code à 5 caractères avec ton adversaire (ou invite directement un ami depuis ton profil). Les plateaux, questions et réponses sont synchronisés en temps réel.",
     ],
   },
 ];

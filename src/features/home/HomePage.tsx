@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { decks } from '../../decks';
@@ -6,6 +6,7 @@ import { DeckCard } from '../../components/DeckCard';
 import { SiteHeader } from '../../components/SiteHeader';
 import { deckAssetUrl } from '../../lib/assets';
 import { useCurrentUser } from '../../lib/authStore';
+
 import { deleteInvite, isFriendsAvailable, respondToInvite, subscribeInvites, type GameInvite } from '../../lib/friends';
 
 const steps = [
@@ -32,10 +33,34 @@ const steps = [
 export default function HomePage() {
   const firstDeck = decks[0];
   const totalCharacters = decks.reduce((sum, deck) => sum + deck.characters.length, 0);
+  const showcaseCharacters = useMemo(() => {
+    const all = decks.flatMap((deck) =>
+      deck.characters.map((character) => ({
+        deckId: deck.id,
+        character,
+      })),
+    );
+    for (let i = all.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [all[i], all[j]] = [all[j], all[i]];
+    }
+    return all.slice(0, 4);
+  }, []);
   const navigate = useNavigate();
   const [joinCode, setJoinCode] = useState('');
   const user = useCurrentUser();
   const [invites, setInvites] = useState<GameInvite[]>([]);
+  const [search, setSearch] = useState('');
+  const [selectedTheme, setSelectedTheme] = useState<string>('all');
+
+  const themes = Array.from(new Set(decks.map((d) => d.theme)));
+  const filteredDecks = decks.filter((deck) => {
+    const matchesTheme = selectedTheme === 'all' || deck.theme === selectedTheme;
+    const q = search.trim().toLowerCase();
+    const matchesSearch =
+      !q || deck.name.toLowerCase().includes(q) || deck.description.toLowerCase().includes(q);
+    return matchesTheme && matchesSearch;
+  });
 
   useEffect(() => {
     if (!user || !isFriendsAvailable()) {
@@ -52,7 +77,7 @@ export default function HomePage() {
   }
 
   async function handleAcceptInvite(invite: GameInvite) {
-    await respondToInvite(invite.id, 'accepted');
+    await deleteInvite(invite.id);
     navigate(`/online/${invite.roomCode}`);
   }
 
@@ -120,36 +145,37 @@ export default function HomePage() {
             </dl>
           </div>
 
-          {firstDeck && (
-            <div className="relative">
+          {showcaseCharacters.length > 0 && (
+            <div className="relative pb-6">
               <div
                 className="absolute inset-10 rounded-full bg-neon-violet/25 blur-3xl"
                 aria-hidden
               />
               <div className="relative grid grid-cols-2 gap-4">
-                {firstDeck.characters.slice(0, 4).map((character, index) => (
+                {showcaseCharacters.map(({ deckId, character }, index) => (
                   <motion.div
-                    key={character.id}
+                    key={`${deckId}-${character.id}`}
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.08 * index, duration: 0.5, ease: 'easeOut' }}
-                    className={index % 2 === 0 ? 'translate-y-4' : ''}
                   >
                     <div className="glass overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-neon-cyan/40">
-                      <img
-                        src={deckAssetUrl(firstDeck.id, character.image)}
-                        alt={character.name}
-                        className="aspect-square w-full object-cover"
-                        loading={index < 2 ? 'eager' : 'lazy'}
-                      />
-                      <p className="px-3 py-2 text-sm font-semibold">{character.name}</p>
+                      <div className="aspect-square w-full bg-night-900/50 p-2">
+                        <img
+                          src={deckAssetUrl(deckId, character.image)}
+                          alt={character.name}
+                          className="h-full w-full object-contain"
+                          loading={index < 2 ? 'eager' : 'lazy'}
+                        />
+                      </div>
+                      <p className="truncate px-3 py-2 text-sm font-semibold">{character.name}</p>
                     </div>
                   </motion.div>
                 ))}
               </div>
-              <div className="glass absolute -bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-xs text-ink-300 shadow-xl shadow-black/40">
+              <div className="glass absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs text-ink-300 shadow-xl shadow-black/40">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-neon-lime" />
-                {firstDeck.characters.length} personnages prêts à jouer
+                {totalCharacters} personnages prêts à jouer
               </div>
             </div>
           )}
@@ -196,8 +222,36 @@ export default function HomePage() {
               sont ajoutés régulièrement par le créateur.
             </p>
           </div>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedTheme('all')}
+                className={`chip ${selectedTheme === 'all' ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100' : ''}`}
+              >
+                Tous ({decks.length})
+              </button>
+              {themes.map((theme) => (
+                <button
+                  key={theme}
+                  type="button"
+                  onClick={() => setSelectedTheme(theme)}
+                  className={`chip capitalize ${selectedTheme === theme ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100' : ''}`}
+                >
+                  {theme}
+                </button>
+              ))}
+            </div>
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Rechercher un deck…"
+              className="w-full rounded-xl border border-white/10 bg-night-950/60 px-4 py-2 text-sm text-ink-100 outline-none transition focus:border-neon-cyan/60 sm:w-64"
+            />
+          </div>
           <div className="grid gap-6 md:grid-cols-2">
-            {decks.map((deck) => (
+            {filteredDecks.map((deck) => (
               <DeckCard key={deck.id} deck={deck} />
             ))}
           </div>

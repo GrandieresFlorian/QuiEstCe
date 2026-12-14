@@ -72,12 +72,12 @@ const NAMES_FR = [
 ];
 
 const EVOLVED = new Set([
-  2,3,5,6,8,9,11,12,14,15,17,18,20,22,24,26,28,30,31,33,34,36,38,40,42,44,45,47,49,51,53,55,57,59,61,62,64,65,68,
-  70,71,73,75,76,78,80,82,85,87,89,91,93,94,97,99,101,103,105,110,112,117,119,121,122,124,125,126,130,134,135,136,
-  139,141,143,148,149,
+  2,3,5,6,8,9,11,12,14,15,17,18,20,22,24,26,28,30,31,33,34,36,38,40,42,44,45,47,49,51,53,55,57,59,61,62,64,65,
+  67,68,70,71,73,75,76,78,80,82,85,87,89,91,93,94,97,99,101,103,105,110,112,117,119,121,130,134,135,136,
+  139,141,148,149,
 ]);
 
-const WINGED = new Set([6,12,16,17,18,21,22,42,83,84,85,123,130,142,144,145,146,149]);
+const WINGED = new Set([6,12,15,16,17,18,21,22,41,42,49,83,84,85,123,142,144,145,146,149]);
 const LEGENDARY = new Set([144,145,146,150,151]);
 
 function slugify(name) {
@@ -104,7 +104,7 @@ async function fetchPokemon(dex) {
   const speciesRes = await fetch(p.species.url);
   if (!speciesRes.ok) throw new Error(`PokéAPI species/${dex}: ${speciesRes.status}`);
   const s = await speciesRes.json();
-  const type = TYPE_FR[p.types[0].type.name] ?? p.types[0].type.name;
+  const types = p.types.map((t) => TYPE_FR[t.type.name] ?? t.type.name);
   const color = COLOR_FR[s.color?.name] ?? s.color?.name ?? 'gris';
   const name = NAMES_FR[dex - 1];
   return {
@@ -112,7 +112,7 @@ async function fetchPokemon(dex) {
     name,
     image: ARTWORK(dex),
     attributes: {
-      type,
+      type: types.length === 1 ? types[0] : types,
       taille: sizeFromHeight(p.height),
       couleur: color,
       legendaire: LEGENDARY.has(dex),

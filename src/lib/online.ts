@@ -13,7 +13,56 @@ import { isFirebaseConfigured } from './firebase';
 import type { Deck } from '../game/deckSchema';
 import { pickActiveCharacterIds, type FinishReason } from '../game/engine';
 import { charactersEliminatedForAnswer, type GeneratedQuestion, type QuestionAnswer } from '../game/questions';
+import { addDoc, collection, limit, orderBy, query } from 'firebase/firestore';
 
+export interface ChatMessage {
+  id: string;
+  uid: string;
+  name: string;
+  text: string;
+  createdAt?: unknown;
+}
+
+export async function sendChatMessage(
+  code: string,
+  uid: string,
+  name: string,
+  textRaw: string,
+): Promise<void> {
+  const db = await getDb();
+  const text = textRaw.trim().slice(0, 200);
+  if (!db || !text) return;
+  await addDoc(collection(db, 'rooms', code, 'messages'), {
+    uid,
+    name: name.trim().slice(0, 16) || 'Joueur',
+    text,
+    createdAt: serverTimestamp(),
+  });
+}
+
+export function subscribeChat(
+  code: string,
+  onMessages: (messages: ChatMessage[]) => void,
+): Unsubscribe {
+  let unsub: Unsubscribe = () => {};
+  void getDb().then((db) => {
+    if (!db) return;
+    const q = query(
+      collection(db, 'rooms', code, 'messages'),
+      orderBy('createdAt', 'asc'),
+      limit(50),
+    );
+    unsub = onSnapshot(q, (snap) => {
+      onMessages(
+        snap.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<ChatMessage, 'id'>),
+        })),
+      );
+    });
+  });
+  return () => unsub();
+}
 export type RoomStatus = 'lobby' | 'picking' | 'playing' | 'finished';
 
 export interface RoomPublicPlayer {
@@ -51,6 +100,7 @@ export interface OnlineRoom {
   log: RoomLogEntry[];
   winnerUid: string | null;
   finishReason: FinishReason | null;
+  revealedSecrets?: Record<string, string>;
   rematchHost: boolean;
   rematchGuest: boolean;
   createdAt?: unknown;
@@ -425,6 +475,7 @@ export async function resolvePendingGuessIfNeeded(
       status: 'finished',
       winnerUid: correct ? guess.byUid : myUid,
       finishReason: correct ? 'correct-guess' : 'wrong-guess',
+      [`revealedSecrets.${myUid}`]: mySecret,
       pendingGuess: null,
       pendingQuestion: null,
       updatedAt: serverTimestamp(),
@@ -471,5 +522,16 @@ export async function requestRematch(code: string, uid: string, deck: Deck): Pro
     } else {
       tx.update(ref, { rematchHost, rematchGuest, updatedAt: serverTimestamp() });
     }
+  });
+}
+export async function revealMySecretOnFinish(
+  code: string,
+  uid: string,
+  secret: string | null,
+): Promise<void> {
+  const db = await getDb();
+  if (!db || !secret) return;
+  await updateDoc(doc(db, 'rooms', code), {
+    [`revealedSecrets.${uid}`]: secret,
   });
 }

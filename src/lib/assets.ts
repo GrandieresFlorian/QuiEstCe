@@ -32,11 +32,14 @@ const knownColors: Record<string, string> = {
 };
 
 /** Couleur d'accent déduite de la première valeur texte d'un personnage. */
-export function characterAccent(attributes: Record<string, string | boolean>): string {
-  for (const value of Object.values(attributes)) {
-    if (typeof value === 'string' && knownColors[value]) {
+export function characterAccent(
+  attributes: Record<string, string | boolean | string[]>,
+): string {
+  for (const raw of Object.values(attributes)) {
+    const value = Array.isArray(raw) ? raw[0] : raw;
+    if (typeof value === 'string' && value in knownColors) {
       return knownColors[value];
     }
   }
-  return '#8b5cf6';
+  return '#22d3ee';
 }
