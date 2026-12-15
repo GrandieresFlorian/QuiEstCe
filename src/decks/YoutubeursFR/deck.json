@@ -1,0 +1,1790 @@
+{
+  "id": "youtubeurs-fr",
+  "name": "YouTubeurs & Streamers FR (145)",
+  "description": "145 créateurs francophones incontournables de YouTube et Twitch : Gaming, Humour, Vulgarisation, Lifestyle et Sport. Une partie utilise un tirage aléatoire de 50 créateurs.",
+  "theme": "youtube",
+  "cover": "cover.png",
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "attributes": {
+    "categorie": {
+      "label": "Catégorie principale",
+      "kind": "enum",
+      "values": [
+        "Gaming & Streaming",
+        "Humour & Divertissement",
+        "Vulgarisation & Culture",
+        "Lifestyle, Cuisine & Sport"
+      ],
+      "questionPrefix": "Ce créateur est-il principalement connu dans la catégorie"
+    },
+    "genre": {
+      "label": "Genre",
+      "kind": "enum",
+      "values": [
+        "Homme",
+        "Femme"
+      ],
+      "questionPrefix": "Ce créateur est-il un(e)"
+    },
+    "duo": {
+      "label": "Connu en duo / collectif",
+      "kind": "boolean",
+      "question": "Est-il principalement connu pour un duo ou un collectif (McFly & Carlito, Wankil, Vilebrequin, JDG, Trash…) ?"
+    },
+    "twitch": {
+      "label": "Streameur Twitch actif",
+      "kind": "boolean",
+      "question": "Est-il aussi (ou principalement) connu comme streameur sur Twitch (ZEvent, GP Explorer…) ?"
+    },
+    "ancien": {
+      "label": "Pionnier (avant 2016)",
+      "kind": "boolean",
+      "question": "Était-il déjà célèbre sur YouTube avant 2016 ?"
+    }
+  },
+  "characters": [
+    {
+      "id": "squeezie",
+      "name": "Squeezie",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Squeezie_Zack_en_Roue_Libre_2025.png/500px-Squeezie_Zack_en_Roue_Libre_2025.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "gotaga",
+      "name": "Gotaga",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gotaga_2026.jpg/500px-Gotaga_2026.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "amine",
+      "name": "Aminematue",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/AmineMaTu%C3%A9%2C_De_Twittos_%C3%A0_Top_Streameur_-_Zack_en_Roue_Libre_avec_AmineMaTu%C3%A9_%28S05E04%29_2-49_%28cropped%29.png/500px-AmineMaTu%C3%A9%2C_De_Twittos_%C3%A0_Top_Streameur_-_Zack_en_Roue_Libre_avec_AmineMaTu%C3%A9_%28S05E04%29_2-49_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "billy",
+      "name": "RebeuDeter (Billy)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/RebeuDeter_dans_Zack_en_Roue_Libre_2024.png/500px-RebeuDeter_dans_Zack_en_Roue_Libre_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "kameto",
+      "name": "Kameto",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Kameto-ZN-2026_%28cropped%29.png/500px-Kameto-ZN-2026_%28cropped%29.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "zerator",
+      "name": "ZeratoR",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/ZeratoR%2C_lors_du_ZEVENT_2025.jpg/500px-ZeratoR%2C_lors_du_ZEVENT_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "antoine-daniel",
+      "name": "Antoine Daniel",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Portrait_de_Antoine_Daniel_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg/500px-Portrait_de_Antoine_Daniel_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "joueur-du-grenier",
+      "name": "Joueur du Grenier (Frédéric Molas)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/2018_S%C3%A9bastien_Rassiat_Fr%C3%A9d%C3%A9ric_molas.png/500px-2018_S%C3%A9bastien_Rassiat_Fr%C3%A9d%C3%A9ric_molas.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "seb-du-grenier",
+      "name": "Seb du Grenier (Sébastien Rassiat)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/2018_S%C3%A9bastien_Rassiat_Fr%C3%A9d%C3%A9ric_molas.png/500px-2018_S%C3%A9bastien_Rassiat_Fr%C3%A9d%C3%A9ric_molas.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "mistermv",
+      "name": "MisterMV",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Xavier_Dang.jpg/500px-Xavier_Dang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "domingo",
+      "name": "Domingo",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Iglesia_de_Santo_Domingo%2C_Lima%2C_Per%C3%BA%2C_2015-07-28%2C_DD_52-54_HDR.JPG/500px-Iglesia_de_Santo_Domingo%2C_Lima%2C_Per%C3%BA%2C_2015-07-28%2C_DD_52-54_HDR.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "etoiles",
+      "name": "Étoiles",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Etoiles_%28Rayenne_Guendil%29_lors_du_ZEVENT_2025.jpg/500px-Etoiles_%28Rayenne_Guendil%29_lors_du_ZEVENT_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "ponce",
+      "name": "Ponce",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Aur%C3%A9lien_Gilles_%28Ponce%29_lors_du_ZEVENT_2025.jpg/500px-Aur%C3%A9lien_Gilles_%28Ponce%29_lors_du_ZEVENT_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "baghera-jones",
+      "name": "Baghera Jones",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Baghera.jpg/500px-Baghera.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "horty",
+      "name": "Horty",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Horty_Underscore_lors_du_ZEVENT_2025_-_02.jpg/500px-Horty_Underscore_lors_du_ZEVENT_2025_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "maghla",
+      "name": "Maghla",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Portrait_de_Maghla_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg/500px-Portrait_de_Maghla_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "ultima",
+      "name": "Ultia",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ultia_lors_du_ZEVENT_2026_-_Par_Micka%C3%ABl_Schauli.jpg/500px-Ultia_lors_du_ZEVENT_2026_-_Par_Micka%C3%ABl_Schauli.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "jeel",
+      "name": "Jeel",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Alexandra_Ropel%C3%A9.jpg/500px-Alexandra_Ropel%C3%A9.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "locklear",
+      "name": "Locklear",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Locklear_%28streamer%29.jpg/500px-Locklear_%28streamer%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "doigby",
+      "name": "Doigby",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Doigby%2C_lors_du_ZEVENT_2025.jpg/500px-Doigby%2C_lors_du_ZEVENT_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "chowh1",
+      "name": "Chowh1",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/ChowH1_en_stream_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg/500px-ChowH1_en_stream_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "sardoche",
+      "name": "Sardoche",
+      "image": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "sunday",
+      "name": "Domingo / Brawks",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Brawks_en_2024.png/500px-Brawks_en_2024.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "diablox9",
+      "name": "Diablox9",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/DiabloX9_%28cropped%29.png/500px-DiabloX9_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "wartek",
+      "name": "WaRTeK",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Anil_%28Wartek%29_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg/500px-Anil_%28Wartek%29_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "aypierre",
+      "name": "Aypierre",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/2019-06_ZrT_Trackmania_Cup_35.jpg/500px-2019-06_ZrT_Trackmania_Cup_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "fanta",
+      "name": "TheFantasio974",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/FantaBobTGS.png/500px-FantaBobTGS.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "bob-lennon",
+      "name": "Bob Lennon",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/2018-06_Bob_Lennon_11.jpg/500px-2018-06_Bob_Lennon_11.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "fuze-iii",
+      "name": "Fuze III",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/No_1_DA_Percussion_Fuze_Mk_III_Diagram.jpg/500px-No_1_DA_Percussion_Fuze_Mk_III_Diagram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "frigiel",
+      "name": "Frigiel",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Frigiel_en_2025_dans_Zack_en_Roue_Libre.png/500px-Frigiel_en_2025_dans_Zack_en_Roue_Libre.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "siphano",
+      "name": "Siphano",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%22Siphano%22_%2822765389813%29.jpg/500px-%22Siphano%22_%2822765389813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "guill",
+      "name": "Guill",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Marshall_Guill%2C_Georgia_Tech.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "nino-mssclick",
+      "name": "Nino MssClick",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Manoscritto_n._P_MSS_0927_II_Fondo_Principale_%28Biblioteca_%27Joppi%27_-_Udine%29_%28IA_P_MSS_0927_II%29.pdf/page1-500px-Manoscritto_n._P_MSS_0927_II_Fondo_Principale_%28Biblioteca_%27Joppi%27_-_Udine%29_%28IA_P_MSS_0927_II%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "galax",
+      "name": "Galax",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Main_St_Galax_Va.JPG/500px-Main_St_Galax_Va.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "byilhann",
+      "name": "Byilhann",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Byilhan_lors_du_ZEVENT_2025.jpg/500px-Byilhan_lors_du_ZEVENT_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "nico-la",
+      "name": "Nico_là",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Carduelis_carduelis_%282012%29.jpg/500px-Carduelis_carduelis_%282012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "flamby",
+      "name": "Flamby",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Flanby_n01.jpg/500px-Flanby_n01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "anyme",
+      "name": "Anyme023",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Le_streamer_Anyme_lors_du_ZEVENT_2026.jpg/500px-Le_streamer_Anyme_lors_du_ZEVENT_2026.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "jeanfils",
+      "name": "Jeanfils",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/1956_juin_p%C3%A8res_assomptionnistes_et_%C3%A9l%C3%A8ves_Gosselies.jpg/500px-1956_juin_p%C3%A8res_assomptionnistes_et_%C3%A9l%C3%A8ves_Gosselies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "bouzi",
+      "name": "Bouzi",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/L%27Ilot_de_Bouzi_en_rade_de_Nauplie%2C_RP-F-F25728-BF.jpg/500px-L%27Ilot_de_Bouzi_en_rade_de_Nauplie%2C_RP-F-F25728-BF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "pfut",
+      "name": "PFUT",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Pfut_en_2022.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "grimkujow",
+      "name": "Grimkujow",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/On_D%C3%89GUSTE_le_Meilleur_Kebab_de_France_%28ft._Domingo_et_Grimkujow%29.webm/500px-On_D%C3%89GUSTE_le_Meilleur_Kebab_de_France_%28ft._Domingo_et_Grimkujow%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "terracid",
+      "name": "Terracid (Wankil)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Wankil_Studio_Logo.png/500px-Wankil_Studio_Logo.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "laink",
+      "name": "Laink (Wankil)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Wankil_Studio_Logo.png/500px-Wankil_Studio_Logo.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "cyprien",
+      "name": "Cyprien",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Cyprien_en_2022.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "norman",
+      "name": "Norman Thavaud",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Norman_Thavaud_Cannes_2015.jpg/500px-Norman_Thavaud_Cannes_2015.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "mcfly",
+      "name": "McFly (David Coscas)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/McFly_et_Carlito_au_ZEvent_2026.jpg/500px-McFly_et_Carlito_au_ZEvent_2026.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "carlito",
+      "name": "Carlito (Raphaël Carlier)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/McFly_et_Carlito_au_ZEvent_2026.jpg/500px-McFly_et_Carlito_au_ZEvent_2026.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "michou",
+      "name": "Michou",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Michou_2023.jpg/500px-Michou_2023.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "inoxtag",
+      "name": "Inoxtag",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Inoxtag-2023.jpg/500px-Inoxtag-2023.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "mastu",
+      "name": "Mastu",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mastu_lors_du_ZEVENT_2025.jpg/500px-Mastu_lors_du_ZEVENT_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "theodort",
+      "name": "Théodort",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/71/Theodort_rappeur_et_vid%C3%A9aste.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "joyca",
+      "name": "Joyca",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Jordan_Rondelli_%28Joyca%29_lors_du_ZEVENT_2025.jpg/500px-Jordan_Rondelli_%28Joyca%29_lors_du_ZEVENT_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "amixem",
+      "name": "Amixem",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Amixem_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg/500px-Amixem_-_ZEVENT_2026_par_Micka%C3%ABl_Schauli.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "vodk",
+      "name": "VodK",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/DKD-Airport.jpg/500px-DKD-Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "neoxi",
+      "name": "Neoxi",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Treasury_bulletin_%28IA_treasurybulletin1950unitfeb%29.pdf/page1-500px-Treasury_bulletin_%28IA_treasurybulletin1950unitfeb%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "cyril-mp4",
+      "name": "Cyrilmp4",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/CYRILmp4_-_Cyril_SOUDANT.jpg/500px-CYRILmp4_-_Cyril_SOUDANT.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "maxime-biaggi",
+      "name": "Maxime Biaggi",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Maxime_Biaggi_en_2025.jpg/500px-Maxime_Biaggi_en_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "djilsi",
+      "name": "Djilsi",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Djilsi_1.png/500px-Djilsi_1.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "lebouseuh",
+      "name": "LeBouseuh",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/LeBouseuh.jpg/500px-LeBouseuh.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "pidi",
+      "name": "Pidi",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Nasrani_Pidi_Kozhi.jpg/500px-Nasrani_Pidi_Kozhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "valouzz",
+      "name": "Valouzz",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Valouzz.png/500px-Valouzz.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "doc-jazy",
+      "name": "Doc Jazy",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/EUD_2007-838.pdf/page1-500px-EUD_2007-838.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "dobby",
+      "name": "Dobby",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Dobby_%28Harry_Potter%29-body.jpg/500px-Dobby_%28Harry_Potter%29-body.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "apo",
+      "name": "Apolline (Apo)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/R%C3%A9alisatrice_Apolline_Traor%C3%A9.jpg/500px-R%C3%A9alisatrice_Apolline_Traor%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "mister-v",
+      "name": "Mister V (Yvick Letexier)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Mister_V_en_2022.png/500px-Mister_V_en_2022.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "hugo-tout-seul",
+      "name": "Hugo Tout Seul",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Dieu%2C_par_Victor_Hugo%2C_1891.djvu/page1-500px-Dieu%2C_par_Victor_Hugo%2C_1891.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "natoo",
+      "name": "Natoo",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Natoo_avantpremiere_grandrex.jpg/500px-Natoo_avantpremiere_grandrex.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "andy-raconte",
+      "name": "Andy Raconte",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Andy_Raconte_Montpellier.jpg/500px-Andy_Raconte_Montpellier.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "gaelle-garcia-diaz",
+      "name": "Gaëlle Garcia Diaz",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Ga%C3%ABlle_Garcia_Diaz_en_2025.png/500px-Ga%C3%ABlle_Garcia_Diaz_en_2025.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "juju-fitcats",
+      "name": "Juju Fitcats",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Photo_Jujufitcats_2.jpg/500px-Photo_Jujufitcats_2.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "tibo-inshape",
+      "name": "Tibo InShape",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Tibo_InShape_en_2021.png/500px-Tibo_InShape_en_2021.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "greg-guillotin",
+      "name": "Greg Guillotin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Greg_Guillotin_in_2020.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "remi-gaillard",
+      "name": "Rémi Gaillard",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/R%C3%A9mi_Gaillard_-_O_Tour_de_la_Bulle_-_2011_-_P1250410_-_2011-09-17.jpg/500px-R%C3%A9mi_Gaillard_-_O_Tour_de_la_Bulle_-_2011_-_P1250410_-_2011-09-17.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "gonzague",
+      "name": "Gonzague",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/%C3%89glise_Saint-Louis_de_Gonzague_01.jpg/500px-%C3%89glise_Saint-Louis_de_Gonzague_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "kemar",
+      "name": "Kemar",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Kemar_in_2017_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "jhon-rachid",
+      "name": "Jhon Rachid",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mohamed_Ketfi.png/500px-Mohamed_Ketfi.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "wil-aime",
+      "name": "Wil Aime",
+      "image": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "seb-la-frite",
+      "name": "Seb (Seb la Frite)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/S%C3%A9bastien_Frit_-_SEB.jpg/500px-S%C3%A9bastien_Frit_-_SEB.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "sofyan",
+      "name": "Sofyan",
+      "image": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "ludovik",
+      "name": "Ludovik",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ludovik.jpg/500px-Ludovik.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "jerome-niel",
+      "name": "Jérôme Niel",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/J%C3%A9r%C3%B4me_Niel_at_Series_mania_2026_for_Lucky_Luke.jpg/500px-J%C3%A9r%C3%B4me_Niel_at_Series_mania_2026_for_Lucky_Luke.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "paul-cabannes",
+      "name": "Paul Cabannes",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Foto_do_Paul_Cabannes.jpg/500px-Foto_do_Paul_Cabannes.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "ben-nevert",
+      "name": "Ben Névert",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Miscellaneous_tracts_%28IA_miscellaneoustra01gedd%29.pdf/page1-500px-Miscellaneous_tracts_%28IA_miscellaneoustra01gedd%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "morgan-vs",
+      "name": "Morgan VS",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2014-10-08_12_59_44_Sign_along_Tahoe_Road_at_the_entrance_to_Kingston%2C_Nevada%2C_with_Bunker_Hill_visible_in_the_background.JPG/500px-2014-10-08_12_59_44_Sign_along_Tahoe_Road_at_the_entrance_to_Kingston%2C_Nevada%2C_with_Bunker_Hill_visible_in_the_background.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "enzo-tais-toi",
+      "name": "Enzo, tais-toi !",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Il_Friuli_giornale_politico-amministrativo-letterario-commerciale_n._94_%281905%29_%28IA_IlFriuli_94-1905%29.pdf/page1-500px-Il_Friuli_giornale_politico-amministrativo-letterario-commerciale_n._94_%281905%29_%28IA_IlFriuli_94-1905%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "mahdi-ba",
+      "name": "Mahdi Ba",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Kabood_%28Blue%29_mosque%2C_Tabriz%2C_Iran.jpg/500px-Kabood_%28Blue%29_mosque%2C_Tabriz%2C_Iran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "hugoposay",
+      "name": "HugoPOSAY",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Hugopos%C3%A9_en_2023.png/500px-Hugopos%C3%A9_en_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "sundae",
+      "name": "Sundae",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Strawberry_Ice_Cream_Sundae_%2826853326784%29.jpg/500px-Strawberry_Ice_Cream_Sundae_%2826853326784%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Humour & Divertissement",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "hugo-decrypte",
+      "name": "HugoDécrypte (Hugo Travers)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hugo_Travers_2022.png/500px-Hugo_Travers_2022.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "gaspard-g",
+      "name": "Gaspard G",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Gaspard_%22G%22_Guermonprez_2020.jpg/500px-Gaspard_%22G%22_Guermonprez_2020.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "dr-nozman",
+      "name": "Dr Nozman",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Dr_Nozman_Geekopolis_2015.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "dirtybiology",
+      "name": "DirtyBiology (Léo Grasset)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/L%C3%A9o_Grasset%2C_en_conf%C3%A9rence_%282017%29.jpg/500px-L%C3%A9o_Grasset%2C_en_conf%C3%A9rence_%282017%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "e-penser",
+      "name": "e-penser (Bruce Benamran)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/2018-06_Bruce_Benamran_10.jpg/500px-2018-06_Bruce_Benamran_10.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "nota-bene",
+      "name": "Nota Bene (Benjamin Brillaud)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Benjamin_Brillaud.jpg/500px-Benjamin_Brillaud.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "axolot",
+      "name": "Axolot (Patrick Baud)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Patrick_Baud.jpg/500px-Patrick_Baud.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "poisson-fecond",
+      "name": "Poisson Fécond (Chris)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Poisson_F%C3%A9cond_en_2023.png/500px-Poisson_F%C3%A9cond_en_2023.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "doc-seven",
+      "name": "Doc Seven",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Doc_Seven_2017.jpg/500px-Doc_Seven_2017.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "trash",
+      "name": "Trash (Neoxys)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Waste_in_Sierra_Leone.jpg/500px-Waste_in_Sierra_Leone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "astronogeek",
+      "name": "AstronoGeek",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Arnaud_Thiry_2025.jpg/500px-Arnaud_Thiry_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "scienceetonnante",
+      "name": "ScienceÉtonnante (David Louapre)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/David_Louapre_2018.jpg/500px-David_Louapre_2018.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "micmaths",
+      "name": "Micmaths (Mickaël Launay)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Mickael_Launay_Livre_sur_la_Place_30003.jpg/500px-Mickael_Launay_Livre_sur_la_Place_30003.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "scilabus",
+      "name": "Scilabus (Viviane Lalande)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Viviane_Lalande.jpg/500px-Viviane_Lalande.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "manon-bril",
+      "name": "Manon Bril (C'est une autre histoire)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Manon_Brill_2025.jpg/500px-Manon_Brill_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "charlie-danger",
+      "name": "Charlie Danger (Les Revues du Monde)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Charlie_Danger%2C_2022_%28cropped%29.jpg/500px-Charlie_Danger%2C_2022_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "linguisticae",
+      "name": "Linguisticae (Monté)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Romain_Filstroff_%28crop_%26_level%29.jpg/500px-Romain_Filstroff_%28crop_%26_level%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "hardisk",
+      "name": "Hardisk",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Seagate_ST33232A_hard_disk_inner_view.jpg/500px-Seagate_ST33232A_hard_disk_inner_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "leo-duff",
+      "name": "Léo Duff",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Jasmine_Duff%2C_VS_West_%284%29.jpg/500px-Jasmine_Duff%2C_VS_West_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "micode",
+      "name": "Micode",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Micode_en_2026_dans_Zack_en_Roue_Libre.png/500px-Micode_en_2026_dans_Zack_en_Roue_Libre.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "underscore",
+      "name": "Underscore_ (Micode)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/U%2B005F_Noto_Sans_20230107.stl/500px-U%2B005F_Noto_Sans_20230107.stl.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "joueur-du-grenier-bazar",
+      "name": "Le Fossoyeur de Films (François Theurel)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Fran%C3%A7ois_Theurel_2025.jpg/500px-Fran%C3%A7ois_Theurel_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "durendal",
+      "name": "Durendal",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Rocam_durandal_082005.jpg/500px-Rocam_durandal_082005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "intercut",
+      "name": "Intercut",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Cley_Mill%2C_Norfolk.jpg/500px-Cley_Mill%2C_Norfolk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "calmos",
+      "name": "Calmos",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Rachel_Brown_at_Femme_Fatales_Red_Carpet_%287374026898%29.jpg/500px-Rachel_Brown_at_Femme_Fatales_Red_Carpet_%287374026898%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "alt-236",
+      "name": "ALT 236",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Hansastra%C3%9Fe_236_Hansacenter-20151231_AltHhschhsn_%2831%29.JPG/500px-Hansastra%C3%9Fe_236_Hansacenter-20151231_AltHhschhsn_%2831%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "feldup",
+      "name": "Feldup",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Feldup_le_plus_bo.png/500px-Feldup_le_plus_bo.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "liv",
+      "name": "Liv (Livrement)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Liv_Ullmann_2024_%28cropped%29.png/500px-Liv_Ullmann_2024_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "kronomuzik",
+      "name": "Kronomuzik",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/PXL_20221104_200653937~2.jpg/500px-PXL_20221104_200653937~2.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "maskey",
+      "name": "Maskey",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Maskey_en_2022.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "pv-nova",
+      "name": "PV Nova",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/%C2%A9_PV_Nova_3.jpeg/500px-%C2%A9_PV_Nova_3.jpeg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "waxx",
+      "name": "Waxx",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Waxx_Live.jpg/500px-Waxx_Live.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "vilebrequin-sylvain",
+      "name": "Sylvain Levy (Vilebrequin)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Vilebrequin_logo.svg/500px-Vilebrequin_logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "vilebrequin-pierre",
+      "name": "Pierre Chabrier (Vilebrequin)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Vilebrequin_logo.svg/500px-Vilebrequin_logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": true,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "gmk",
+      "name": "GMK",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/GMK_Vid%C3%A9astre.webp?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "etchebest",
+      "name": "Philippe Etchebest",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Philippe_Etchebest_in_2018.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "herve-cuisine",
+      "name": "Hervé Cuisine",
+      "image": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "fastgoodcuisine",
+      "name": "FastGoodCuisine (Charles Gilles-Compagnon)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/FastGoodCuisine_en_2025.png/500px-FastGoodCuisine_en_2025.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "florian-onair",
+      "name": "FlorianOnAir",
+      "image": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "gurky",
+      "name": "Gurky",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Gurky.png/500px-Gurky.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "lena-situations",
+      "name": "Léna Situations (Léna Mahfouf)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Opening_ceremony_of_the_Deauville_American_Film_Festival_2026_%E2%80%94_Lena_Mahfouf_%28cropped%29.jpg/500px-Opening_ceremony_of_the_Deauville_American_Film_Festival_2026_%E2%80%94_Lena_Mahfouf_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "enjoyphoenix",
+      "name": "EnjoyPhoenix (Marie Lopez)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Marie_Lopez_%28EnjoyPhoenix%29%2C_lors_du_ZEVENT_2025.jpg/500px-Marie_Lopez_%28EnjoyPhoenix%29%2C_lors_du_ZEVENT_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "sananas",
+      "name": "Sananas",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Sananas_en_2015.png/500px-Sananas_en_2015.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "caroline-receveur",
+      "name": "Caroline Receveur",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Portrait_of_Maria_Carolina_Hubertina_van_Meijel_by_Peter_Heinrich_Windhausen_Vendu_Rotterdam_2018-11-13.jpg/500px-Portrait_of_Maria_Carolina_Hubertina_van_Meijel_by_Peter_Heinrich_Windhausen_Vendu_Rotterdam_2018-11-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "shera-kerienski",
+      "name": "Shéra Kerienski",
+      "image": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "paola-locatelli",
+      "name": "Paola Locatelli",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Paola_Locatelli_at_the_2026_Cannes_Film_Festival-69682.jpg/500px-Paola_Locatelli_at_the_2026_Cannes_Film_Festival-69682.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "romain-molina",
+      "name": "Romain Molina",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Romain_Molina_en_2026.png/500px-Romain_Molina_en_2026.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "wiloo",
+      "name": "Wiloo",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Wiloo_en_2023.png/500px-Wiloo_en_2023.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "deujna",
+      "name": "Deujna",
+      "image": "https://unavatar.io/youtube/deujna?fallback=https://unavatar.io/twitch/deujna",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Femme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "corobizar",
+      "name": "Corobizar",
+      "image": "https://unavatar.io/youtube/corobizar?fallback=https://unavatar.io/twitch/corobizar",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "skyart",
+      "name": "Skyyart",
+      "image": "https://unavatar.io/youtube/skyyart?fallback=https://unavatar.io/twitch/skyyart",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "mrlev12",
+      "name": "MrLEV12",
+      "image": "https://unavatar.io/youtube/mrlev12?fallback=https://unavatar.io/twitch/mrlev12",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": true
+      }
+    },
+    {
+      "id": "jltomy",
+      "name": "JLTomy",
+      "image": "https://unavatar.io/youtube/jltomy?fallback=https://unavatar.io/twitch/jltomy",
+      "attributes": {
+        "categorie": "Gaming & Streaming",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": true,
+        "ancien": false
+      }
+    },
+    {
+      "id": "sullivan-gwed",
+      "name": "Sulivan Gwed",
+      "image": "https://unavatar.io/youtube/sulivangwed?fallback=https://unavatar.io/twitch/sulivangwed",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    },
+    {
+      "id": "sylartichot",
+      "name": "Sylartichot",
+      "image": "https://unavatar.io/youtube/sylartichot?fallback=https://unavatar.io/twitch/sylartichot",
+      "attributes": {
+        "categorie": "Vulgarisation & Culture",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": false
+      }
+    },
+    {
+      "id": "akramjunior",
+      "name": "Akramjunior",
+      "image": "https://unavatar.io/youtube/akramjunior?fallback=https://unavatar.io/twitch/akramjunior",
+      "attributes": {
+        "categorie": "Lifestyle, Cuisine & Sport",
+        "genre": "Homme",
+        "duo": false,
+        "twitch": false,
+        "ancien": true
+      }
+    }
+  ]
+}

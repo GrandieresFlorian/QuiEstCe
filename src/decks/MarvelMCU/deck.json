@@ -1,0 +1,1130 @@
+{
+  "id": "marvel-mcu",
+  "name": "Marvel MCU (90)",
+  "description": "90 personnages emblématiques du Marvel Cinematic Universe : Avengers, Gardiens de la Galaxie, Asgardiens, Thunderbolts et vilains cultes. Une partie utilise un tirage aléatoire de 50 personnages.",
+  "theme": "marvel",
+  "cover": "cover.jpg",
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "attributes": {
+    "camp": {
+      "label": "Affiliation / Camp",
+      "kind": "enum",
+      "values": [
+        "Héros / Avengers",
+        "Asgard & Cosmique",
+        "Antihéros / Thunderbolts",
+        "Vilains"
+      ],
+      "questionPrefix": "Ton personnage appartient-il au camp"
+    },
+    "genre": {
+      "label": "Genre",
+      "kind": "enum",
+      "values": [
+        "Homme",
+        "Femme"
+      ],
+      "questionPrefix": "Ton personnage est-il un(e)"
+    },
+    "humain": {
+      "label": "Humain (Terrien)",
+      "kind": "boolean",
+      "question": "Ton personnage est-il un humain né sur Terre ?"
+    },
+    "pouvoirs": {
+      "label": "Pouvoirs / Mutations",
+      "kind": "boolean",
+      "question": "Ton personnage possède-t-il des super-pouvoirs, de la magie ou un sérum (hors simple armure/équipement) ?"
+    },
+    "masque": {
+      "label": "Porte un masque / casque",
+      "kind": "boolean",
+      "question": "Ton personnage porte-t-il un masque ou un casque au combat ?"
+    }
+  },
+  "characters": [
+    {
+      "id": "iron-man",
+      "name": "Iron Man (Tony Stark)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/9d/Iron_Man_Infobox.jpg/revision/latest/scale-to-width-down/258?cb=20240802142023",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "captain-america",
+      "name": "Captain America (Steve Rogers)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/9d/Captain_America_Infobox.jpg/revision/latest/scale-to-width-down/296?cb=20261124063745",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "thor",
+      "name": "Thor",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/2b/Thor_Infobox.jpg/revision/latest/scale-to-width-down/271?cb=20261208131301",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "hulk",
+      "name": "Hulk (Bruce Banner)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/29/Hulk_Infobox.jpg/revision/latest/scale-to-width-down/288?cb=20260925124237",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "black-widow",
+      "name": "Black Widow (Natasha Romanoff)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/3/3f/Black_Widow_Infobox.jpg/revision/latest/scale-to-width-down/270?cb=20261121021129",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "hawkeye",
+      "name": "Hawkeye (Clint Barton)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/5/5b/Hawkeye_Infobox.jpg/revision/latest/scale-to-width-down/342?cb=20240222145717",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "nick-fury",
+      "name": "Nick Fury",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/a3/Nick_Fury_Infobox.png/revision/latest/scale-to-width-down/314?cb=20240802141551",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "maria-hill",
+      "name": "Maria Hill",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/f/f4/Maria_Hill_Infobox.jpg/revision/latest/scale-to-width-down/296?cb=20250203210426",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "phil-coulson",
+      "name": "Phil Coulson",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/98/Phil_Coulson_Infobox.jpg/revision/latest/scale-to-width-down/279?cb=20250203215516",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "war-machine",
+      "name": "War Machine (James Rhodes)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/1/1d/War_Machine_Infobox.jpg/revision/latest/scale-to-width-down/279?cb=20231025163822",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "pepper-potts",
+      "name": "Pepper Potts (Rescue)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/d/d4/Rescue_Infobox.png/revision/latest/scale-to-width-down/229?cb=20231025192612",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "happy-hogan",
+      "name": "Happy Hogan",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/8/89/Happy_Hogan_Infobox.png/revision/latest/scale-to-width-down/256?cb=20240807203350",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "scarlet-witch",
+      "name": "Scarlet Witch (Wanda Maximoff)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/6/60/Scarlet_Witch_Infobox.jpg/revision/latest/scale-to-width-down/313?cb=20250203231704",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "quicksilver",
+      "name": "Quicksilver (Pietro Maximoff)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/1/1e/Quicksilver_Infobox.jpg/revision/latest/scale-to-width-down/322?cb=20241211144208",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "vision",
+      "name": "Vision",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/6/6e/Vision_Infobox.jpg/revision/latest/scale-to-width-down/268?cb=20261114045025",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "falcon",
+      "name": "Captain America (Sam Wilson)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/9d/Captain_America_Infobox.jpg/revision/latest/scale-to-width-down/296?cb=20261124063745",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "winter-soldier",
+      "name": "Soldat de l'Hiver (Bucky Barnes)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/21/Winter_Soldier_Infobox.jpg/revision/latest/scale-to-width-down/267?cb=20261124144129",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "ant-man",
+      "name": "Ant-Man (Scott Lang)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/4/46/Ant-Man_Infobox.png/revision/latest/scale-to-width-down/306?cb=20261121005828",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "wasp",
+      "name": "La Guêpe (Hope van Dyne)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/22/Wasp_Quantumania.jpg/revision/latest/scale-to-width-down/277?cb=20231124223547",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "hank-pym",
+      "name": "Hank Pym",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/0/0e/Hank_Pym_Quantumania.jpg/revision/latest/scale-to-width-down/286?cb=20231124223815",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "janet-van-dyne",
+      "name": "Janet van Dyne",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/c/c9/Janet_van_Dyne_Quantumania.jpg/revision/latest/scale-to-width-down/308?cb=20231124223739",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "captain-marvel",
+      "name": "Captain Marvel (Carol Danvers)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/3/3d/Captain_Marvel_Profile.png/revision/latest/scale-to-width-down/337?cb=20240120054800",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "monica-rambeau",
+      "name": "Monica Rambeau",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/d/dc/Monica_Rambeau_Profile.png/revision/latest/scale-to-width-down/314?cb=20240120054741",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "ms-marvel",
+      "name": "Ms. Marvel (Kamala Khan)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/22/Ms._Marvel_Infobox.png/revision/latest/scale-to-width-down/314?cb=20240120054811",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "spider-man",
+      "name": "Spider-Man (Peter Parker)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/4/41/Spider-Man_Infobox.jpg/revision/latest/scale-to-width-down/300?cb=20261016004855",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "mj",
+      "name": "MJ (Michelle Jones)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/8/8b/Michelle_Jones_Infobox.jpg/revision/latest/scale-to-width-down/293?cb=20261014222348",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "ned-leeds",
+      "name": "Ned Leeds",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/8/88/Ned_Leeds_Infobox.jpg/revision/latest/scale-to-width-down/307?cb=20261014222147",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "aunt-may",
+      "name": "Tante May",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/c/ce/May_Parker.jpg/revision/latest/scale-to-width-down/324?cb=20211214011605",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "doctor-strange",
+      "name": "Docteur Strange (Stephen Strange)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/b/b2/Doctor_Strange_MoM_Profile.jpeg/revision/latest/scale-to-width-down/314?cb=20231021153337",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "wong",
+      "name": "Wong",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/0/00/Wong_in_She-Hulk.jpg/revision/latest/scale-to-width-down/252?cb=20240802144541",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "ancient-one",
+      "name": "L'Ancien",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/d/dc/Ancient_One.png/revision/latest/scale-to-width-down/379?cb=20231020202432",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "america-chavez",
+      "name": "America Chavez",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/a8/America_Chavez.png/revision/latest/scale-to-width-down/313?cb=20231021153752",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "karl-mordo",
+      "name": "Karl Mordo",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/98/Karl_Mordo.png/revision/latest/scale-to-width-down/378?cb=20231020202643",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "black-panther",
+      "name": "Black Panther (T'Challa)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/93/Black_Panther_Infobox.jpg/revision/latest/scale-to-width-down/271?cb=20261125114659",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "okoye",
+      "name": "Okoye",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/25/Black_Panther_Wakanda_Forever_poster_024_Textless.jpg/revision/latest/scale-to-width-down/347?cb=20240802144734",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "nakia",
+      "name": "Nakia",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/2f/Black_Panther_Wakanda_Forever_poster_025_Textless.jpg/revision/latest/scale-to-width-down/348?cb=20240802143959",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "mbaku",
+      "name": "M'Baku",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/e/e4/M%27Baku_Infobox.png/revision/latest/scale-to-width-down/304?cb=20261121015414",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "ramonda",
+      "name": "Reine Ramonda",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/1/1a/Ramonda_Infobox.png/revision/latest/scale-to-width-down/322?cb=20231021151049",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "star-lord",
+      "name": "Star-Lord (Peter Quill)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/6/6c/Star-Lord_Infobox.jpg/revision/latest/scale-to-width-down/307?cb=20241126002144",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "gamora",
+      "name": "Gamora",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/7/70/Gamora_Infobox.jpg/revision/latest/scale-to-width-down/291?cb=20231024023800",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Femme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "drax",
+      "name": "Drax le Destructeur",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/c/cd/Drax_Vol._3.jpg/revision/latest/scale-to-width-down/244?cb=20231113213618",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket Raccoon",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/3/30/Rocket_Vol._3.jpg/revision/latest/scale-to-width-down/330?cb=20231114031203",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "groot",
+      "name": "Groot",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/5/57/Groot_Infobox.png/revision/latest/scale-to-width-down/286?cb=20260126002142",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/3/37/Nebula_Vol._3.jpg/revision/latest/scale-to-width-down/280?cb=20240802144159",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Femme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "mantis",
+      "name": "Mantis",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/27/Mantis_Infobox.jpg/revision/latest/scale-to-width-down/312?cb=20241126000747",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Femme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "yondu",
+      "name": "Yondu Udonta",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/9b/Yondu_Infobox.png/revision/latest/scale-to-width-down/290?cb=20250204003244",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "kraglin",
+      "name": "Kraglin Obfonteri",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/4/4e/Kraglin_Obfonteri_Infobox.jpg/revision/latest/scale-to-width-down/270?cb=20241128003917",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "cosmo",
+      "name": "Cosmo",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/8/80/Cosmo_Vol3_Infobox.jpg/revision/latest/scale-to-width-down/285?cb=20231113215156",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Femme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "adam-warlock",
+      "name": "Adam Warlock",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/0/08/Adam_Warlock_Infobox.png/revision/latest/scale-to-width-down/299?cb=20230823213057",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "loki",
+      "name": "Loki",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/b/b5/Loki_Infobox.png/revision/latest/scale-to-width-down/299?cb=20250203204518",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "odin",
+      "name": "Odin",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/0/02/Odin_Infobox.png/revision/latest/scale-to-width-down/316?cb=20250203212940",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "heimdall",
+      "name": "Heimdall",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/e/ea/Heimdall_Infobox.jpg/revision/latest/scale-to-width-down/260?cb=20250203022212",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "valkyrie",
+      "name": "Valkyrie",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/d/d8/Valkyrie_in_LoveAndThunder_Poster.png/revision/latest/scale-to-width-down/307?cb=20231021012751",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Femme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "korg",
+      "name": "Korg",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/8/80/Korg_-_Infobox.jpg/revision/latest/scale-to-width-down/306?cb=20231021012818",
+      "attributes": {
+        "camp": "Asgard & Cosmique",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "sylvie",
+      "name": "Sylvie",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/a3/The_Variant_Loki.png/revision/latest/scale-to-width-down/286?cb=20231020213758",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Femme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "mobius",
+      "name": "Mobius M. Mobius",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/2d/Mobius_M._Mobius.png/revision/latest/scale-to-width-down/287?cb=20231020213732",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "shang-chi",
+      "name": "Shang-Chi",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/ad/Shang-Chi_Infobox.jpg/revision/latest/scale-to-width-down/300?cb=20261202114804",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "katy-chen",
+      "name": "Katy Chen",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/d/dc/Katy_infobox_poster.jpg/revision/latest/scale-to-width-down/276?cb=20231021023245",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "kate-bishop",
+      "name": "Kate Bishop",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/d/d9/Kate_Bishop_Infobox.jpg/revision/latest/scale-to-width-down/309?cb=20240222150059",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "red-guardian",
+      "name": "Red Guardian (Alexei Shostakov)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/a0/Red_Guardian_Infobox.jpg/revision/latest/scale-to-width-down/282?cb=20261120141144",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "us-agent",
+      "name": "U.S. Agent (John Walker)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/b/ba/U.S._Agent_Infobox.png/revision/latest/scale-to-width-down/270?cb=20261128114617",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "ghost",
+      "name": "Fantôme (Ava Starr)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/4/4f/Ghost_Infobox.jpg/revision/latest/scale-to-width-down/300?cb=20260313234608",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "taskmaster",
+      "name": "Taskmaster (Antonia Dreykov)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/4/49/Taskmaster_Infobox.jpg/revision/latest/scale-to-width-down/300?cb=20260313234741",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "moon-knight",
+      "name": "Moon Knight (Marc Spector)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/e/ea/Moon_Knight_Poster_Textless.png/revision/latest/scale-to-width-down/261?cb=20231026000412",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "she-hulk",
+      "name": "She-Hulk (Jennifer Walters)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/5/5a/She-Hulk_-_Infobox.jpg/revision/latest/scale-to-width-down/296?cb=20231020212153",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "daredevil",
+      "name": "Daredevil (Matt Murdock)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/d/d7/Daredevil_Infobox.jpg/revision/latest/scale-to-width-down/300?cb=20260319203044",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "deadpool",
+      "name": "Deadpool (Wade Wilson)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/ad/Deadpool_Infobox.png/revision/latest/scale-to-width-down/340?cb=20240522015012",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "wolverine",
+      "name": "Wolverine (Logan)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/7/7c/Wolverine_Infobox.png/revision/latest/scale-to-width-down/340?cb=20260809165635",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "thanos",
+      "name": "Thanos",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/27/Thanos_Infobox.png/revision/latest/scale-to-width-down/296?cb=20250119155740",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "ultron",
+      "name": "Ultron",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/6/6a/Ultron_Infobox.jpg/revision/latest/scale-to-width-down/266?cb=20261116120014",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "red-skull",
+      "name": "Crâne Rouge (Johann Schmidt)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/6/6d/Red_Skull_Infobox.png/revision/latest/scale-to-width-down/276?cb=20190808103105",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "hela",
+      "name": "Hela",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/ae/Hela_Infobox.png/revision/latest/scale-to-width-down/271?cb=20231021034457",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Femme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "killmonger",
+      "name": "Erik Killmonger",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/9d/Black_Panther_Textless_Character_Poster_03.jpg/revision/latest/scale-to-width-down/382?cb=20231024003905",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "vulture",
+      "name": "Le Vautour (Adrian Toomes)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/0/00/Vulture_Infobox.jpg/revision/latest/scale-to-width-down/284?cb=20261107185553",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "mysterio",
+      "name": "Mysterio (Quentin Beck)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/5/51/Mysterio_Infobox.png/revision/latest/scale-to-width-down/274?cb=20250721084821",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "green-goblin",
+      "name": "Bouffon Vert (Norman Osborn)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/3/39/Green_Goblin_Infobox.png/revision/latest/scale-to-width-down/315?cb=20231202042217",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "doc-ock",
+      "name": "Docteur Octopus (Otto Octavius)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/1/15/Doctor_Octopus_Infobox.png/revision/latest/scale-to-width-down/337?cb=20231123042225",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "baron-zemo",
+      "name": "Helmut Zemo",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/d/d5/TF%26TWS_Textless_Character_Posters_02.jpg/revision/latest/scale-to-width-down/277?cb=20231021161327",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "ronan",
+      "name": "Ronan l'Accusateur",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/0/0f/Ronan_the_Accuser_Infobox.jpg/revision/latest/scale-to-width-down/353?cb=20241127020215",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "ego",
+      "name": "Ego",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/4/4c/Ego_Infobox.png/revision/latest/scale-to-width-down/271?cb=20231023230729",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "high-evolutionary",
+      "name": "Le Maître de l'Évolution",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/c/c2/High_Evolutionary_Infobox.png/revision/latest/scale-to-width-down/308?cb=20230904031119",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "kang",
+      "name": "Kang le Conquérant",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/e/e4/Kang_the_Conqueror_Infobox.jpg/revision/latest/scale-to-width-down/290?cb=20231124223619",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": true
+      }
+    },
+    {
+      "id": "agatha-harkness",
+      "name": "Agatha Harkness",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/a5/Agatha_Harkness_Infobox.jpg/revision/latest/scale-to-width-down/316?cb=20250404171313",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "gorr",
+      "name": "Gorr le Boucher des Dieux",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/7/71/Gorr_Infobox.png/revision/latest/scale-to-width-down/306?cb=20231021012723",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "wenwu",
+      "name": "Xu Wenwu (Le Mandarin)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/3/3a/Wenwu_Infobox.jpg/revision/latest/scale-to-width-down/323?cb=20231210193802",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "namor",
+      "name": "Namor",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/b/bf/Namor_Infobox.png/revision/latest/scale-to-width-down/317?cb=20261121005619",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Homme",
+        "humain": false,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "kingpin",
+      "name": "Le Caïd (Wilson Fisk)",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/9c/Kingpin_Infobox.jpg/revision/latest/scale-to-width-down/300?cb=20260313171448",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Homme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    },
+    {
+      "id": "cassandra-nova",
+      "name": "Cassandra Nova",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/a/ac/Cassandra_Nova.png/revision/latest/scale-to-width-down/247?cb=20240628203222",
+      "attributes": {
+        "camp": "Vilains",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": false
+      }
+    },
+    {
+      "id": "shuri",
+      "name": "Shuri",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/f/f2/Shuri_-_Ravager_T%27Challa_Infobox.png/revision/latest/scale-to-width-down/238?cb=20240830015526",
+      "attributes": {
+        "camp": "Héros / Avengers",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": true,
+        "masque": true
+      }
+    },
+    {
+      "id": "yelena-belova",
+      "name": "Yelena Belova",
+      "image": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/3/3f/Black_Widow_Infobox.jpg/revision/latest/scale-to-width-down/270?cb=20261121021129",
+      "attributes": {
+        "camp": "Antihéros / Thunderbolts",
+        "genre": "Femme",
+        "humain": true,
+        "pouvoirs": false,
+        "masque": false
+      }
+    }
+  ]
+}

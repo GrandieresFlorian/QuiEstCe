@@ -1,0 +1,1106 @@
+{
+  "id": "smash-bros-ultimate",
+  "name": "Super Smash Bros. Ultimate (86)",
+  "description": "Tous les 86 combattants officiels de Super Smash Bros. Ultimate (de Smash 64 aux DLC Fighters Pass). Une partie utilise un tirage aléatoire de 50 combattants.",
+  "theme": "smash",
+  "cover": "cover.jpg",
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "attributes": {
+    "univers": {
+      "label": "Univers",
+      "kind": "enum",
+      "values": [
+        "Super Mario",
+        "Donkey Kong",
+        "The Legend of Zelda",
+        "Metroid",
+        "Yoshi",
+        "Kirby",
+        "Star Fox",
+        "Pokémon",
+        "EarthBound",
+        "F-Zero",
+        "Fire Emblem",
+        "Kid Icarus",
+        "Wario",
+        "Pikmin",
+        "Animal Crossing",
+        "Xenoblade",
+        "Splatoon",
+        "Autre série",
+        "Invité (Third-Party)"
+      ],
+      "questionPrefix": "Ton combattant vient-il de l'univers"
+    },
+    "jeu": {
+      "label": "Apparition",
+      "kind": "enum",
+      "values": [
+        "Smash 64",
+        "Melee",
+        "Brawl",
+        "Smash 4 (3DS / Wii U)",
+        "Ultimate (Base)",
+        "Ultimate (DLC)"
+      ],
+      "questionPrefix": "Ton combattant est-il arrivé dans"
+    },
+    "genre": {
+      "label": "Genre",
+      "kind": "enum",
+      "values": [
+        "Homme",
+        "Femme",
+        "Autre / Duo"
+      ],
+      "questionPrefix": "Ton combattant est-il"
+    },
+    "humain": {
+      "label": "Humain",
+      "kind": "boolean",
+      "question": "Ton combattant est-il humain (ou humanoïde type Hylien) ?"
+    },
+    "dlc": {
+      "label": "Combattant DLC",
+      "kind": "boolean",
+      "question": "Ton combattant est-il un personnage DLC dans Smash Ultimate ?"
+    }
+  },
+  "characters": [
+    {
+      "id": "mario",
+      "name": "Mario",
+      "image": "https://ssb.wiki.gallery/images/thumb/4/44/Mario_SSBU.png/400px-Mario_SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "donkey-kong",
+      "name": "Donkey Kong",
+      "image": "https://ssb.wiki.gallery/images/thumb/c/c9/Donkey_Kong_SSBU.png/400px-Donkey_Kong_SSBU.png",
+      "attributes": {
+        "univers": "Donkey Kong",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/84/Link_SSBU.png/400px-Link_SSBU.png",
+      "attributes": {
+        "univers": "The Legend of Zelda",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "samus",
+      "name": "Samus",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/03/Samus_SSBU.png/400px-Samus_SSBU.png",
+      "attributes": {
+        "univers": "Metroid",
+        "jeu": "Smash 64",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "dark-samus",
+      "name": "Samus Sombre",
+      "image": "https://ssb.wiki.gallery/images/thumb/a/a6/Dark_Samus_SSBU.png/400px-Dark_Samus_SSBU.png",
+      "attributes": {
+        "univers": "Metroid",
+        "jeu": "Ultimate (Base)",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "yoshi",
+      "name": "Yoshi",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/8d/Yoshi_SSBU.png/400px-Yoshi_SSBU.png",
+      "attributes": {
+        "univers": "Yoshi",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "kirby",
+      "name": "Kirby",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/07/Kirby_SSBU.png/400px-Kirby_SSBU.png",
+      "attributes": {
+        "univers": "Kirby",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "fox",
+      "name": "Fox",
+      "image": "https://ssb.wiki.gallery/images/thumb/2/2f/Fox_SSBU.png/400px-Fox_SSBU.png",
+      "attributes": {
+        "univers": "Star Fox",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "pikachu",
+      "name": "Pikachu",
+      "image": "https://ssb.wiki.gallery/images/thumb/9/93/Pikachu_SSBU.png/400px-Pikachu_SSBU.png",
+      "attributes": {
+        "univers": "Pokémon",
+        "jeu": "Smash 64",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "luigi",
+      "name": "Luigi",
+      "image": "https://ssb.wiki.gallery/images/thumb/b/bb/Luigi_SSBU.png/400px-Luigi_SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "ness",
+      "name": "Ness",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/82/Ness_SSBU.png/400px-Ness_SSBU.png",
+      "attributes": {
+        "univers": "EarthBound",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "captain-falcon",
+      "name": "Captain Falcon",
+      "image": "https://ssb.wiki.gallery/images/thumb/d/da/Captain_Falcon_SSBU.png/400px-Captain_Falcon_SSBU.png",
+      "attributes": {
+        "univers": "F-Zero",
+        "jeu": "Smash 64",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "jigglypuff",
+      "name": "Rondoudou",
+      "image": "https://ssb.wiki.gallery/images/thumb/6/6a/Jigglypuff_SSBU.png/400px-Jigglypuff_SSBU.png",
+      "attributes": {
+        "univers": "Pokémon",
+        "jeu": "Smash 64",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "peach",
+      "name": "Peach",
+      "image": "https://ssb.wiki.gallery/images/thumb/7/74/Peach_SSBU.png/400px-Peach_SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Melee",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "daisy",
+      "name": "Daisy",
+      "image": "https://ssb.wiki.gallery/images/thumb/2/21/Daisy_SSBU.png/400px-Daisy_SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Ultimate (Base)",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "bowser",
+      "name": "Bowser",
+      "image": "https://ssb.wiki.gallery/images/thumb/4/49/Bowser_SSBU.png/400px-Bowser_SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Melee",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "ice-climbers",
+      "name": "Ice Climbers",
+      "image": "https://ssb.wiki.gallery/images/thumb/1/12/Ice_Climbers_SSBU.png/400px-Ice_Climbers_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Melee",
+        "genre": "Autre / Duo",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "sheik",
+      "name": "Sheik",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/00/Sheik_SSBU.png/400px-Sheik_SSBU.png",
+      "attributes": {
+        "univers": "The Legend of Zelda",
+        "jeu": "Melee",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "zelda",
+      "name": "Zelda",
+      "image": "https://ssb.wiki.gallery/images/thumb/c/c8/Zelda_SSBU.png/400px-Zelda_SSBU.png",
+      "attributes": {
+        "univers": "The Legend of Zelda",
+        "jeu": "Melee",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "dr-mario",
+      "name": "Dr. Mario",
+      "image": "https://ssb.wiki.gallery/images/thumb/3/3f/Dr._Mario_SSBU.png/400px-Dr._Mario_SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Melee",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "pichu",
+      "name": "Pichu",
+      "image": "https://ssb.wiki.gallery/images/thumb/c/c1/Pichu_SSBU.png/400px-Pichu_SSBU.png",
+      "attributes": {
+        "univers": "Pokémon",
+        "jeu": "Melee",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "falco",
+      "name": "Falco",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/80/Falco_SSBU.png/400px-Falco_SSBU.png",
+      "attributes": {
+        "univers": "Star Fox",
+        "jeu": "Melee",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "marth",
+      "name": "Marth",
+      "image": "https://ssb.wiki.gallery/images/thumb/e/e9/Marth_SSBU.png/400px-Marth_SSBU.png",
+      "attributes": {
+        "univers": "Fire Emblem",
+        "jeu": "Melee",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "lucina",
+      "name": "Lucina",
+      "image": "https://ssb.wiki.gallery/images/thumb/d/dc/Lucina_SSBU.png/400px-Lucina_SSBU.png",
+      "attributes": {
+        "univers": "Fire Emblem",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "young-link",
+      "name": "Link Enfant",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/8a/Young_Link_SSBU.png/400px-Young_Link_SSBU.png",
+      "attributes": {
+        "univers": "The Legend of Zelda",
+        "jeu": "Melee",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "ganondorf",
+      "name": "Ganondorf",
+      "image": "https://ssb.wiki.gallery/images/thumb/9/91/Ganondorf_SSBU.png/400px-Ganondorf_SSBU.png",
+      "attributes": {
+        "univers": "The Legend of Zelda",
+        "jeu": "Melee",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "mewtwo",
+      "name": "Mewtwo",
+      "image": "https://ssb.wiki.gallery/images/thumb/d/de/Mewtwo_SSBU.png/400px-Mewtwo_SSBU.png",
+      "attributes": {
+        "univers": "Pokémon",
+        "jeu": "Melee",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "roy",
+      "name": "Roy",
+      "image": "https://ssb.wiki.gallery/images/thumb/9/9d/Roy_SSBU.png/400px-Roy_SSBU.png",
+      "attributes": {
+        "univers": "Fire Emblem",
+        "jeu": "Melee",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "chrom",
+      "name": "Chrom",
+      "image": "https://ssb.wiki.gallery/images/thumb/5/57/Chrom_SSBU.png/400px-Chrom_SSBU.png",
+      "attributes": {
+        "univers": "Fire Emblem",
+        "jeu": "Ultimate (Base)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "mr-game-and-watch",
+      "name": "Mr. Game & Watch",
+      "image": "https://ssb.wiki.gallery/images/thumb/c/cb/Mr._Game_%26_Watch_SSBU.png/400px-Mr._Game_%26_Watch_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Melee",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "meta-knight",
+      "name": "Meta Knight",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/00/Meta_Knight_SSBU.png/400px-Meta_Knight_SSBU.png",
+      "attributes": {
+        "univers": "Kirby",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "pit",
+      "name": "Pit",
+      "image": "https://ssb.wiki.gallery/images/thumb/3/38/Pit_SSBU.png/400px-Pit_SSBU.png",
+      "attributes": {
+        "univers": "Kid Icarus",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "dark-pit",
+      "name": "Pit Maléfique",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/09/Dark_Pit_SSBU.png/400px-Dark_Pit_SSBU.png",
+      "attributes": {
+        "univers": "Kid Icarus",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "zero-suit-samus",
+      "name": "Samus sans armure",
+      "image": "https://ssb.wiki.gallery/images/thumb/f/f0/Zero_Suit_Samus_SSBU.png/400px-Zero_Suit_Samus_SSBU.png",
+      "attributes": {
+        "univers": "Metroid",
+        "jeu": "Brawl",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "wario",
+      "name": "Wario",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/04/Wario_SSBU.png/400px-Wario_SSBU.png",
+      "attributes": {
+        "univers": "Wario",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/02/Snake_SSBU.png/400px-Snake_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "ike",
+      "name": "Ike",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/86/Ike_SSBU.png/400px-Ike_SSBU.png",
+      "attributes": {
+        "univers": "Fire Emblem",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "pokemon-trainer",
+      "name": "Dresseur de Pokémon",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/0f/Pok%C3%A9mon_Trainer_SSBU.png/400px-Pok%C3%A9mon_Trainer_SSBU.png",
+      "attributes": {
+        "univers": "Pokémon",
+        "jeu": "Brawl",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "diddy-kong",
+      "name": "Diddy Kong",
+      "image": "https://ssb.wiki.gallery/images/thumb/a/a7/Diddy_Kong_SSBU.png/400px-Diddy_Kong_SSBU.png",
+      "attributes": {
+        "univers": "Donkey Kong",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "lucas",
+      "name": "Lucas",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/81/Lucas_SSBU.png/400px-Lucas_SSBU.png",
+      "attributes": {
+        "univers": "EarthBound",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "sonic",
+      "name": "Sonic",
+      "image": "https://ssb.wiki.gallery/images/thumb/b/ba/Sonic_SSBU.png/400px-Sonic_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "king-dedede",
+      "name": "Roi DaDiDou",
+      "image": "https://ssb.wiki.gallery/images/thumb/f/f5/King_Dedede_SSBU.png/400px-King_Dedede_SSBU.png",
+      "attributes": {
+        "univers": "Kirby",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "olimar",
+      "name": "Olimar",
+      "image": "https://ssb.wiki.gallery/images/thumb/b/b3/Olimar_SSBU.png/400px-Olimar_SSBU.png",
+      "attributes": {
+        "univers": "Pikmin",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "lucario",
+      "name": "Lucario",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/08/Lucario_SSBU.png/400px-Lucario_SSBU.png",
+      "attributes": {
+        "univers": "Pokémon",
+        "jeu": "Brawl",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "rob",
+      "name": "R.O.B.",
+      "image": "https://ssb.wiki.gallery/images/thumb/6/60/R.O.B._SSBU.png/400px-R.O.B._SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Brawl",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "toon-link",
+      "name": "Link Cartoon",
+      "image": "https://ssb.wiki.gallery/images/thumb/5/56/Toon_Link_SSBU.png/400px-Toon_Link_SSBU.png",
+      "attributes": {
+        "univers": "The Legend of Zelda",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "wolf",
+      "name": "Wolf",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/8a/Wolf_SSBU.png/400px-Wolf_SSBU.png",
+      "attributes": {
+        "univers": "Star Fox",
+        "jeu": "Brawl",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "villager",
+      "name": "Villageois",
+      "image": "https://ssb.wiki.gallery/images/thumb/a/ac/Villager_SSBU.png/400px-Villager_SSBU.png",
+      "attributes": {
+        "univers": "Animal Crossing",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "mega-man",
+      "name": "Mega Man",
+      "image": "https://ssb.wiki.gallery/images/thumb/4/46/Mega_Man_SSBU.png/400px-Mega_Man_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "wii-fit-trainer",
+      "name": "Entraîneuse Wii Fit",
+      "image": "https://ssb.wiki.gallery/images/thumb/f/ff/Wii_Fit_Trainer_SSBU.png/400px-Wii_Fit_Trainer_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "rosalina",
+      "name": "Harmonie & Luma",
+      "image": "https://ssb.wiki.gallery/images/thumb/1/16/Rosalina_%26_Luma_SSBU.png/400px-Rosalina_%26_Luma_SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "little-mac",
+      "name": "Little Mac",
+      "image": "https://ssb.wiki.gallery/images/thumb/5/53/Little_Mac_SSBU.png/400px-Little_Mac_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "greninja",
+      "name": "Amphinobi",
+      "image": "https://ssb.wiki.gallery/images/thumb/d/da/Greninja_SSBU.png/400px-Greninja_SSBU.png",
+      "attributes": {
+        "univers": "Pokémon",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "mii-brawler",
+      "name": "Boxeur Mii",
+      "image": "https://ssb.wiki.gallery/images/thumb/e/e4/Mii_Brawler_SSBU.png/400px-Mii_Brawler_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "mii-swordfighter",
+      "name": "Épéiste Mii",
+      "image": "https://ssb.wiki.gallery/images/thumb/f/fa/Mii_Swordfighter_SSBU.png/400px-Mii_Swordfighter_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "mii-gunner",
+      "name": "Tireur Mii",
+      "image": "https://ssb.wiki.gallery/images/thumb/e/e5/Mii_Gunner_SSBU.png/400px-Mii_Gunner_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "palutena",
+      "name": "Palutena",
+      "image": "https://ssb.wiki.gallery/images/thumb/6/6b/Palutena_SSBU.png/400px-Palutena_SSBU.png",
+      "attributes": {
+        "univers": "Kid Icarus",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Femme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "pac-man",
+      "name": "Pac-Man",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/03/Pac-Man_SSBU.png/400px-Pac-Man_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "robin",
+      "name": "Daraen",
+      "image": "https://ssb.wiki.gallery/images/thumb/8/82/Robin_SSBU.png/400px-Robin_SSBU.png",
+      "attributes": {
+        "univers": "Fire Emblem",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "shulk",
+      "name": "Shulk",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/0f/Shulk_SSBU.png/400px-Shulk_SSBU.png",
+      "attributes": {
+        "univers": "Xenoblade",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "bowser-jr",
+      "name": "Bowser Jr.",
+      "image": "https://ssb.wiki.gallery/images/thumb/2/2b/Bowser_Jr._SSBU.png/400px-Bowser_Jr._SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "duck-hunt",
+      "name": "Duo Duck Hunt",
+      "image": "https://ssb.wiki.gallery/images/thumb/d/d8/Duck_Hunt_SSBU.png/400px-Duck_Hunt_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "ryu",
+      "name": "Ryu",
+      "image": "https://ssb.wiki.gallery/images/thumb/6/61/Ryu_SSBU.png/400px-Ryu_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "ken",
+      "name": "Ken",
+      "image": "https://ssb.wiki.gallery/images/thumb/f/f6/Ken_SSBU.png/400px-Ken_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (Base)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud",
+      "image": "https://ssb.wiki.gallery/images/thumb/b/b3/Cloud_SSBU.png/400px-Cloud_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "corrin",
+      "name": "Corrin",
+      "image": "https://ssb.wiki.gallery/images/thumb/c/c4/Corrin_SSBU.png/400px-Corrin_SSBU.png",
+      "attributes": {
+        "univers": "Fire Emblem",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "bayonetta",
+      "name": "Bayonetta",
+      "image": "https://ssb.wiki.gallery/images/thumb/7/7c/Bayonetta_SSBU.png/400px-Bayonetta_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Smash 4 (3DS / Wii U)",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "inkling",
+      "name": "Inkling",
+      "image": "https://ssb.wiki.gallery/images/thumb/2/2e/Inkling_SSBU.png/400px-Inkling_SSBU.png",
+      "attributes": {
+        "univers": "Splatoon",
+        "jeu": "Ultimate (Base)",
+        "genre": "Femme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "ridley",
+      "name": "Ridley",
+      "image": "https://ssb.wiki.gallery/images/thumb/2/27/Ridley_SSBU.png/400px-Ridley_SSBU.png",
+      "attributes": {
+        "univers": "Metroid",
+        "jeu": "Ultimate (Base)",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "simon",
+      "name": "Simon",
+      "image": "https://ssb.wiki.gallery/images/thumb/9/95/Simon_SSBU.png/400px-Simon_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (Base)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "richter",
+      "name": "Richter",
+      "image": "https://ssb.wiki.gallery/images/thumb/c/c2/Richter_SSBU.png/400px-Richter_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (Base)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": false
+      }
+    },
+    {
+      "id": "king-k-rool",
+      "name": "King K. Rool",
+      "image": "https://ssb.wiki.gallery/images/thumb/b/b6/King_K._Rool_SSBU.png/400px-King_K._Rool_SSBU.png",
+      "attributes": {
+        "univers": "Donkey Kong",
+        "jeu": "Ultimate (Base)",
+        "genre": "Homme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "isabelle",
+      "name": "Marie",
+      "image": "https://ssb.wiki.gallery/images/thumb/2/2b/Isabelle_SSBU.png/400px-Isabelle_SSBU.png",
+      "attributes": {
+        "univers": "Animal Crossing",
+        "jeu": "Ultimate (Base)",
+        "genre": "Femme",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "incineroar",
+      "name": "Félinferno",
+      "image": "https://ssb.wiki.gallery/images/thumb/c/c4/Incineroar_SSBU.png/400px-Incineroar_SSBU.png",
+      "attributes": {
+        "univers": "Pokémon",
+        "jeu": "Ultimate (Base)",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": false
+      }
+    },
+    {
+      "id": "piranha-plant",
+      "name": "Plante Piranha",
+      "image": "https://ssb.wiki.gallery/images/thumb/f/f0/Piranha_Plant_SSBU.png/400px-Piranha_Plant_SSBU.png",
+      "attributes": {
+        "univers": "Super Mario",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": true
+      }
+    },
+    {
+      "id": "joker",
+      "name": "Joker",
+      "image": "https://ssb.wiki.gallery/images/thumb/5/5c/Joker_SSBU.png/400px-Joker_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": true
+      }
+    },
+    {
+      "id": "hero",
+      "name": "Héros",
+      "image": "https://ssb.wiki.gallery/images/thumb/0/07/Hero_SSBU.png/400px-Hero_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": true
+      }
+    },
+    {
+      "id": "banjo-kazooie",
+      "name": "Banjo & Kazooie",
+      "image": "https://ssb.wiki.gallery/images/thumb/9/97/Banjo_%26_Kazooie_SSBU.png/400px-Banjo_%26_Kazooie_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Autre / Duo",
+        "humain": false,
+        "dlc": true
+      }
+    },
+    {
+      "id": "terry",
+      "name": "Terry",
+      "image": "https://ssb.wiki.gallery/images/thumb/f/f5/Terry_SSBU.png/400px-Terry_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": true
+      }
+    },
+    {
+      "id": "byleth",
+      "name": "Byleth",
+      "image": "https://ssb.wiki.gallery/images/thumb/3/3d/Byleth_SSBU.png/400px-Byleth_SSBU.png",
+      "attributes": {
+        "univers": "Fire Emblem",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": true
+      }
+    },
+    {
+      "id": "min-min",
+      "name": "Min Min",
+      "image": "https://ssb.wiki.gallery/images/thumb/3/35/Min_Min_SSBU.png/400px-Min_Min_SSBU.png",
+      "attributes": {
+        "univers": "Autre série",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Femme",
+        "humain": true,
+        "dlc": true
+      }
+    },
+    {
+      "id": "steve",
+      "name": "Steve",
+      "image": "https://ssb.wiki.gallery/images/thumb/3/3a/Steve_SSBU.png/400px-Steve_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": true
+      }
+    },
+    {
+      "id": "sephiroth",
+      "name": "Séphiroth",
+      "image": "https://ssb.wiki.gallery/images/thumb/4/49/Sephiroth_SSBU.png/400px-Sephiroth_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": true
+      }
+    },
+    {
+      "id": "pyra-mythra",
+      "name": "Pyra / Mythra",
+      "image": "https://ssb.wiki.gallery/images/thumb/7/76/Pyra_%26_Mythra_SSBU.png/400px-Pyra_%26_Mythra_SSBU.png",
+      "attributes": {
+        "univers": "Xenoblade",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Femme",
+        "humain": false,
+        "dlc": true
+      }
+    },
+    {
+      "id": "kazuya",
+      "name": "Kazuya",
+      "image": "https://ssb.wiki.gallery/images/thumb/d/d9/Kazuya_SSBU.png/400px-Kazuya_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": true
+      }
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "image": "https://ssb.wiki.gallery/images/thumb/2/2d/Sora_SSBU.png/400px-Sora_SSBU.png",
+      "attributes": {
+        "univers": "Invité (Third-Party)",
+        "jeu": "Ultimate (DLC)",
+        "genre": "Homme",
+        "humain": true,
+        "dlc": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1226 @@
+{
+  "id": "kingdom-hearts",
+  "name": "Kingdom Hearts (90)",
+  "description": "90 personnages emblématiques de la saga Kingdom Hearts : Gardiens de la Lumière, Organisation XIII, Maîtres perdus, figures majeures de Disney et personnages Final Fantasy. Une partie utilise un tirage aléatoire de 50 personnages.",
+  "theme": "kingdom-hearts",
+  "cover": "cover.jpg",
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "attributes": {
+    "faction": {
+      "label": "Faction / Groupe",
+      "kind": "enum",
+      "values": [
+        "Gardiens de la Lumière",
+        "Antagonistes / Ténèbres",
+        "Âge des Contes & Quadratum",
+        "Alliés & Autres"
+      ],
+      "questionPrefix": "Ton personnage appartient-il au groupe"
+    },
+    "genre": {
+      "label": "Genre",
+      "kind": "enum",
+      "values": [
+        "Homme",
+        "Femme",
+        "Autre / Duo"
+      ],
+      "questionPrefix": "Ton personnage est-il"
+    },
+    "keyblade": {
+      "label": "Porteur de Keyblade",
+      "kind": "boolean",
+      "question": "Ton personnage manie-t-il une Keyblade ?"
+    },
+    "organisation": {
+      "label": "Organisation XIII",
+      "kind": "boolean",
+      "question": "Ton personnage a-t-il fait partie de l'Organisation XIII (originale ou véritable) ?"
+    },
+    "disney": {
+      "label": "Personnage Disney",
+      "kind": "boolean",
+      "question": "Ton personnage est-il un personnage Disney (Mickey, Donald, Dingo, Maléfique…) ?"
+    },
+    "finalFantasy": {
+      "label": "Personnage Final Fantasy",
+      "kind": "boolean",
+      "question": "Ton personnage vient-il de Final Fantasy (Cloud, Leon, Sephiroth, Cid…) ?"
+    }
+  },
+  "characters": [
+    {
+      "id": "sora",
+      "name": "Sora",
+      "image": "https://kh.wiki.gallery/images/thumb/7/7a/Sora_KHIIIRM.png/400px-Sora_KHIIIRM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "riku",
+      "name": "Riku",
+      "image": "https://kh.wiki.gallery/images/thumb/7/75/Riku_KHIII.png/400px-Riku_KHIII.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "kairi",
+      "name": "Kairi",
+      "image": "https://kh.wiki.gallery/images/3/3c/Kairi_KHMOM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "roxas",
+      "name": "Roxas",
+      "image": "https://kh.wiki.gallery/images/thumb/4/4a/Roxas_KHMOM.png/400px-Roxas_KHMOM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "axel",
+      "name": "Lea (Axel)",
+      "image": "https://kh.wiki.gallery/images/thumb/e/e5/Lea_KHIII.png/400px-Lea_KHIII.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "xion",
+      "name": "Xion",
+      "image": "https://kh.wiki.gallery/images/thumb/c/c5/Xion_KHMOM.png/400px-Xion_KHMOM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "terra",
+      "name": "Terra",
+      "image": "https://kh.wiki.gallery/images/thumb/6/67/Terra_KHMOM.png/400px-Terra_KHMOM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "ventus",
+      "name": "Ventus",
+      "image": "https://kh.wiki.gallery/images/thumb/0/02/Ventus_KHMOM.png/400px-Ventus_KHMOM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "image": "https://kh.wiki.gallery/images/thumb/e/e3/Aqua_KHMOM.png/400px-Aqua_KHMOM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "namine",
+      "name": "Naminé",
+      "image": "https://kh.wiki.gallery/images/d/d9/Namin%C3%A9_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "riku-replica",
+      "name": "Réplique de Riku",
+      "image": "https://kh.wiki.gallery/images/5/57/Riku_Replica_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "data-sora",
+      "name": "Data-Sora",
+      "image": "https://kh.wiki.gallery/images/thumb/a/ad/Data-Sora_KHREC.png/400px-Data-Sora_KHREC.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "data-riku",
+      "name": "Data-Riku",
+      "image": "https://kh.wiki.gallery/images/thumb/4/47/Data-Riku_KHREC.png/400px-Data-Riku_KHREC.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "donald-duck",
+      "name": "Donald Duck",
+      "image": "https://kh.wiki.gallery/images/thumb/b/b1/Donald_Duck_KHMOM.png/400px-Donald_Duck_KHMOM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "goofy",
+      "name": "Dingo",
+      "image": "https://kh.wiki.gallery/images/thumb/e/ef/Goofy_KHMOM.png/400px-Goofy_KHMOM.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "yen-sid",
+      "name": "Yen Sid",
+      "image": "https://kh.wiki.gallery/images/thumb/7/70/Yen_Sid_KHIII.png/400px-Yen_Sid_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "maleficent",
+      "name": "Maléfique",
+      "image": "https://kh.wiki.gallery/images/thumb/2/27/Maleficent_KHIII.png/400px-Maleficent_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "pete",
+      "name": "Pat Hibulaire",
+      "image": "https://kh.wiki.gallery/images/thumb/4/4a/Pete_KHIII.png/400px-Pete_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "jiminy-cricket",
+      "name": "Jiminy Cricket",
+      "image": "https://kh.wiki.gallery/images/thumb/f/f9/Jiminy_Cricket_KHIII.png/400px-Jiminy_Cricket_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "chip-and-dale",
+      "name": "Tic & Tac",
+      "image": "https://kh.wiki.gallery/images/thumb/0/06/Chip_KHIII.png/400px-Chip_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Autre / Duo",
+        "keyblade": false,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "daisy-duck",
+      "name": "Daisy Duck",
+      "image": "https://kh.wiki.gallery/images/b/b2/Daisy_Duck_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "hayner",
+      "name": "Hayner",
+      "image": "https://kh.wiki.gallery/images/thumb/e/e2/Hayner_KHIII.png/400px-Hayner_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "pence",
+      "name": "Pence",
+      "image": "https://kh.wiki.gallery/images/thumb/7/79/Pence_KHIII.png/400px-Pence_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "olette",
+      "name": "Olette",
+      "image": "https://kh.wiki.gallery/images/thumb/c/c4/Olette_KHIII.png/400px-Olette_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "ansem-the-wise",
+      "name": "Ansem le Sage (DiZ)",
+      "image": "https://kh.wiki.gallery/images/c/c7/Ansem_the_Wise_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "ienso",
+      "name": "Ienzo (Zexion)",
+      "image": "https://kh.wiki.gallery/images/thumb/b/b5/Ienzo_KHIII.png/400px-Ienzo_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "even",
+      "name": "Even (Vexen)",
+      "image": "https://kh.wiki.gallery/images/a/ac/Even_KHBBS.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "aelae",
+      "name": "Aeleus (Lexaeus)",
+      "image": "https://kh.wiki.gallery/images/5/50/Aeleus_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "dilan",
+      "name": "Dilan (Xaldin)",
+      "image": "https://kh.wiki.gallery/images/3/38/Dilan_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "isa",
+      "name": "Saïx (Isa)",
+      "image": "https://kh.wiki.gallery/images/thumb/b/b1/Sa%C3%AFx_KHIII.png/400px-Sa%C3%AFx_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "young-xehanort",
+      "name": "Jeune Xehanort",
+      "image": "https://kh.wiki.gallery/images/thumb/e/e9/Young_Xehanort_KHIII.png/400px-Young_Xehanort_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "ansem-seeker-of-darkness",
+      "name": "Ansem, chercheur des Ténèbres",
+      "image": "https://kh.wiki.gallery/images/thumb/7/75/Ansem%2C_Seeker_of_Darkness_KHIII.png/400px-Ansem%2C_Seeker_of_Darkness_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "xemnas",
+      "name": "Xemnas",
+      "image": "https://kh.wiki.gallery/images/thumb/0/01/Xemnas_KHIII.png/400px-Xemnas_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "terranort",
+      "name": "Terra-Xehanort",
+      "image": "https://kh.wiki.gallery/images/thumb/7/7d/Terra-Xehanort_KHIII.png/400px-Terra-Xehanort_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "vanitas",
+      "name": "Vanitas",
+      "image": "https://kh.wiki.gallery/images/thumb/e/e7/Vanitas_%28Black_Coat%29_KHIII.png/400px-Vanitas_%28Black_Coat%29_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "dark-riku",
+      "name": "Dark Riku",
+      "image": "https://kh.wiki.gallery/images/thumb/b/b0/Dark_Riku_KHIII.png/400px-Dark_Riku_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "xigbar",
+      "name": "Xigbar (Braig)",
+      "image": "https://kh.wiki.gallery/images/thumb/4/49/Xigbar_KHIII.png/400px-Xigbar_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "xaldin",
+      "name": "Xaldin",
+      "image": "https://kh.wiki.gallery/images/thumb/a/ab/Xaldin_KHD.png/400px-Xaldin_KHD.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "vexen",
+      "name": "Vexen",
+      "image": "https://kh.wiki.gallery/images/thumb/8/82/Vexen_KHIII.png/400px-Vexen_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "lexaeus",
+      "name": "Lexaeus",
+      "image": "https://kh.wiki.gallery/images/thumb/0/09/Lexaeus_KHD.png/400px-Lexaeus_KHD.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "zexion",
+      "name": "Zexion",
+      "image": "https://kh.wiki.gallery/images/thumb/b/bb/Zexion_KHD.png/400px-Zexion_KHD.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "demyx",
+      "name": "Demyx",
+      "image": "https://kh.wiki.gallery/images/thumb/c/ca/Demyx_KHIII.png/400px-Demyx_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "luxord",
+      "name": "Luxord",
+      "image": "https://kh.wiki.gallery/images/thumb/6/66/Luxord_KHIII.png/400px-Luxord_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "marluxia",
+      "name": "Marluxia (Lauriam)",
+      "image": "https://kh.wiki.gallery/images/thumb/5/56/Marluxia_KHIII.png/400px-Marluxia_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "larxene",
+      "name": "Larxene (Elrena)",
+      "image": "https://kh.wiki.gallery/images/thumb/0/0f/Larxene_KHIII.png/400px-Larxene_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "master-of-masters",
+      "name": "Le Maître des Maîtres",
+      "image": "https://kh.wiki.gallery/images/d/da/Master_of_Masters_KHXBC.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "luxu",
+      "name": "Luxu",
+      "image": "https://kh.wiki.gallery/images/0/08/Luxu_KHXBC.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "ira",
+      "name": "Ira",
+      "image": "https://kh.wiki.gallery/images/a/af/Foreteller_Ira_KHXBC.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "invi",
+      "name": "Invi",
+      "image": "https://kh.wiki.gallery/images/thumb/0/05/Foreteller_Invi_KHXBC.png/400px-Foreteller_Invi_KHXBC.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "aced",
+      "name": "Aced",
+      "image": "https://kh.wiki.gallery/images/thumb/0/01/Foreteller_Aced_KHXBC.png/400px-Foreteller_Aced_KHXBC.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "gula",
+      "name": "Gula",
+      "image": "https://kh.wiki.gallery/images/thumb/5/59/Foreteller_Gula_KHXBC.png/400px-Foreteller_Gula_KHXBC.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "ava",
+      "name": "Ava",
+      "image": "https://kh.wiki.gallery/images/7/74/Foreteller_Ava_KHXBC.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "ephemer",
+      "name": "Ephemer",
+      "image": "https://kh.wiki.gallery/images/3/33/Ephemer_KHXBC.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "skuld",
+      "name": "Skuld",
+      "image": "https://kh.wiki.gallery/images/a/a2/Skuld_KHX.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "brain",
+      "name": "Brain",
+      "image": "https://kh.wiki.gallery/images/thumb/6/6e/Brain_KHUX.png/400px-Brain_KHUX.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "strelitzia",
+      "name": "Strelitzia",
+      "image": "https://kh.wiki.gallery/images/0/08/Strelitzia_KHUX.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "lauriam",
+      "name": "Lauriam",
+      "image": "https://kh.wiki.gallery/images/2/2b/Lauriam_KHUX.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "elrena",
+      "name": "Elrena",
+      "image": "https://kh.wiki.gallery/images/a/a8/Elrena_KHUX.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "chirithy",
+      "name": "Chirithy",
+      "image": "https://kh.wiki.gallery/images/thumb/1/11/Chirithy_KHIII.png/400px-Chirithy_KHIII.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Autre / Duo",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "player-khux",
+      "name": "Joueur (Union χ)",
+      "image": "https://kh.wiki.gallery/images/0/01/Player_%28Male%29_KHX.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Autre / Duo",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "baldr",
+      "name": "Baldr",
+      "image": "https://kh.wiki.gallery/images/9/9d/Baldr_KHDR.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "bragi",
+      "name": "Bragi",
+      "image": "https://kh.wiki.gallery/images/1/1c/Bragi_KHDR.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "hermod",
+      "name": "Hermod",
+      "image": "https://kh.wiki.gallery/images/c/ce/Hermod_KHDR.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "urd",
+      "name": "Urd",
+      "image": "https://kh.wiki.gallery/images/8/8a/Urd_KHDR.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "vor",
+      "name": "Vor",
+      "image": "https://kh.wiki.gallery/images/9/96/Vor_KHDR.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Femme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "yozora",
+      "name": "Yozora",
+      "image": "https://kh.wiki.gallery/images/7/79/Yozora_KHIIIRM.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "nameless-star",
+      "name": "Étoile sans nom",
+      "image": "https://kh.wiki.gallery/images/thumb/c/cd/Nameless_Star_KHIII.png/400px-Nameless_Star_KHIII.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "king-mickey",
+      "name": "Roi Mickey",
+      "image": "https://kh.wiki.gallery/images/thumb/c/c9/Mickey_Mouse_KHIII.png/400px-Mickey_Mouse_KHIII.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "queen-minnie",
+      "name": "Reine Minnie",
+      "image": "https://kh.wiki.gallery/images/thumb/7/78/Minnie_Mouse_KHIII.png/400px-Minnie_Mouse_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": true,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "master-xehanort",
+      "name": "Maître Xehanort",
+      "image": "https://kh.wiki.gallery/images/thumb/1/19/Master_Xehanort_KHIII.png/400px-Master_Xehanort_KHIII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": true,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "master-eraqus",
+      "name": "Maître Eraqus",
+      "image": "https://kh.wiki.gallery/images/thumb/2/22/Master_Eraqus_KHIII.png/400px-Master_Eraqus_KHIII.png",
+      "attributes": {
+        "faction": "Gardiens de la Lumière",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "master-odin",
+      "name": "Maître Odin",
+      "image": "https://kh.wiki.gallery/images/9/9a/Odin_KHDR.png",
+      "attributes": {
+        "faction": "Âge des Contes & Quadratum",
+        "genre": "Homme",
+        "keyblade": true,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": false
+      }
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud",
+      "image": "https://kh.wiki.gallery/images/thumb/a/aa/Cloud_KHII.png/400px-Cloud_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "sephiroth",
+      "name": "Sephiroth",
+      "image": "https://kh.wiki.gallery/images/thumb/b/ba/Sephiroth_KHII.png/400px-Sephiroth_KHII.png",
+      "attributes": {
+        "faction": "Antagonistes / Ténèbres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "yuffie",
+      "name": "Yuffie",
+      "image": "https://kh.wiki.gallery/images/thumb/0/0e/Yuffie_KHIIIRM.png/400px-Yuffie_KHIIIRM.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "aerith",
+      "name": "Aerith",
+      "image": "https://kh.wiki.gallery/images/thumb/8/8d/Aerith_KHIIIRM.png/400px-Aerith_KHIIIRM.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "cid",
+      "name": "Cid",
+      "image": "https://kh.wiki.gallery/images/thumb/9/96/Cid_KHIIIRM.png/400px-Cid_KHIIIRM.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "tifa",
+      "name": "Tifa",
+      "image": "https://kh.wiki.gallery/images/thumb/d/d8/Tifa_KHII.png/400px-Tifa_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "zack",
+      "name": "Zack",
+      "image": "https://kh.wiki.gallery/images/thumb/8/8d/Zack_KHBBS.png/400px-Zack_KHBBS.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "tidus",
+      "name": "Tidus",
+      "image": "https://kh.wiki.gallery/images/thumb/9/96/Tidus_KHREC.png/400px-Tidus_KHREC.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "wakka",
+      "name": "Wakka",
+      "image": "https://kh.wiki.gallery/images/thumb/9/91/Wakka_KHREC.png/400px-Wakka_KHREC.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "selphie",
+      "name": "Selphie",
+      "image": "https://kh.wiki.gallery/images/5/59/Selphie_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "auron",
+      "name": "Auron",
+      "image": "https://kh.wiki.gallery/images/thumb/c/ce/Auron_KHII.png/400px-Auron_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "seifer",
+      "name": "Seifer",
+      "image": "https://kh.wiki.gallery/images/thumb/0/01/Seifer_KHII.png/400px-Seifer_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "fujin",
+      "name": "Fujin",
+      "image": "https://kh.wiki.gallery/images/9/98/Fuu_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Femme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "raijin",
+      "name": "Raijin",
+      "image": "https://kh.wiki.gallery/images/thumb/e/e4/Rai_KHII.png/400px-Rai_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "vivi",
+      "name": "Vivi",
+      "image": "https://kh.wiki.gallery/images/thumb/1/1e/Vivi_KHII.png/400px-Vivi_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "setzer",
+      "name": "Setzer",
+      "image": "https://kh.wiki.gallery/images/thumb/e/ee/Setzer_KHII.png/400px-Setzer_KHII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "moogle",
+      "name": "Mog (Moogle)",
+      "image": "https://kh.wiki.gallery/images/thumb/e/e9/Moogle_KHIII.png/400px-Moogle_KHIII.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Autre / Duo",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    },
+    {
+      "id": "leon",
+      "name": "Leon (Squall)",
+      "image": "https://kh.wiki.gallery/images/thumb/1/14/Leon_KHIIIRM.png/400px-Leon_KHIIIRM.png",
+      "attributes": {
+        "faction": "Alliés & Autres",
+        "genre": "Homme",
+        "keyblade": false,
+        "organisation": false,
+        "disney": false,
+        "finalFantasy": true
+      }
+    }
+  ]
+}

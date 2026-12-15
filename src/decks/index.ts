@@ -1,14 +1,22 @@
 import pokemonDeckJson from './pokemon-gen1/deck.json';
 import personaDeckJson from './Persona/deck.json';
 import disneyRaw from './Disney/deck.json';
+import smashRaw from './SmashBros/deck.json';
+import khRaw from './KingdomHearts/deck.json';
 import lolRaw from './LeagueOfLegends/deck.json';
+import marvelRaw from './MarvelMCU/deck.json';
 import jojoRaw from './Jojo/deck.json';
+import ytfrRaw from './YoutubeursFR/deck.json';
 import { parseDeck, type Deck } from '../game/deckSchema';
 
 export const decks: Deck[] = [
   parseDeck(pokemonDeckJson),
   parseDeck(personaDeckJson),
   parseDeck(lolRaw),
+  parseDeck(smashRaw),
+  parseDeck(ytfrRaw),
+  parseDeck(marvelRaw),
+  parseDeck(khRaw),
   parseDeck(jojoRaw),
   parseDeck(disneyRaw),
 ];
