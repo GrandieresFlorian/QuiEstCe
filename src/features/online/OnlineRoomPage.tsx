@@ -57,7 +57,7 @@ export default function OnlineRoomPage() {
       void revealMySecretOnFinish(code, uid, priv.secret);
     }
     if (user && room.winnerUid) {
-      const key = `${code}:${room.log.length}:${room.winnerUid}`;
+      const key = `${code}:${room.activeCharacterIds.join(',')}:${room.winnerUid}`;
       if (recordedOnlineRef.current !== key) {
         recordedOnlineRef.current = key;
         void recordGameResult(room.winnerUid === uid ? 'win' : 'loss');
@@ -219,7 +219,7 @@ export default function OnlineRoomPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8">
         {room.status === 'lobby' && (
             <Lobby
               room={room}
@@ -601,10 +601,12 @@ function OnlineBoard({
   useEffect(() => { setMode('eliminate'); setGuessId(null); }, [room.turnUid]);
 
   function handleCard(id: string) {
-    if (room.pendingQuestion || room.pendingGuess) return;
-    if (!isMyTurn) return;
-    if (mode === 'eliminate') onToggle(id);
-    else setGuessId(id);
+    if (mode === 'eliminate') {
+      onToggle(id);
+      return;
+    }
+    if (!isMyTurn || room.pendingQuestion || room.pendingGuess) return;
+    setGuessId(id);
   }
 
   const modeButtonClass = (value: 'eliminate' | 'guess') =>
@@ -632,7 +634,7 @@ function OnlineBoard({
             {mySecret && <span className="chip">🤫 Ton secret : <span className="ml-1 font-semibold text-ink-100">{mySecret.name}</span></span>}
           </div>
           <div className="inline-flex rounded-full border border-white/10 bg-white/5 p-1" role="group" aria-label="Mode d'action">
-            <button type="button" className={modeButtonClass('eliminate')} aria-pressed={mode === 'eliminate'} onClick={() => setMode('eliminate')} disabled={!isMyTurn}>Éliminer</button>
+            <button type="button" className={modeButtonClass('eliminate')} aria-pressed={mode === 'eliminate'} onClick={() => setMode('eliminate')}>Éliminer</button>
             <button type="button" className={modeButtonClass('guess')} aria-pressed={mode === 'guess'} onClick={() => setMode('guess')} disabled={!isMyTurn}>Deviner</button>
           </div>
         </div>
@@ -645,15 +647,15 @@ function OnlineBoard({
           </div>
         )}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_310px]">
           <section aria-label="Plateau de jeu">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-ink-400">
               <p>
-                {!isMyTurn
-                  ? `En attente de ${opponentName}…`
-                  : mode === 'eliminate'
-                    ? 'Clique un personnage pour l’éliminer ou le rétablir.'
-                    : 'Clique le personnage que tu veux deviner.'}
+                {mode === 'guess' && isMyTurn
+                  ? 'Clique le personnage que tu veux deviner.'
+                  : !isMyTurn
+                    ? `En attente de ${opponentName}… (tu peux éliminer des personnages en attendant)`
+                    : 'Clique un personnage pour l’éliminer ou le rétablir.'}
               </p>
             </div>
             <div className="board-grid" style={{ '--cols': deck.grid.cols } as CSSProperties}>
@@ -664,7 +666,7 @@ function OnlineBoard({
                   character={character}
                   eliminated={eliminated.has(character.id)}
                   selected={mode === 'guess' && guessId === character.id}
-                  disabled={!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess)}
+                  disabled={mode === 'guess' && (!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess))}
                   onSelect={handleCard}
                 />
               ))}

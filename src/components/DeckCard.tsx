@@ -12,10 +12,14 @@ export function DeckCard({ deck }: { deck: Deck }) {
           loading="lazy"
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/20 to-transparent" />
-        <span className="chip absolute left-4 top-4 capitalize">{deck.theme}</span>
-        <span className="chip absolute right-4 top-4">{deck.characters.length} persos</span>
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-night-950/65 via-transparent to-night-950" />
+          <span className="chip absolute left-4 top-4 border-white/15 bg-night-950/85 capitalize text-ink-100 shadow-lg backdrop-blur-md">
+            {deck.theme}
+          </span>
+          <span className="chip absolute right-4 top-4 border-white/15 bg-night-950/85 text-ink-100 shadow-lg backdrop-blur-md">
+            {deck.characters.length} persos
+          </span>
+        </div>
       <div className="space-y-4 p-6">
         <div>
           <h2 className="font-display text-2xl font-bold">{deck.name}</h2>

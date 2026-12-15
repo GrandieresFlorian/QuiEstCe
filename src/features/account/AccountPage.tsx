@@ -4,12 +4,16 @@ import { NeonButton } from '../../components/NeonButton';
 import { SiteHeader } from '../../components/SiteHeader';
 import { useAuth, useCurrentUser } from '../../lib/authStore';
 import {
-  addFriendByCode,
+  acceptFriendRequest,
+  declineFriendRequest,
   ensurePublicProfile,
   isFriendsAvailable,
   removeFriend,
+  sendFriendRequest,
+  subscribeFriendRequests,
   subscribeFriends,
   type Friend,
+  type FriendRequest,
 } from '../../lib/friends';
 
 export default function AccountPage() {
@@ -29,17 +33,24 @@ export default function AccountPage() {
   const [friendCode, setFriendCode] = useState<string | null>(null);
   const [friendInput, setFriendInput] = useState('');
   const [friends, setFriends] = useState<Friend[]>([]);
+  const [friendRequests, setFriendRequests] = useState<FriendRequest[]>([]);
   const [friendMessage, setFriendMessage] = useState<string | null>(null);
   const [friendBusy, setFriendBusy] = useState(false);
 
   useEffect(() => {
     if (!user || mode !== 'firebase' || !isFriendsAvailable()) {
       setFriends([]);
+      setFriendRequests([]);
       setFriendCode(null);
       return;
     }
     void ensurePublicProfile().then((p) => setFriendCode(p?.friendCode ?? null));
-    return subscribeFriends(setFriends);
+    const unsubFriends = subscribeFriends(setFriends);
+    const unsubRequests = subscribeFriendRequests(setFriendRequests);
+    return () => {
+      unsubFriends();
+      unsubRequests();
+    };
   }, [user, mode]);
 
   const inputClass =
@@ -87,12 +98,12 @@ export default function AccountPage() {
     setFriendMessage(null);
     setFriendBusy(true);
     try {
-      const res = await addFriendByCode(friendInput);
+      const res = await sendFriendRequest(friendInput);
       if (!res.ok) {
         setFriendMessage(res.error);
         return;
       }
-      setFriendMessage(`Ami ajouté : ${res.friend.pseudo}`);
+      setFriendMessage(`Demande d'ami envoyée à ${res.target.pseudo} !`);
       setFriendInput('');
     } finally {
       setFriendBusy(false);
@@ -234,9 +245,10 @@ export default function AccountPage() {
               </p>
             ) : (
               <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,340px)_1fr]">
+              <div className="space-y-6">
                 <form onSubmit={handleAddFriend} className="space-y-3">
                   <label className="block text-sm font-medium text-ink-300">
-                    Ajouter un ami par code
+                    Envoyer une demande d'ami par code
                     <input
                       className={inputClass}
                       value={friendInput}
@@ -247,15 +259,51 @@ export default function AccountPage() {
                   </label>
                   {friendMessage && <p className="text-xs text-ink-300">{friendMessage}</p>}
                   <NeonButton type="submit" className="w-full" disabled={friendBusy || friendInput.trim().length < 4}>
-                    {friendBusy ? 'Ajout...' : 'Ajouter'}
+                    {friendBusy ? 'Envoi...' : 'Envoyer la demande'}
                   </NeonButton>
                 </form>
 
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-lg font-bold">Mes amis</h3>
-                    <span className="chip">{friends.length}</span>
+                {friendRequests.length > 0 && (
+                  <div className="rounded-2xl border border-neon-cyan/25 bg-neon-cyan/5 p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display text-base font-bold text-neon-cyan">Demandes reçues</h3>
+                      <span className="chip">{friendRequests.length}</span>
+                    </div>
+                    <ul className="mt-3 space-y-2">
+                      {friendRequests.map((req) => (
+                        <li key={req.fromUid} className="flex items-center justify-between gap-2 rounded-xl bg-white/5 px-3 py-2.5">
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold">{req.fromPseudo}</p>
+                            <p className="font-mono text-[10px] tracking-widest text-ink-400">{req.fromFriendCode || '—'}</p>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              className="btn btn-primary px-2.5 py-1 text-xs"
+                              onClick={() => void acceptFriendRequest(req)}
+                            >
+                              Accepter
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-subtle px-2.5 py-1 text-xs"
+                              onClick={() => void declineFriendRequest(req.fromUid)}
+                            >
+                              Refuser
+                            </button>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
+                )}
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-bold">Mes amis</h3>
+                  <span className="chip">{friends.length}</span>
+                </div>
                   {friends.length === 0 ? (
                     <p className="mt-3 text-sm text-ink-400">Aucun ami pour l'instant. Partage ton code pour en ajouter.</p>
                   ) : (

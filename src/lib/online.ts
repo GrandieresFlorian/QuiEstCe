@@ -510,6 +510,7 @@ export async function requestRematch(code: string, uid: string, deck: Deck): Pro
         log: [],
         winnerUid: null,
         finishReason: null,
+        revealedSecrets: {},
         rematchHost: false,
         rematchGuest: false,
         players,

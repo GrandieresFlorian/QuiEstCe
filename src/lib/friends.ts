@@ -23,6 +23,13 @@ export interface Friend {
   since?: unknown;
 }
 
+export interface FriendRequest {
+  fromUid: string;
+  fromPseudo: string;
+  fromFriendCode: string;
+  createdAt?: unknown;
+}
+
 export interface GameInvite {
   id: string;
   roomCode: string;
@@ -125,33 +132,69 @@ export async function findProfileByFriendCode(codeRaw: string): Promise<PublicPr
   };
 }
 
-export async function addFriendByCode(
+// 1. Envoyer une demande d'ami par code
+export async function sendFriendRequest(
   codeRaw: string,
-): Promise<{ ok: true; friend: Friend } | { ok: false; error: string }> {
+): Promise<{ ok: true; target: PublicProfile } | { ok: false; error: string }> {
   const db = await getDb();
   const me = currentProfile();
-  if (!db || !me) return { ok: false, error: "Connecte-toi à un compte en ligne pour ajouter des amis." };
+  if (!db || !me) return { ok: false, error: 'Connecte-toi à un compte en ligne pour ajouter des amis.' };
 
   const target = await findProfileByFriendCode(codeRaw);
   if (!target) return { ok: false, error: 'Aucun joueur trouvé pour ce code.' };
   if (target.uid === me.id) return { ok: false, error: "Tu ne peux pas t'ajouter toi-même." };
+
+  const alreadyFriend = await getDoc(doc(db, 'users', me.id, 'friends', target.uid));
+  if (alreadyFriend.exists()) {
+    return { ok: false, error: `${target.pseudo} est déjà dans ta liste d'amis.` };
+  }
+
+  const myPublic = await ensurePublicProfile();
+  const myFriendCode = myPublic?.friendCode ?? '';
+
+  // Si l'autre joueur nous avait déjà envoyé une demande, on accepte directement des deux côtés
+  const reverseReq = await getDoc(doc(db, 'users', me.id, 'friendRequests', target.uid));
+  if (reverseReq.exists()) {
+    await acceptFriendRequest({
+      fromUid: target.uid,
+      fromPseudo: target.pseudo,
+      fromFriendCode: target.friendCode,
+    });
+    return { ok: true, target };
+  }
+
+  await setDoc(doc(db, 'users', target.uid, 'friendRequests', me.id), {
+    fromUid: me.id,
+    fromPseudo: me.pseudo,
+    fromFriendCode: myFriendCode,
+    createdAt: serverTimestamp(),
+  });
+
+  return { ok: true, target };
+}
+
+// 2. Accepter une demande d'ami (crée l'amitié des deux côtés + supprime la demande)
+export async function acceptFriendRequest(req: FriendRequest): Promise<void> {
+  const db = await getDb();
+  const me = currentProfile();
+  if (!db || !me) return;
 
   const myPublic = await ensurePublicProfile();
   const myFriendCode = myPublic?.friendCode ?? '';
 
   const batch = writeBatch(db);
   batch.set(
-    doc(db, 'users', me.id, 'friends', target.uid),
+    doc(db, 'users', me.id, 'friends', req.fromUid),
     {
-      uid: target.uid,
-      pseudo: target.pseudo,
-      friendCode: target.friendCode,
+      uid: req.fromUid,
+      pseudo: req.fromPseudo,
+      friendCode: req.fromFriendCode,
       since: serverTimestamp(),
     },
     { merge: true },
   );
   batch.set(
-    doc(db, 'users', target.uid, 'friends', me.id),
+    doc(db, 'users', req.fromUid, 'friends', me.id),
     {
       uid: me.id,
       pseudo: me.pseudo,
@@ -160,11 +203,50 @@ export async function addFriendByCode(
     },
     { merge: true },
   );
+  batch.delete(doc(db, 'users', me.id, 'friendRequests', req.fromUid));
   await batch.commit();
-
-  return { ok: true, friend: { uid: target.uid, pseudo: target.pseudo, friendCode: target.friendCode } };
 }
 
+// 3. Refuser une demande d'ami
+export async function declineFriendRequest(fromUid: string): Promise<void> {
+  const db = await getDb();
+  const me = currentProfile();
+  if (!db || !me) return;
+  await deleteDoc(doc(db, 'users', me.id, 'friendRequests', fromUid));
+}
+
+// 4. Écouter les demandes d'amis reçues en temps réel
+export function subscribeFriendRequests(onRequests: (requests: FriendRequest[]) => void): Unsubscribe {
+  let unsub: Unsubscribe = () => {};
+  void (async () => {
+    const db = await getDb();
+    const me = currentProfile();
+    if (!db || !me) {
+      onRequests([]);
+      return;
+    }
+    const col = collection(db, 'users', me.id, 'friendRequests');
+    unsub = onSnapshot(
+      col,
+      (snap) => {
+        const list: FriendRequest[] = snap.docs.map((d) => {
+          const data = d.data() as Partial<FriendRequest>;
+          return {
+            fromUid: (data.fromUid as string) || d.id,
+            fromPseudo: typeof data.fromPseudo === 'string' ? data.fromPseudo : 'Joueur',
+            fromFriendCode: typeof data.fromFriendCode === 'string' ? data.fromFriendCode : '',
+            createdAt: data.createdAt,
+          };
+        });
+        onRequests(list);
+      },
+      () => onRequests([]),
+    );
+  })();
+  return () => unsub();
+}
+
+// 5. Supprimer un ami (retire mutuellement des deux listes d'amis)
 export async function removeFriend(friendUid: string): Promise<void> {
   const db = await getDb();
   const me = currentProfile();

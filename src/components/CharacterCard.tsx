@@ -31,7 +31,7 @@ export function CharacterCard({
       aria-pressed={selected}
       aria-label={`${character.name}${eliminated ? ' (éliminé)' : ''}`}
       className={[
-        'group relative overflow-hidden rounded-2xl border bg-night-800/80 text-left shadow-lg shadow-black/20 transition-colors',
+        'group relative flex flex-col overflow-hidden rounded-xl border bg-night-800/80 text-left shadow-lg shadow-black/20 transition-colors',
         eliminated ? 'border-rose-500/25' : 'border-white/10 hover:border-neon-cyan/60',
         selected ? 'border-neon-cyan ring-2 ring-neon-cyan/50' : '',
         disabled ? 'cursor-default' : 'cursor-pointer',
@@ -47,7 +47,7 @@ export function CharacterCard({
           alt=""
           loading="lazy"
           draggable={false}
-          className="h-full w-full object-contain p-1.5 transition duration-500 group-hover:scale-105"
+          className="h-full w-full object-contain p-0.5 transition duration-500 group-hover:scale-105"
         />
         <span
           className="absolute left-2 top-2 h-2.5 w-2.5 rounded-full border border-black/50"
@@ -68,15 +68,16 @@ export function CharacterCard({
           </span>
         )}
       </div>
-      <div className="px-2.5 py-2">
-        <p
-          className={`truncate text-xs font-semibold sm:text-sm ${
-            eliminated ? 'text-ink-400 line-through' : ''
-          }`}
-        >
-          {character.name}
-        </p>
-      </div>
+      <div className="flex flex-1 items-center justify-center px-1.5 py-1.5">
+      <p
+        title={character.name}
+        className={`line-clamp-2 text-center text-[11px] font-semibold leading-tight sm:text-xs ${
+          eliminated ? 'text-ink-400 line-through' : ''
+        }`}
+      >
+        {character.name}
+      </p>
+    </div>
     </motion.button>
   );
 }
