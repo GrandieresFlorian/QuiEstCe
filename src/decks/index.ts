@@ -2,7 +2,7 @@ import pokemonDeckJson from './pokemon-gen1/deck.json';
 import personaDeckJson from './Persona/deck.json';
 import disneyRaw from './Disney/deck.json';
 import lolRaw from './LeagueOfLegends/deck.json';
-import jojoRaw from './JoJo/deck.json';
+import jojoRaw from './Jojo/deck.json';
 import { parseDeck, type Deck } from '../game/deckSchema';
 
 export const decks: Deck[] = [
