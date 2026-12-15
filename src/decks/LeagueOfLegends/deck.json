@@ -1,0 +1,2523 @@
+{
+  "id": "league-of-legends",
+  "name": "League of Legends (173)",
+  "description": "Tous les 173 champions officiels de League of Legends. Une partie utilise un tirage aléatoire de 50 champions.",
+  "theme": "lol",
+  "cover": "cover.jpg",
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "attributes": {
+    "role": {
+      "label": "Rôle",
+      "kind": "enum",
+      "values": [
+        "Combattant",
+        "Tank",
+        "Mage",
+        "Assassin",
+        "Tireur",
+        "Support"
+      ],
+      "questionPrefix": "Ton champion a-t-il pour rôle"
+    },
+    "genre": {
+      "label": "Genre",
+      "kind": "enum",
+      "values": [
+        "Homme",
+        "Femme",
+        "Duo / Autre"
+      ],
+      "questionPrefix": "Ton champion est-il"
+    },
+    "espece": {
+      "label": "Nature",
+      "kind": "enum",
+      "values": [
+        "Humain",
+        "Créature / Non-humain"
+      ],
+      "questionPrefix": "Ton champion est-il un(e)"
+    },
+    "distance": {
+      "label": "Attaque à distance",
+      "kind": "boolean",
+      "question": "Ton champion attaque-t-il à distance ?"
+    },
+    "mana": {
+      "label": "Utilise du mana",
+      "kind": "boolean",
+      "question": "Ton champion utilise-t-il du mana ?"
+    }
+  },
+  "characters": [
+    {
+      "id": "aatrox",
+      "name": "Aatrox",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aatrox.png",
+      "attributes": {
+        "role": "Combattant",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "ahri",
+      "name": "Ahri",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ahri.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "akali",
+      "name": "Akali",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akali.png",
+      "attributes": {
+        "role": "Assassin",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "akshan",
+      "name": "Akshan",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akshan.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "alistar",
+      "name": "Alistar",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Alistar.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "ambessa",
+      "name": "Ambessa",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ambessa.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "amumu",
+      "name": "Amumu",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Amumu.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "anivia",
+      "name": "Anivia",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Anivia.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "annie",
+      "name": "Annie",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Annie.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "aphelios",
+      "name": "Aphelios",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aphelios.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "ashe",
+      "name": "Ashe",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "aurelionsol",
+      "name": "Aurelion Sol",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/AurelionSol.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aurora.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "azir",
+      "name": "Azir",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Azir.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Tireur"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Bard.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "belveth",
+      "name": "Bel'Veth",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Belveth.png",
+      "attributes": {
+        "role": "Combattant",
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "blitzcrank",
+      "name": "Blitzcrank",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Blitzcrank.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "brand",
+      "name": "Brand",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Brand.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "braum",
+      "name": "Braum",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Braum.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "briar",
+      "name": "Briar",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Briar.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "caitlyn",
+      "name": "Caitlyn",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Caitlyn.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "camille",
+      "name": "Camille",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Camille.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "cassiopeia",
+      "name": "Cassiopeia",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Cassiopeia.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "chogath",
+      "name": "Cho'Gath",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Chogath.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "corki",
+      "name": "Corki",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Corki.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "darius",
+      "name": "Darius",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Darius.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "diana",
+      "name": "Diana",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Diana.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "drmundo",
+      "name": "Dr. Mundo",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/DrMundo.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Combattant"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "draven",
+      "name": "Draven",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Draven.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "ekko",
+      "name": "Ekko",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ekko.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "elise",
+      "name": "Elise",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Elise.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "evelynn",
+      "name": "Evelynn",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Evelynn.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "ezreal",
+      "name": "Ezreal",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ezreal.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "fiddlesticks",
+      "name": "Fiddlesticks",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fiddlesticks.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "fiora",
+      "name": "Fiora",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fiora.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "fizz",
+      "name": "Fizz",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fizz.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Combattant"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "galio",
+      "name": "Galio",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Galio.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "gangplank",
+      "name": "Gangplank",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gangplank.png",
+      "attributes": {
+        "role": "Combattant",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "garen",
+      "name": "Garen",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Garen.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "gnar",
+      "name": "Gnar",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gnar.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "gragas",
+      "name": "Gragas",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gragas.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "graves",
+      "name": "Graves",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Graves.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "gwen",
+      "name": "Gwen",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gwen.png",
+      "attributes": {
+        "role": "Combattant",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "hecarim",
+      "name": "Hecarim",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Hecarim.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "heimerdinger",
+      "name": "Heimerdinger",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Heimerdinger.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "hwei",
+      "name": "Hwei",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Hwei.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "illaoi",
+      "name": "Illaoi",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Illaoi.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "irelia",
+      "name": "Irelia",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Irelia.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "ivern",
+      "name": "Ivern",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ivern.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "janna",
+      "name": "Janna",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Janna.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "jarvaniv",
+      "name": "Jarvan IV",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/JarvanIV.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "jax",
+      "name": "Jax",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jax.png",
+      "attributes": {
+        "role": "Combattant",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "jayce",
+      "name": "Jayce",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jayce.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tireur"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "jhin",
+      "name": "Jhin",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jhin.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "jinx",
+      "name": "Jinx",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jinx.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "ksante",
+      "name": "K'Santé",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/KSante.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Combattant"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "kaisa",
+      "name": "Kai'Sa",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kaisa.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "kalista",
+      "name": "Kalista",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kalista.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "karma",
+      "name": "Karma",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karma.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "karthus",
+      "name": "Karthus",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karthus.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "kassadin",
+      "name": "Kassadin",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kassadin.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "katarina",
+      "name": "Katarina",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Katarina.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "kayle",
+      "name": "Kayle",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayle.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "kayn",
+      "name": "Kayn",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayn.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "kennen",
+      "name": "Kennen",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kennen.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": false
+      }
+    },
+    {
+      "id": "khazix",
+      "name": "Kha'Zix",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Khazix.png",
+      "attributes": {
+        "role": "Assassin",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "kindred",
+      "name": "Kindred",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kindred.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Duo / Autre",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "kled",
+      "name": "Kled",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kled.png",
+      "attributes": {
+        "role": "Combattant",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "kogmaw",
+      "name": "Kog'Maw",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/KogMaw.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "leblanc",
+      "name": "LeBlanc",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Leblanc.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "leesin",
+      "name": "Lee Sin",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/LeeSin.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "leona",
+      "name": "Leona",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Leona.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "lillia",
+      "name": "Lillia",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lillia.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "lissandra",
+      "name": "Lissandra",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lissandra.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "locke",
+      "name": "Locke",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Locke.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "lucian",
+      "name": "Lucian",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lucian.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lulu.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "lux",
+      "name": "Lux",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lux.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "masteryi",
+      "name": "Maître Yi",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MasterYi.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "malphite",
+      "name": "Malphite",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Malphite.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "malzahar",
+      "name": "Malzahar",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Malzahar.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "maokai",
+      "name": "Maokai",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Maokai.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "mel",
+      "name": "Mel",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mel.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "milio",
+      "name": "Milio",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Milio.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "missfortune",
+      "name": "Miss Fortune",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MissFortune.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "mordekaiser",
+      "name": "Mordekaiser",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mordekaiser.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "morgana",
+      "name": "Morgana",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Morgana.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "naafiri",
+      "name": "Naafiri",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Naafiri.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Combattant"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "nami",
+      "name": "Nami",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nami.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "nasus",
+      "name": "Nasus",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nasus.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "nautilus",
+      "name": "Nautilus",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nautilus.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "neeko",
+      "name": "Neeko",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Neeko.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "nidalee",
+      "name": "Nidalee",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nidalee.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "nilah",
+      "name": "Nilah",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nilah.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "nunu",
+      "name": "Nunu et Willump",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nunu.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "olaf",
+      "name": "Olaf",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Olaf.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "orianna",
+      "name": "Orianna",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Orianna.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "ornn",
+      "name": "Ornn",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ornn.png",
+      "attributes": {
+        "role": "Tank",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "pantheon",
+      "name": "Pantheon",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Pantheon.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "poppy",
+      "name": "Poppy",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Poppy.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Combattant"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "pyke",
+      "name": "Pyke",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Pyke.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "qiyana",
+      "name": "Qiyana",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Qiyana.png",
+      "attributes": {
+        "role": "Assassin",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "quinn",
+      "name": "Quinn",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Quinn.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "rakan",
+      "name": "Rakan",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rakan.png",
+      "attributes": {
+        "role": "Support",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "rammus",
+      "name": "Rammus",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rammus.png",
+      "attributes": {
+        "role": "Tank",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "reksai",
+      "name": "Rek'Sai",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/RekSai.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "rell",
+      "name": "Rell",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rell.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "renata",
+      "name": "Renata Glasc",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renata.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "renekton",
+      "name": "Renekton",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renekton.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "rengar",
+      "name": "Rengar",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rengar.png",
+      "attributes": {
+        "role": [
+          "Assassin",
+          "Combattant"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "riven",
+      "name": "Riven",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Riven.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "rumble",
+      "name": "Rumble",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rumble.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "ryze",
+      "name": "Ryze",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ryze.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "samira",
+      "name": "Samira",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Samira.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "sejuani",
+      "name": "Sejuani",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sejuani.png",
+      "attributes": {
+        "role": "Tank",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "senna",
+      "name": "Senna",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Senna.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Tireur"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "seraphine",
+      "name": "Séraphine",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Seraphine.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "sett",
+      "name": "Sett",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sett.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "shaco",
+      "name": "Shaco",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shaco.png",
+      "attributes": {
+        "role": "Assassin",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "shen",
+      "name": "Shen",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shen.png",
+      "attributes": {
+        "role": "Tank",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "shyvana",
+      "name": "Shyvana",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shyvana.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "singed",
+      "name": "Singed",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Singed.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "sion",
+      "name": "Sion",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sion.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Combattant"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "sivir",
+      "name": "Sivir",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sivir.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "skarner",
+      "name": "Skarner",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Skarner.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Combattant"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "smolder",
+      "name": "Smolder",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Smolder.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "sona",
+      "name": "Sona",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sona.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "soraka",
+      "name": "Soraka",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Soraka.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "swain",
+      "name": "Swain",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Swain.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "sylas",
+      "name": "Sylas",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sylas.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "syndra",
+      "name": "Syndra",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Syndra.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "tahmkench",
+      "name": "Tahm Kench",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TahmKench.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "taliyah",
+      "name": "Taliyah",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taliyah.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "talon",
+      "name": "Talon",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Talon.png",
+      "attributes": {
+        "role": "Assassin",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "taric",
+      "name": "Taric",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taric.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "teemo",
+      "name": "Teemo",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Teemo.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "thresh",
+      "name": "Thresh",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "tristana",
+      "name": "Tristana",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tristana.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "trundle",
+      "name": "Trundle",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Trundle.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "tryndamere",
+      "name": "Tryndamere",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tryndamere.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "twistedfate",
+      "name": "Twisted Fate",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TwistedFate.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Tireur"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Twitch.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "udyr",
+      "name": "Udyr",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Udyr.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "urgot",
+      "name": "Urgot",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Urgot.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "varus",
+      "name": "Varus",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Varus.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "vayne",
+      "name": "Vayne",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vayne.png",
+      "attributes": {
+        "role": [
+          "Tireur",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "veigar",
+      "name": "Veigar",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Veigar.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "velkoz",
+      "name": "Vel'Koz",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Velkoz.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "vex",
+      "name": "Vex",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vex.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "vi",
+      "name": "Vi",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vi.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "viego",
+      "name": "Viego",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viego.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "viktor",
+      "name": "Viktor",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viktor.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "vladimir",
+      "name": "Vladimir",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vladimir.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Combattant"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": false
+      }
+    },
+    {
+      "id": "volibear",
+      "name": "Volibear",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Volibear.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "warwick",
+      "name": "Warwick",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Warwick.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "monkeyking",
+      "name": "Wukong",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MonkeyKing.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "xayah",
+      "name": "Xayah",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Xayah.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "xerath",
+      "name": "Xerath",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Xerath.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "xinzhao",
+      "name": "Xin Zhao",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/XinZhao.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "yasuo",
+      "name": "Yasuo",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yasuo.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "yone",
+      "name": "Yone",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yone.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Assassin"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "yorick",
+      "name": "Yorick",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yorick.png",
+      "attributes": {
+        "role": [
+          "Combattant",
+          "Tank"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "yunara",
+      "name": "Yunara",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yunara.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "yuumi",
+      "name": "Yuumi",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yuumi.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "zaahen",
+      "name": "Zaahen",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zaahen.png",
+      "attributes": {
+        "role": "Combattant",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": true
+      }
+    },
+    {
+      "id": "zac",
+      "name": "Zac",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zac.png",
+      "attributes": {
+        "role": [
+          "Tank",
+          "Combattant"
+        ],
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zed.png",
+      "attributes": {
+        "role": "Assassin",
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": false,
+        "mana": false
+      }
+    },
+    {
+      "id": "zeri",
+      "name": "Zeri",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zeri.png",
+      "attributes": {
+        "role": "Tireur",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "ziggs",
+      "name": "Ziggs",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ziggs.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Homme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "zilean",
+      "name": "Zilean",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zilean.png",
+      "attributes": {
+        "role": [
+          "Support",
+          "Mage"
+        ],
+        "genre": "Homme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "zoe",
+      "name": "Zoé",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zoe.png",
+      "attributes": {
+        "role": "Mage",
+        "genre": "Femme",
+        "espece": "Humain",
+        "distance": true,
+        "mana": true
+      }
+    },
+    {
+      "id": "zyra",
+      "name": "Zyra",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zyra.png",
+      "attributes": {
+        "role": [
+          "Mage",
+          "Support"
+        ],
+        "genre": "Femme",
+        "espece": "Créature / Non-humain",
+        "distance": true,
+        "mana": true
+      }
+    }
+  ]
+}

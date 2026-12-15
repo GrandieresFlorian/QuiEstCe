@@ -1,0 +1,1776 @@
+{
+  "id": "jojo-part-1-9",
+  "name": "JoJo's Bizarre Adventure (129)",
+  "description": "129 personnages cultes de JoJo's Bizarre Adventure (Parties 1 à 9, de Phantom Blood à The JOJOLands) : Joestar, alliés, manieurs de Stand, Hommes du Pilier et antagonistes. Une partie utilise un tirage aléatoire de 50 personnages.",
+  "theme": "jojo",
+  "cover": "cover.jpg",
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "attributes": {
+    "partie": {
+      "label": "Partie",
+      "kind": "enum",
+      "values": [
+        "Partie 1 (Phantom Blood)",
+        "Partie 2 (Battle Tendency)",
+        "Partie 3 (Stardust Crusaders)",
+        "Partie 4 (Diamond is Unbreakable)",
+        "Partie 5 (Golden Wind)",
+        "Partie 6 (Stone Ocean)",
+        "Partie 7 (Steel Ball Run)",
+        "Partie 8 (JoJolion)",
+        "Partie 9 (The JOJOLands)"
+      ],
+      "questionPrefix": "Ton personnage apparaît-il dans la"
+    },
+    "genre": {
+      "label": "Genre",
+      "kind": "enum",
+      "values": [
+        "Homme",
+        "Femme",
+        "Autre"
+      ],
+      "questionPrefix": "Ton personnage est-il"
+    },
+    "role": {
+      "label": "Alignement",
+      "kind": "enum",
+      "values": [
+        "Joestar / Héros",
+        "Allié",
+        "Antagoniste"
+      ],
+      "questionPrefix": "Ton personnage est-il un"
+    },
+    "stand": {
+      "label": "Manieur de Stand",
+      "kind": "boolean",
+      "question": "Ton personnage possède-t-il un Stand ?"
+    },
+    "pouvoir": {
+      "label": "Onde / Rotation / Vampire",
+      "kind": "boolean",
+      "question": "Ton personnage maîtrise-t-il l'Onde, la Rotation ou est-il un Vampire / Homme du Pilier ?"
+    },
+    "humain": {
+      "label": "Humain",
+      "kind": "boolean",
+      "question": "Ton personnage est-il un humain (ni vampire, ni Homme du Pilier, ni Homme-Rocher, ni animal) ?"
+    }
+  },
+  "characters": [
+    {
+      "id": "jonathan-joestar",
+      "name": "Jonathan Joestar",
+      "image": "https://static.jojowiki.com/images/thumb/b/bd/latest/20221006234855/Jonathan_Infobox_Manga.png/400px-Jonathan_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 1 (Phantom Blood)",
+        "genre": "Homme",
+        "role": "Joestar / Héros",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "dio-brando",
+      "name": "Dio Brando",
+      "image": "https://static.jojowiki.com/images/thumb/5/5f/latest/20210529185004/Dio_PB_Infobox_Manga.png/400px-Dio_PB_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 1 (Phantom Blood)",
+          "Partie 3 (Stardust Crusaders)"
+        ],
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": true,
+        "humain": false
+      }
+    },
+    {
+      "id": "speedwagon",
+      "name": "Robert E. O. Speedwagon",
+      "image": "https://static.jojowiki.com/images/thumb/b/bc/latest/20240221141643/SPW_PB_Infobox_Manga.png/400px-SPW_PB_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 1 (Phantom Blood)",
+          "Partie 2 (Battle Tendency)"
+        ],
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "will-zeppeli",
+      "name": "Will Anthonio Zeppeli",
+      "image": "https://static.jojowiki.com/images/thumb/9/9c/latest/20210227224405/Will_Zeppeli_Infobox_Manga.png/400px-Will_Zeppeli_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 1 (Phantom Blood)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "erina-pendleton",
+      "name": "Erina Pendleton",
+      "image": "https://static.jojowiki.com/images/thumb/5/5f/latest/20240219141649/Erina_PB_Infobox_Manga.png/400px-Erina_PB_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 1 (Phantom Blood)",
+          "Partie 2 (Battle Tendency)"
+        ],
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "dire",
+      "name": "Dire",
+      "image": "https://static.jojowiki.com/images/thumb/4/42/latest/20240221005636/Dire_Infobox_Manga.png/400px-Dire_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 1 (Phantom Blood)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "straizo",
+      "name": "Straizo",
+      "image": "https://static.jojowiki.com/images/thumb/b/b6/latest/20240222190550/Straizo_PB_Infobox_Manga.png/400px-Straizo_PB_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 1 (Phantom Blood)",
+          "Partie 2 (Battle Tendency)"
+        ],
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": false,
+        "pouvoir": true,
+        "humain": false
+      }
+    },
+    {
+      "id": "tonpetty",
+      "name": "Tonpetty",
+      "image": "https://static.jojowiki.com/images/thumb/6/69/latest/20260315030845/Tonpetty_Infobox_Manga.png/400px-Tonpetty_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 1 (Phantom Blood)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "bruford",
+      "name": "Bruford",
+      "image": "https://static.jojowiki.com/images/thumb/9/9f/latest/20240221013408/Bruford_Infobox_Manga.png/400px-Bruford_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 1 (Phantom Blood)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": false,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "tarkus",
+      "name": "Tarkus",
+      "image": "https://static.jojowiki.com/images/thumb/0/09/latest/20240221014809/Tarkus_Infobox_Manga.png/400px-Tarkus_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 1 (Phantom Blood)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": false,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "poco",
+      "name": "Poco",
+      "image": "https://static.jojowiki.com/images/thumb/0/0e/latest/20240313145508/Poco_Infobox_Manga.PNG/400px-Poco_Infobox_Manga.PNG",
+      "attributes": {
+        "partie": "Partie 1 (Phantom Blood)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "wang-chan",
+      "name": "Wang Chan",
+      "image": "https://static.jojowiki.com/images/thumb/6/61/latest/20221115204800/Wang_Chan_Infobox_Manga.png/400px-Wang_Chan_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 1 (Phantom Blood)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": false,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "joseph-joestar",
+      "name": "Joseph Joestar",
+      "image": "https://static.jojowiki.com/images/thumb/e/e2/latest/20221006235618/Joseph_Joestar_Infobox_Manga.png/400px-Joseph_Joestar_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 2 (Battle Tendency)",
+          "Partie 3 (Stardust Crusaders)",
+          "Partie 4 (Diamond is Unbreakable)"
+        ],
+        "genre": "Homme",
+        "role": "Joestar / Héros",
+        "stand": true,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "caesar-zeppeli",
+      "name": "Caesar Anthonio Zeppeli",
+      "image": "https://static.jojowiki.com/images/thumb/f/f6/latest/20210212074706/Caesar_Infobox_Manga.png/400px-Caesar_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "lisa-lisa",
+      "name": "Lisa Lisa",
+      "image": "https://static.jojowiki.com/images/thumb/1/15/latest/20240219144914/Lisa_Lisa_Infobox_Manga.png/400px-Lisa_Lisa_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "rudol-von-stroheim",
+      "name": "Rudol von Stroheim",
+      "image": "https://static.jojowiki.com/images/thumb/f/f6/latest/20241118221434/Stroheim_Cyborg_Infobox_Manga.png/400px-Stroheim_Cyborg_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "suzi-q",
+      "name": "Suzi Q",
+      "image": "https://static.jojowiki.com/images/thumb/4/4a/latest/20251004052019/Suzi_Q_BT_Infobox_Manga.png/400px-Suzi_Q_BT_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 2 (Battle Tendency)",
+          "Partie 3 (Stardust Crusaders)"
+        ],
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "smokey-brown",
+      "name": "Smokey Brown",
+      "image": "https://static.jojowiki.com/images/thumb/3/3a/latest/20260203202507/Smokey_Infobox_Manga.png/400px-Smokey_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "kars",
+      "name": "Kars",
+      "image": "https://static.jojowiki.com/images/thumb/8/88/latest/20240224164606/Kars_Infobox_Manga.png/400px-Kars_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": false,
+        "pouvoir": true,
+        "humain": false
+      }
+    },
+    {
+      "id": "esidisi",
+      "name": "Esidisi",
+      "image": "https://static.jojowiki.com/images/thumb/7/7c/latest/20211014230207/Esidisi_Infobox_Manga.png/400px-Esidisi_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": false,
+        "pouvoir": true,
+        "humain": false
+      }
+    },
+    {
+      "id": "wamuu",
+      "name": "Wamuu",
+      "image": "https://static.jojowiki.com/images/thumb/7/77/latest/20210516235644/Wamuu_Infobox_Manga.png/400px-Wamuu_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": false,
+        "pouvoir": true,
+        "humain": false
+      }
+    },
+    {
+      "id": "santana",
+      "name": "Santana",
+      "image": "https://static.jojowiki.com/images/thumb/e/ed/latest/20251120044323/Santana_Infobox_Manga.png/400px-Santana_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": false,
+        "pouvoir": true,
+        "humain": false
+      }
+    },
+    {
+      "id": "messina",
+      "name": "Messina",
+      "image": "https://static.jojowiki.com/images/thumb/4/4b/latest/20241015204314/Messina_Infobox_Manga.PNG/400px-Messina_Infobox_Manga.PNG",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "loggins",
+      "name": "Loggins",
+      "image": "https://static.jojowiki.com/images/thumb/f/f4/latest/20220105044639/Loggins_Infobox_Manga.PNG/400px-Loggins_Infobox_Manga.PNG",
+      "attributes": {
+        "partie": "Partie 2 (Battle Tendency)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "jotaro-kujo",
+      "name": "Jotaro Kujo",
+      "image": "https://static.jojowiki.com/images/thumb/6/69/latest/20201130220440/Jotaro_SC_Infobox_Manga.png/400px-Jotaro_SC_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 3 (Stardust Crusaders)",
+          "Partie 4 (Diamond is Unbreakable)",
+          "Partie 5 (Golden Wind)",
+          "Partie 6 (Stone Ocean)"
+        ],
+        "genre": "Homme",
+        "role": "Joestar / Héros",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "muhammad-avdol",
+      "name": "Muhammad Avdol",
+      "image": "https://static.jojowiki.com/images/thumb/a/a8/latest/20260218075959/Avdol_Infobox_Manga.png/400px-Avdol_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "noriaki-kakyoin",
+      "name": "Noriaki Kakyoin",
+      "image": "https://static.jojowiki.com/images/thumb/6/67/latest/20240807163352/Kakyoin_Infobox_Manga.png/400px-Kakyoin_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "jean-pierre-polnareff",
+      "name": "Jean Pierre Polnareff",
+      "image": "https://static.jojowiki.com/images/thumb/b/be/latest/20210512192332/Polnareff_SC_Infobox_Manga.png/400px-Polnareff_SC_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 3 (Stardust Crusaders)",
+          "Partie 5 (Golden Wind)"
+        ],
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "iggy",
+      "name": "Iggy",
+      "image": "https://static.jojowiki.com/images/thumb/a/af/latest/20201130220802/Iggy_Infobox_Manga.png/400px-Iggy_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "holly-kujo",
+      "name": "Holly Kujo",
+      "image": "https://static.jojowiki.com/images/thumb/5/5e/latest/20240504205236/Holy_SC_Infobox_Manga.png/400px-Holy_SC_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "hol-horse",
+      "name": "Hol Horse",
+      "image": "https://static.jojowiki.com/images/thumb/6/61/latest/20210530032357/Hol_Horse_Infobox_Manga.png/400px-Hol_Horse_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "enya-the-hag",
+      "name": "Enya Geil",
+      "image": "https://static.jojowiki.com/images/7/7b/latest/20230302120319/Enya_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Femme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "j-geil",
+      "name": "J. Geil",
+      "image": "https://static.jojowiki.com/images/thumb/a/ae/latest/20200415174100/JGeil_Infobox_Manga.png/400px-JGeil_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "vanilla-ice",
+      "name": "Vanilla Ice",
+      "image": "https://static.jojowiki.com/images/thumb/f/ff/latest/20210318205840/Vanilla_Ice_Infobox_Manga.png/400px-Vanilla_Ice_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": true,
+        "humain": false
+      }
+    },
+    {
+      "id": "daniel-j-darby",
+      "name": "Daniel J. D'Arby",
+      "image": "https://static.jojowiki.com/images/thumb/2/2f/latest/20250222193057/Daniel_J._D%27Arby_Infobox_Manga.png/400px-Daniel_J._D%27Arby_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "ndoul",
+      "name": "N'Doul",
+      "image": "https://static.jojowiki.com/images/thumb/6/69/latest/20240528162532/N%27Doul_Infobox_Manga.jpg/400px-N%27Doul_Infobox_Manga.jpg",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "mariah",
+      "name": "Mariah",
+      "image": "https://static.jojowiki.com/images/thumb/3/3a/latest/20260322104230/Mariah_Infobox_Manga.png/400px-Mariah_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Femme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "alessi",
+      "name": "Alessi",
+      "image": "https://static.jojowiki.com/images/thumb/5/5f/latest/20261127191531/Alessi_Infobox_Manga.png/400px-Alessi_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "pet-shop",
+      "name": "Pet Shop",
+      "image": "https://static.jojowiki.com/images/thumb/b/bf/latest/20240528163922/Pet_Shop_Infobox_Manga.png/400px-Pet_Shop_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "oingo",
+      "name": "Oingo",
+      "image": "https://static.jojowiki.com/images/thumb/6/6a/latest/20251009031805/Oingo_Infobox_Manga.png/400px-Oingo_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "boingo",
+      "name": "Boingo",
+      "image": "https://static.jojowiki.com/images/a/a3/latest/20230420115931/Boingo_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis",
+      "image": "https://static.jojowiki.com/images/thumb/c/c5/latest/20261127123643/Anubis_Infobox_Manga.png/400px-Anubis_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Autre",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "josuke-higashikata",
+      "name": "Josuke Higashikata",
+      "image": "https://static.jojowiki.com/images/thumb/a/a1/latest/20221007024100/Josuke_DU_Infobox_Manga.png/400px-Josuke_DU_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Joestar / Héros",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "okuyasu-nijimura",
+      "name": "Okuyasu Nijimura",
+      "image": "https://static.jojowiki.com/images/thumb/3/3b/latest/20241202150518/Okuyasu_Nijimura_Infobox_Manga.png/400px-Okuyasu_Nijimura_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "koichi-hirose",
+      "name": "Koichi Hirose",
+      "image": "https://static.jojowiki.com/images/thumb/4/4e/latest/20210107173808/Koichi_Hirose_Infobox_Manga.png/400px-Koichi_Hirose_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 4 (Diamond is Unbreakable)",
+          "Partie 5 (Golden Wind)"
+        ],
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "rohan-kishibe",
+      "name": "Rohan Kishibe",
+      "image": "https://static.jojowiki.com/images/thumb/2/2e/latest/20250218031607/Rohan_Kishibe_Infobox_Manga.png/400px-Rohan_Kishibe_Infobox_Manga.png",
+      "attributes": {
+        "partie": [
+          "Partie 4 (Diamond is Unbreakable)",
+          "Partie 9 (The JOJOLands)"
+        ],
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "yukako-yamagishi",
+      "name": "Yukako Yamagishi",
+      "image": "https://static.jojowiki.com/images/thumb/9/96/latest/20260712195208/Yukako_Yamagishi_Infobox_Manga.png/400px-Yukako_Yamagishi_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "reimi-sugimoto",
+      "name": "Reimi Sugimoto",
+      "image": "https://static.jojowiki.com/images/6/69/latest/20210107183154/Reimi_Sugimoto_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "shigekiyo-yangu",
+      "name": "Shigekiyo Yangu (Shigechi)",
+      "image": "https://static.jojowiki.com/images/thumb/9/9b/latest/20261122015219/Shigechi_Infobox_Manga.png/400px-Shigechi_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "mikitaka-hazekura",
+      "name": "Mikitaka Hazekura",
+      "image": "https://static.jojowiki.com/images/thumb/6/65/latest/20240808141150/Mikitaka_Hazekura_Infobox_Manga.png/400px-Mikitaka_Hazekura_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "yuya-fungami",
+      "name": "Yuya Fungami",
+      "image": "https://static.jojowiki.com/images/thumb/5/52/latest/20210512203054/Yuya_Fungami_Infobox_Manga.png/400px-Yuya_Fungami_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "tonio-trussardi",
+      "name": "Tonio Trussardi",
+      "image": "https://static.jojowiki.com/images/thumb/9/96/latest/20241012100049/Tonio_Trussardi_Infobox_Manga.png/400px-Tonio_Trussardi_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "aya-tsuji",
+      "name": "Aya Tsuji",
+      "image": "https://static.jojowiki.com/images/d/d0/latest/20210107215125/Aya_Tsuji_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "hayato-kawajiri",
+      "name": "Hayato Kawajiri",
+      "image": "https://static.jojowiki.com/images/c/c4/latest/20210107182048/Hayato_Kawajiri_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "yoshikage-kira",
+      "name": "Yoshikage Kira",
+      "image": "https://static.jojowiki.com/images/thumb/c/ce/latest/20261116222700/Yoshikage_Kira_Original_Infobox_Manga.png/400px-Yoshikage_Kira_Original_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "keicho-nijimura",
+      "name": "Keicho Nijimura",
+      "image": "https://static.jojowiki.com/images/thumb/9/9a/latest/20211006073546/Keicho_Nijimura_Infobox_Manga.png/400px-Keicho_Nijimura_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "akira-otoishi",
+      "name": "Akira Otoishi",
+      "image": "https://static.jojowiki.com/images/1/14/latest/20210422114825/Akira_Otoishi_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "angelo",
+      "name": "Anjuro Katagiri (Angelo)",
+      "image": "https://static.jojowiki.com/images/thumb/9/9a/latest/20251226010052/Anjuro_Katagiri_pose.png/400px-Anjuro_Katagiri_pose.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "stray-cat",
+      "name": "Stray Cat (Tama)",
+      "image": "https://static.jojowiki.com/images/thumb/9/93/latest/20210910075002/Stray_Cat_Original_Infobox_Manga.png/400px-Stray_Cat_Original_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 4 (Diamond is Unbreakable)",
+        "genre": "Autre",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "giorno-giovanna",
+      "name": "Giorno Giovanna",
+      "image": "https://static.jojowiki.com/images/thumb/2/21/latest/20210313222135/Giorno_Giovanna_Infobox_Manga.png/400px-Giorno_Giovanna_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Joestar / Héros",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "bruno-bucciarati",
+      "name": "Bruno Bucciarati",
+      "image": "https://static.jojowiki.com/images/thumb/c/cc/latest/20210908165838/Bruno_Bucciarati_Infobox_Manga.png/400px-Bruno_Bucciarati_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "guido-mista",
+      "name": "Guido Mista",
+      "image": "https://static.jojowiki.com/images/thumb/1/17/latest/20201214192335/Guido_Mista_Infobox_Manga.png/400px-Guido_Mista_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "narancia-ghirga",
+      "name": "Narancia Ghirga",
+      "image": "https://static.jojowiki.com/images/thumb/c/c2/latest/20230320122834/Narancia_Ghirga_Infobox_Manga.png/400px-Narancia_Ghirga_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "leone-abbacchio",
+      "name": "Leone Abbacchio",
+      "image": "https://static.jojowiki.com/images/thumb/0/05/latest/20240711031041/Leone_Abbacchio_Infobox_Manga.png/400px-Leone_Abbacchio_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "pannacotta-fugo",
+      "name": "Pannacotta Fugo",
+      "image": "https://static.jojowiki.com/images/6/68/latest/20210607065345/Pannacotta_Fugo_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "trish-una",
+      "name": "Trish Una",
+      "image": "https://static.jojowiki.com/images/thumb/6/61/latest/20251019230324/Trish_Una_Infobox_Manga.PNG/400px-Trish_Una_Infobox_Manga.PNG",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "coco-jumbo",
+      "name": "Coco Jumbo",
+      "image": "https://static.jojowiki.com/images/thumb/e/e1/latest/20251120042952/Coco_Jumbo_Infobox_Manga.png/400px-Coco_Jumbo_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Autre",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "diavolo",
+      "name": "Diavolo",
+      "image": "https://static.jojowiki.com/images/thumb/0/03/latest/20250601031900/Diavolo_Revealed_Infobox_Manga.png/400px-Diavolo_Revealed_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "vinegar-doppio",
+      "name": "Vinegar Doppio",
+      "image": "https://static.jojowiki.com/images/thumb/6/6d/latest/20220322220828/Vinegar_Doppio_Infobox_Manga.png/400px-Vinegar_Doppio_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "risotto-nero",
+      "name": "Risotto Nero",
+      "image": "https://static.jojowiki.com/images/3/3e/latest/20201129070822/Risotto_Nero_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "prosciutto",
+      "name": "Prosciutto",
+      "image": "https://static.jojowiki.com/images/thumb/2/2e/latest/20250123214925/Prosciutto_Infobox_Manga.png/400px-Prosciutto_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "pesci",
+      "name": "Pesci",
+      "image": "https://static.jojowiki.com/images/thumb/9/9a/latest/20251212092434/Pesci_Infobox_Manga.png/400px-Pesci_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "ghiaccio",
+      "name": "Ghiaccio",
+      "image": "https://static.jojowiki.com/images/thumb/0/0a/latest/20250226123239/Ghiaccio_Infobox_Manga.png/400px-Ghiaccio_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "melone",
+      "name": "Melone",
+      "image": "https://static.jojowiki.com/images/thumb/5/51/latest/20250214152117/Melone_Infobox_Manga.png/400px-Melone_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "cioccolata",
+      "name": "Cioccolata",
+      "image": "https://static.jojowiki.com/images/thumb/c/c0/latest/20261129111633/Cioccolata_Infobox_Manga.png/400px-Cioccolata_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "secco",
+      "name": "Secco",
+      "image": "https://static.jojowiki.com/images/thumb/8/89/latest/20210323144800/Secco_Infobox_Manga.png/400px-Secco_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "polpo",
+      "name": "Polpo",
+      "image": "https://static.jojowiki.com/images/thumb/f/f2/latest/20191015212934/Polpo_Infobox_Manga.png/400px-Polpo_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 5 (Golden Wind)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "jolyne-cujoh",
+      "name": "Jolyne Cujoh",
+      "image": "https://static.jojowiki.com/images/thumb/2/20/latest/20200923041552/Jolyne_Infobox_Manga.png/400px-Jolyne_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Femme",
+        "role": "Joestar / Héros",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "ermes-costello",
+      "name": "Ermes Costello",
+      "image": "https://static.jojowiki.com/images/thumb/8/8a/latest/20210520090701/Ermes_Costello_Infobox_Manga.png/400px-Ermes_Costello_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "foo-fighters",
+      "name": "Foo Fighters (F.F.)",
+      "image": "https://static.jojowiki.com/images/9/93/latest/20210323143846/F.F._Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "emporio-alnino",
+      "name": "Emporio Alnino",
+      "image": "https://static.jojowiki.com/images/thumb/a/a1/latest/20260306214854/Emporio_Alnino_Infobox_Manga.png/400px-Emporio_Alnino_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "weather-report",
+      "name": "Weather Report",
+      "image": "https://static.jojowiki.com/images/thumb/8/8e/latest/20231022194830/Weather_Report_Infobox_Anime.png/400px-Weather_Report_Infobox_Anime.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "narciso-anasui",
+      "name": "Narciso Anasui",
+      "image": "https://static.jojowiki.com/images/thumb/7/76/latest/20221017142034/Narciso_Anasui_Infobox_Manga.png/400px-Narciso_Anasui_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "enrico-pucci",
+      "name": "Enrico Pucci",
+      "image": "https://static.jojowiki.com/images/thumb/d/d3/latest/20241130134017/Pucci_Original_Infobox_Manga.png/400px-Pucci_Original_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "johngalli-a",
+      "name": "Johngalli A.",
+      "image": "https://static.jojowiki.com/images/thumb/e/e3/latest/20240806190915/Johngalli_A_Infobox_Manga.png/400px-Johngalli_A_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "sports-maxx",
+      "name": "Sports Maxx",
+      "image": "https://static.jojowiki.com/images/thumb/0/0b/latest/20210827130846/Sports_Maxx_Infobox_Manga.png/400px-Sports_Maxx_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "rikiel",
+      "name": "Rikiel",
+      "image": "https://static.jojowiki.com/images/thumb/4/4a/latest/20210108161447/Rikiel_Infobox_Manga.png/400px-Rikiel_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "donatello-versus",
+      "name": "Donatello Versus",
+      "image": "https://static.jojowiki.com/images/thumb/3/30/latest/20251016222709/Donatello_Versus_Infobox_Manga.png/400px-Donatello_Versus_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "ungalo",
+      "name": "Ungalo",
+      "image": "https://static.jojowiki.com/images/thumb/6/6c/latest/20261207130523/Ungalo_Infobox_Manga.png/400px-Ungalo_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "gwess",
+      "name": "Gwess",
+      "image": "https://static.jojowiki.com/images/thumb/a/a6/latest/20220924153204/Gwess_Infobox_Manga.png/400px-Gwess_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 6 (Stone Ocean)",
+        "genre": "Femme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "johnny-joestar",
+      "name": "Johnny Joestar",
+      "image": "https://static.jojowiki.com/images/thumb/b/b7/latest/20230129074253/Johnny_Joestar_Infobox_Manga.png/400px-Johnny_Joestar_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Joestar / Héros",
+        "stand": true,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "gyro-zeppeli",
+      "name": "Gyro Zeppeli",
+      "image": "https://static.jojowiki.com/images/thumb/7/76/latest/20200816174510/Gyro_Zeppeli_Infobox_Manga.png/400px-Gyro_Zeppeli_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "lucy-steel",
+      "name": "Lucy Steel",
+      "image": "https://static.jojowiki.com/images/thumb/c/cf/latest/20260204033150/Lucy_Steel_Infobox_Manga.png/400px-Lucy_Steel_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "hot-pants",
+      "name": "Hot Pants",
+      "image": "https://static.jojowiki.com/images/thumb/6/61/latest/20250421191232/Hot_Pants_Infobox_Manga.png/400px-Hot_Pants_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "mountain-tim",
+      "name": "Mountain Tim",
+      "image": "https://static.jojowiki.com/images/thumb/9/95/latest/20260209052157/Mountain_Tim_Infobox_Manga.png/400px-Mountain_Tim_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "wekapipo",
+      "name": "Wekapipo",
+      "image": "https://static.jojowiki.com/images/thumb/e/e6/latest/20210916071230/Wekapipo_Infobox_Manga.png/400px-Wekapipo_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": true,
+        "humain": true
+      }
+    },
+    {
+      "id": "pocoloco",
+      "name": "Pocoloco",
+      "image": "https://static.jojowiki.com/images/thumb/8/81/latest/20260406083455/Pocoloco_Infobox_Manga.png/400px-Pocoloco_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "funny-valentine",
+      "name": "Funny Valentine",
+      "image": "https://static.jojowiki.com/images/thumb/6/6b/latest/20260218123844/Valentine_Normal_Infobox_Manga.png/400px-Valentine_Normal_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "diego-brando",
+      "name": "Diego Brando (Dio)",
+      "image": "https://static.jojowiki.com/images/thumb/4/4b/latest/20200913222640/Diego_Brando_Infobox_Manga.png/400px-Diego_Brando_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "ringo-roadagain",
+      "name": "Ringo Roadagain",
+      "image": "https://static.jojowiki.com/images/thumb/f/fc/latest/20260216030446/Ringo_Roadagain_Infobox_Manga.png/400px-Ringo_Roadagain_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "blackmore",
+      "name": "Blackmore",
+      "image": "https://static.jojowiki.com/images/thumb/0/01/latest/20240521132537/Blackmore_Infobox_Manga.png/400px-Blackmore_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "sandman",
+      "name": "Sandman (Soundman)",
+      "image": "https://static.jojowiki.com/images/thumb/4/4f/latest/20251223070316/Sandman_Infobox_Manga.png/400px-Sandman_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "axl-ro",
+      "name": "Axl RO",
+      "image": "https://static.jojowiki.com/images/thumb/b/bd/latest/20261118181507/Axl_RO_Infobox_Manga.png/400px-Axl_RO_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "josuke-higashikata-8",
+      "name": "Josuke Higashikata (Gappy)",
+      "image": "https://static.jojowiki.com/images/thumb/3/3a/latest/20210617175837/Josuke_JJL_Infobox_Manga.png/400px-Josuke_JJL_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Joestar / Héros",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "yasuho-hirose",
+      "name": "Yasuho Hirose",
+      "image": "https://static.jojowiki.com/images/thumb/a/a7/latest/20221208021338/Yasuho_Hirose_Infobox_Manga.png/400px-Yasuho_Hirose_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "rai-mamezuku",
+      "name": "Rai Mamezuku",
+      "image": "https://static.jojowiki.com/images/3/3e/latest/20210824154504/Rai_Mamezuku_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "norisuke-higashikata-iv",
+      "name": "Norisuke Higashikata IV",
+      "image": "https://static.jojowiki.com/images/thumb/5/52/latest/20251030162140/Norisuke_Higashikata_IV_Infobox_Manga.png/400px-Norisuke_Higashikata_IV_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "joshu-higashikata",
+      "name": "Joshu Higashikata",
+      "image": "https://static.jojowiki.com/images/thumb/9/99/latest/20240410012151/Joshu_Higashikata_Infobox_Manga.png/400px-Joshu_Higashikata_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "tsurugi-higashikata",
+      "name": "Tsurugi Higashikata",
+      "image": "https://static.jojowiki.com/images/thumb/d/d8/latest/20261205083518/Tsurugi_Higashikata_Infobox_Manga.png/400px-Tsurugi_Higashikata_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "daiya-higashikata",
+      "name": "Daiya Higashikata",
+      "image": "https://static.jojowiki.com/images/thumb/2/22/latest/20210826172034/Daiya_Higashikata_Infobox_Manga.png/400px-Daiya_Higashikata_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "hato-higashikata",
+      "name": "Hato Higashikata",
+      "image": "https://static.jojowiki.com/images/thumb/0/0e/latest/20240716143605/Hato_Higashikata_Infobox_Manga.png/400px-Hato_Higashikata_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "mitsuba-higashikata",
+      "name": "Mitsuba Higashikata",
+      "image": "https://static.jojowiki.com/images/2/2f/latest/20210322012515/Mitsuba_Higashikata_Noseless_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "kei-nijimura",
+      "name": "Kei Nijimura",
+      "image": "https://static.jojowiki.com/images/thumb/6/60/latest/20221217192817/Kei_Nijimura_Infobox_Manga.png/400px-Kei_Nijimura_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "jobin-higashikata",
+      "name": "Jobin Higashikata",
+      "image": "https://static.jojowiki.com/images/thumb/2/20/latest/20250211185435/Jobin_Higashikata_Infobox_Manga.png/400px-Jobin_Higashikata_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "tamaki-damo",
+      "name": "Tamaki Damo",
+      "image": "https://static.jojowiki.com/images/thumb/9/9e/latest/20241010193303/Tamaki_Damo_Infobox_Manga.png/400px-Tamaki_Damo_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "yotsuyu-yagiyama",
+      "name": "Yotsuyu Yagiyama",
+      "image": "https://static.jojowiki.com/images/thumb/3/3f/latest/20201022183536/Yotsuyu_Yagiyama_Infobox_Manga.png/400px-Yotsuyu_Yagiyama_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "wu-tomoki",
+      "name": "Wu Tomoki",
+      "image": "https://static.jojowiki.com/images/thumb/c/c7/latest/20261120103310/Wu_Tomoki_Infobox_Manga.png/400px-Wu_Tomoki_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    },
+    {
+      "id": "jodio-joestar",
+      "name": "Jodio Joestar",
+      "image": "https://static.jojowiki.com/images/thumb/8/86/latest/20260918041120/Jodio_Joestar_Infobox_Manga.png/400px-Jodio_Joestar_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 9 (The JOJOLands)",
+        "genre": "Homme",
+        "role": "Joestar / Héros",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "dragona-joestar",
+      "name": "Dragona Joestar",
+      "image": "https://static.jojowiki.com/images/thumb/6/65/latest/20231226223644/Dragona_Infobox_Manga.png/400px-Dragona_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 9 (The JOJOLands)",
+        "genre": "Autre",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "paco-laburantes",
+      "name": "Paco Laburantes",
+      "image": "https://static.jojowiki.com/images/thumb/f/f4/latest/20250123053303/Paco_Infobox_Manga.png/400px-Paco_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 9 (The JOJOLands)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "usagi-alohaoe",
+      "name": "Usagi Alohaoe",
+      "image": "https://static.jojowiki.com/images/thumb/9/97/latest/20240810134026/Usagi_Alohaoe_Infobox_Manga.png/400px-Usagi_Alohaoe_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 9 (The JOJOLands)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "meryl-mei-qi",
+      "name": "Meryl Mei Qi",
+      "image": "https://static.jojowiki.com/images/thumb/5/5b/latest/20241220221440/Meryl_Infobox_Manga.png/400px-Meryl_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 9 (The JOJOLands)",
+        "genre": "Femme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "charming-man",
+      "name": "Charming Man",
+      "image": "https://static.jojowiki.com/images/thumb/1/11/latest/20240818150840/Charming_Man_Infobox_Manga.png/400px-Charming_Man_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 9 (The JOJOLands)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "image": "https://static.jojowiki.com/images/thumb/5/5e/latest/20250223154816/Lulu_Infobox_Manga.png/400px-Lulu_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 9 (The JOJOLands)",
+        "genre": "Femme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "bobby-jean",
+      "name": "Bobby Jean",
+      "image": "https://static.jojowiki.com/images/thumb/1/1b/latest/20250716152207/Bobby_Jean_Infobox_Manga.png/400px-Bobby_Jean_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 9 (The JOJOLands)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "terence-t-darby",
+      "name": "Terence T. D'Arby",
+      "image": "https://static.jojowiki.com/images/thumb/f/f2/latest/20210602005441/Telence_T._D%27Arby_Infobox_Manga.png/400px-Telence_T._D%27Arby_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 3 (Stardust Crusaders)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "stephen-steel",
+      "name": "Stephen Steel",
+      "image": "https://static.jojowiki.com/images/thumb/9/9d/latest/20260330171142/Steven_Steel_Infobox_Manga.png/400px-Steven_Steel_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Allié",
+        "stand": false,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "magenta-magenta",
+      "name": "Magenta Magenta",
+      "image": "https://static.jojowiki.com/images/thumb/b/b3/latest/20261121233343/Magent_Magent_Infobox_Manga.png/400px-Magent_Magent_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 7 (Steel Ball Run)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": true
+      }
+    },
+    {
+      "id": "tooru",
+      "name": "Tooru",
+      "image": "https://static.jojowiki.com/images/thumb/8/83/latest/20210829142716/Toru_Infobox_Manga.png/400px-Toru_Infobox_Manga.png",
+      "attributes": {
+        "partie": "Partie 8 (JoJolion)",
+        "genre": "Homme",
+        "role": "Antagoniste",
+        "stand": true,
+        "pouvoir": false,
+        "humain": false
+      }
+    }
+  ]
+}

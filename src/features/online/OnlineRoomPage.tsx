@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { decks, getDeckById } from '../../decks';
 
@@ -597,6 +598,39 @@ function OnlineBoard({
   const pendingIsMine = pending?.askedByUid === uid;
   const pendingIsForMe = Boolean(pending && pending.askedByUid !== uid);
   const guessChar = characters.find((c) => c.id === guessId) ?? null;
+  const [answerFlash, setAnswerFlash] = useState<{
+    id: string;
+    answer: QuestionAnswer;
+    text: string;
+  } | null>(null);
+  const lastSeenLogIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const latest = room.log[room.log.length - 1];
+    if (!latest) return;
+
+    if (lastSeenLogIdRef.current === null) {
+      lastSeenLogIdRef.current = latest.id;
+      return;
+    }
+
+    if (latest.id === lastSeenLogIdRef.current) return;
+    lastSeenLogIdRef.current = latest.id;
+
+    if (latest.askedByUid !== uid) return;
+
+    setAnswerFlash({
+      id: latest.id,
+      answer: latest.answer,
+      text: latest.text,
+    });
+
+    const timer = window.setTimeout(() => {
+      setAnswerFlash(null);
+    }, 2000);
+
+    return () => window.clearTimeout(timer);
+  }, [room.log, uid]);
 
   useEffect(() => { setMode('eliminate'); setGuessId(null); }, [room.turnUid]);
 
@@ -807,14 +841,45 @@ function OnlineBoard({
               Une mauvaise réponse te fait perdre la partie.
             </p>
             <div className="mt-6 flex gap-3">
-              <NeonButton className="flex-1" onClick={() => { onGuess(guessChar.id); setGuessId(null); }}>Oui, je devine</NeonButton>
-              <NeonButton variant="ghost" onClick={() => setGuessId(null)}>Annuler</NeonButton>
-            </div>
+            <NeonButton className="flex-1" onClick={() => { onGuess(guessChar.id); setGuessId(null); }}>Oui, je devine</NeonButton>
+            <NeonButton variant="ghost" onClick={() => setGuessId(null)}>Annuler</NeonButton>
           </div>
-        )}
-      </Modal>
-    </>
-  );
+        </div>
+      )}
+    </Modal>
+
+    <AnimatePresence>
+      {answerFlash && (
+        <motion.div
+          key={answerFlash.id}
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.92 }}
+          transition={{ duration: 0.2 }}
+          className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-night-950/55 px-4 backdrop-blur-sm"
+        >
+          <div
+            className={[
+              'max-w-md rounded-3xl border px-10 py-8 text-center shadow-2xl',
+              answerFlash.answer === 'yes'
+                ? 'border-emerald-400/50 bg-emerald-950/90 text-emerald-300 shadow-emerald-500/25'
+                : 'border-rose-400/50 bg-rose-950/90 text-rose-300 shadow-rose-500/25',
+            ].join(' ')}
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/70">
+              Réponse de {opponentName}
+            </p>
+            <p className="mt-2 font-display text-6xl font-black tracking-tight sm:text-7xl">
+              {answerFlash.answer === 'yes' ? 'OUI' : 'NON'}
+            </p>
+            <p className="mt-3 line-clamp-2 text-sm text-white/80">« {answerFlash.text} »</p>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  </>
+);
+
 }
 
 function OnlineResult({

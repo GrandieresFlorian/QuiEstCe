@@ -299,24 +299,26 @@ export async function sendGameInvite(input: {
   const me = currentProfile();
   if (!db || !me) return { ok: false, error: 'Connecte-toi pour inviter un ami.' };
 
-  const invitesCol = collection(db, 'users', input.toUid, 'invites');
-  const existing = await getDocs(
-    query(invitesCol, where('roomCode', '==', input.roomCode), where('fromUid', '==', me.id), limit(1)),
-  );
-  if (!existing.empty) return { ok: true };
-
-  const inviteRef = doc(invitesCol);
-  const invite: Omit<GameInvite, 'id'> = {
-    roomCode: input.roomCode,
-    deckId: input.deckId,
-    deckName: input.deckName,
-    fromUid: me.id,
-    fromPseudo: me.pseudo,
-    createdAt: serverTimestamp(),
-    status: 'pending',
-  };
-  await setDoc(inviteRef, invite);
-  return { ok: true };
+  try {
+    const inviteId = `${input.roomCode}_${me.id}`;
+    const inviteRef = doc(db, 'users', input.toUid, 'invites', inviteId);
+    const invite: Omit<GameInvite, 'id'> = {
+      roomCode: input.roomCode,
+      deckId: input.deckId,
+      deckName: input.deckName,
+      fromUid: me.id,
+      fromPseudo: me.pseudo,
+      createdAt: serverTimestamp(),
+      status: 'pending',
+    };
+    await setDoc(inviteRef, invite);
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Impossible d'envoyer l'invitation.",
+    };
+  }
 }
 
 export function subscribeInvites(onInvites: (invites: GameInvite[]) => void): Unsubscribe {
