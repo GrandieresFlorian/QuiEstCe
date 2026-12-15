@@ -3,13 +3,9 @@ import {
   deleteDoc,
   doc,
   getDoc,
-  getDocs,
-  limit,
   onSnapshot,
-  query,
   serverTimestamp,
   setDoc,
-  where,
   writeBatch,
   type Unsubscribe,
 } from 'firebase/firestore';
