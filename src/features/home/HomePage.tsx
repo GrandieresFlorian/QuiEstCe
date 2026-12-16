@@ -2,11 +2,9 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { decks } from '../../decks';
-import { DeckCard } from '../../components/DeckCard';
 import { SiteHeader } from '../../components/SiteHeader';
 import { deckAssetUrl } from '../../lib/assets';
 import { useCurrentUser } from '../../lib/authStore';
-
 import { deleteInvite, isFriendsAvailable, respondToInvite, subscribeInvites, type GameInvite } from '../../lib/friends';
 
 const steps = [
@@ -50,17 +48,6 @@ export default function HomePage() {
   const [joinCode, setJoinCode] = useState('');
   const user = useCurrentUser();
   const [invites, setInvites] = useState<GameInvite[]>([]);
-  const [search, setSearch] = useState('');
-  const [selectedTheme, setSelectedTheme] = useState<string>('all');
-
-  const themes = Array.from(new Set(decks.map((d) => d.theme)));
-  const filteredDecks = decks.filter((deck) => {
-    const matchesTheme = selectedTheme === 'all' || deck.theme === selectedTheme;
-    const q = search.trim().toLowerCase();
-    const matchesSearch =
-      !q || deck.name.toLowerCase().includes(q) || deck.description.toLowerCase().includes(q);
-    return matchesTheme && matchesSearch;
-  });
 
   useEffect(() => {
     if (!user || !isFriendsAvailable()) {
@@ -104,15 +91,16 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {firstDeck && (
-                <Link to={`/local/${firstDeck.id}`} className="btn btn-primary">
-                  Jouer en local
-                </Link>
-              )}
-              {firstDeck && (
-                <Link to={`/online/new/${firstDeck.id}`} className="btn btn-ghost">
+                <Link to={`/online/new/${firstDeck.id}`} className="btn btn-primary">
                   Créer une partie en ligne
                 </Link>
               )}
+              {firstDeck && (
+                <Link to={`/local/${firstDeck.id}`} className="btn btn-ghost">
+                  Jouer en local
+                </Link>
+              )}
+
               <Link to="/regles" className="btn btn-ghost">
                 Comment jouer
               </Link>
@@ -173,10 +161,13 @@ export default function HomePage() {
                   </motion.div>
                 ))}
               </div>
-              <div className="glass absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs text-ink-300 shadow-xl shadow-black/40">
+              <Link
+                to="/catalogue"
+                className="glass absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs text-ink-300 shadow-xl shadow-black/40 transition hover:border-neon-cyan/40 hover:text-ink-100"
+              >
                 <span className="h-2 w-2 animate-pulse rounded-full bg-neon-lime" />
-                {totalCharacters} personnages prêts à jouer
-              </div>
+                {totalCharacters} personnages prêts à jouer →
+              </Link>
             </div>
           )}
         </section>
@@ -208,54 +199,6 @@ export default function HomePage() {
             </div>
           </section>
         )}
-
-        <section id="decks" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">
-                Catalogue
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-bold">Choisis ton terrain de jeu</h2>
-            </div>
-            <p className="max-w-sm text-sm text-ink-400">
-              Chaque deck définit ses personnages, sa grille et ses questions. De nouveaux decks
-              sont ajoutés régulièrement par le créateur.
-            </p>
-          </div>
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSelectedTheme('all')}
-                className={`chip ${selectedTheme === 'all' ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100' : ''}`}
-              >
-                Tous ({decks.length})
-              </button>
-              {themes.map((theme) => (
-                <button
-                  key={theme}
-                  type="button"
-                  onClick={() => setSelectedTheme(theme)}
-                  className={`chip capitalize ${selectedTheme === theme ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100' : ''}`}
-                >
-                  {theme}
-                </button>
-              ))}
-            </div>
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un deck…"
-              className="w-full rounded-xl border border-white/10 bg-night-950/60 px-4 py-2 text-sm text-ink-100 outline-none transition focus:border-neon-cyan/60 sm:w-64"
-            />
-          </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {filteredDecks.map((deck) => (
-              <DeckCard key={deck.id} deck={deck} />
-            ))}
-          </div>
-        </section>
 
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <div className="glass overflow-hidden p-6 sm:p-10">

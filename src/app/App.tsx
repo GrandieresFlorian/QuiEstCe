@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import AccountPage from '../features/account/AccountPage';
+import CataloguePage from '../features/catalogue/CataloguePage';
 import HomePage from '../features/home/HomePage';
 import LocalGamePage from '../features/local/LocalGamePage';
 import CreateOnlinePage from '../features/online/CreateOnlinePage';
@@ -18,6 +19,7 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/catalogue" element={<CataloguePage />} />
         <Route path="/local/:deckId" element={<LocalGamePage />} />
         <Route path="/online/new/:deckId" element={<CreateOnlinePage />} />
         <Route path="/online/:code" element={<OnlineRoomPage />} />

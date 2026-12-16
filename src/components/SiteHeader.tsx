@@ -16,7 +16,10 @@ export function SiteHeader() {
         <Logo />
         <nav className="flex items-center gap-1 text-sm" aria-label="Navigation principale">
           <NavLink to="/" className={linkClass} end>
-            Decks
+            Accueil
+          </NavLink>
+          <NavLink to="/catalogue" className={linkClass}>
+            Catalogue
           </NavLink>
           <NavLink to="/regles" className={linkClass}>
             Règles
