@@ -4,6 +4,7 @@ import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -47,6 +48,7 @@ interface AuthState {
   loginWithGoogle: () => Promise<AuthResult>;
   logout: () => Promise<void>;
   updateProfile: (input: { pseudo: string }) => Promise<AuthResult>;
+  sendPasswordReset: (email: string) => Promise<AuthResult>;
   recordGameResult: (result: 'win' | 'loss') => Promise<void>;
 }
 
@@ -368,6 +370,26 @@ export const useAuth = create<AuthState>()(
         try {
           await setDoc(doc(fb.db, 'users', profile.id), { pseudo: cleanPseudo }, { merge: true });
           set({ profile: { ...profile, pseudo: cleanPseudo } });
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, error: mapFirebaseError(err) };
+        }
+      },
+
+      sendPasswordReset: async (email) => {
+        const normalizedEmail = normalizeEmail(email);
+        if (!isValidEmail(normalizedEmail)) {
+          return { ok: false, error: 'Adresse e-mail invalide.' };
+        }
+        const fb = await getFirebase();
+        if (!fb) {
+          return {
+            ok: false,
+            error: "L'envoi d'e-mail nécessite Firebase (non disponible en mode local).",
+          };
+        }
+        try {
+          await sendPasswordResetEmail(fb.auth, normalizedEmail);
           return { ok: true };
         } catch (err) {
           return { ok: false, error: mapFirebaseError(err) };
