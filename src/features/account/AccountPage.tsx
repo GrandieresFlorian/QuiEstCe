@@ -205,7 +205,13 @@ export default function AccountPage() {
                     }}
                   />
                 </label>
-                {mode === 'firebase' && (
+                {profileMessage && <p className="text-xs text-ink-300">{profileMessage}</p>}
+                <NeonButton type="submit" variant="ghost" className="w-full" disabled={busy}>
+                  Enregistrer
+                </NeonButton>
+              </form>
+
+              {mode === 'firebase' && (
                 <div className="mt-6 border-t border-white/10 pt-5">
                   <p className="text-sm font-medium text-ink-300">Sécurité</p>
                   <p className="mt-1 text-xs text-ink-400">
@@ -225,11 +231,6 @@ export default function AccountPage() {
                   )}
                 </div>
               )}
-                {profileMessage && <p className="text-xs text-ink-300">{profileMessage}</p>}
-                <NeonButton type="submit" variant="ghost" className="w-full" disabled={busy}>
-                  Enregistrer
-                </NeonButton>
-              </form>
             </section>
 
             <section className="glass p-6">
@@ -471,6 +472,25 @@ export default function AccountPage() {
               required
             />
           </label>
+
+          {modeForm === 'login' && mode === 'firebase' && (
+            <div className="text-right">
+              <button
+                type="button"
+                className="text-xs text-ink-400 underline decoration-white/20 underline-offset-4 transition hover:text-neon-cyan"
+                disabled={busy}
+                onClick={() => void handlePasswordReset(email)}
+              >
+                Mot de passe oublié ?
+              </button>
+            </div>
+          )}
+
+          {resetMessage && (
+            <p className="rounded-xl border border-neon-cyan/25 bg-neon-cyan/10 px-3 py-2 text-sm text-neon-cyan">
+              {resetMessage}
+            </p>
+          )}
 
           {error && (
             <p className="rounded-xl border border-rose-400/20 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
