@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getDeckById } from '../../decks';
+import { getAnyDeckById } from '../../lib/customDecksStore';
 import { useCurrentUser } from '../../lib/authStore';
 import { createRoom, isOnlineAvailable } from '../../lib/online';
 
 export default function CreateOnlinePage() {
   const { deckId } = useParams<{ deckId: string }>();
-  const deck = deckId ? getDeckById(deckId) : undefined;
+  const deck = deckId ? getAnyDeckById(deckId) : undefined;
   const user = useCurrentUser();
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);

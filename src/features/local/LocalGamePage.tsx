@@ -2,7 +2,7 @@ import { useEffect, useMemo, useReducer, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Logo } from '../../components/Logo';
-import { decks, getDeckById } from '../../decks';
+import { getAnyDeckById, useAllDecks } from '../../lib/customDecksStore';
 import type { Deck } from '../../game/deckSchema';
 import {
   createInitialState,
@@ -23,7 +23,7 @@ import { SetupScreen } from './SetupScreen';
 
 export default function LocalGamePage() {
   const { deckId } = useParams<{ deckId: string }>();
-  const deck = deckId ? getDeckById(deckId) : undefined;
+  const deck = deckId ? getAnyDeckById(deckId) : undefined;
 
   if (!deck) return <DeckNotFound />;
   // La clé force une remise à zéro complète quand on change de deck.
@@ -32,6 +32,7 @@ export default function LocalGamePage() {
 
 function LocalGame({ deck }: { deck: Deck }) {
   const navigate = useNavigate();
+  const allDecks = useAllDecks();
   const [state, dispatch] = useReducer(
     (current: GameState, action: GameAction) => reduceGame(current, action, deck),
     deck,
@@ -116,7 +117,7 @@ function LocalGame({ deck }: { deck: Deck }) {
             {state.phase === 'setup' && (
               <SetupScreen
                 deck={deck}
-                decks={decks}
+                decks={allDecks}
                 onDeckChange={(nextDeckId) => navigate(`/local/${nextDeckId}`)}
                 onStart={(names) =>
                   dispatch({

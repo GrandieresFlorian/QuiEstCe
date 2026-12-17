@@ -2,8 +2,10 @@ import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   type User as FirebaseUser,
 } from 'firebase/auth';
@@ -42,6 +44,7 @@ interface AuthState {
   localCurrentUserId: string | null;
   register: (input: { email: string; pseudo: string; password: string }) => Promise<AuthResult>;
   login: (input: { email: string; password: string }) => Promise<AuthResult>;
+  loginWithGoogle: () => Promise<AuthResult>;
   logout: () => Promise<void>;
   updateProfile: (input: { pseudo: string }) => Promise<AuthResult>;
   recordGameResult: (result: 'win' | 'loss') => Promise<void>;
@@ -123,6 +126,12 @@ function mapFirebaseError(err: unknown): string {
       return 'Erreur réseau. Vérifie ta connexion.';
     case 'permission-denied':
       return "Permissions Firestore insuffisantes. Vérifie les règles Firebase.";
+    case 'auth/popup-closed-by-user':
+      return 'Connexion Google annulée.';
+    case 'auth/popup-blocked':
+      return 'La fenêtre Google a été bloquée par ton navigateur. Autorise les pop-ups et réessaie.';
+    case 'auth/account-exists-with-different-credential':
+      return 'Un compte existe déjà avec cet e-mail via un autre mode de connexion.';
     default:
       return 'Une erreur est survenue. Réessaie.';
   }
@@ -291,6 +300,36 @@ export const useAuth = create<AuthState>()(
         try {
           const cred = await signInWithEmailAndPassword(fb.auth, normalizedEmail, password);
           const profile = await fetchProfile(cred.user.uid, normalizedEmail);
+          set({ profile });
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, error: mapFirebaseError(err) };
+        }
+      },
+
+      loginWithGoogle: async () => {
+        const fb = await getFirebase();
+        if (!fb) {
+          return {
+            ok: false,
+            error: "La connexion Google nécessite Firebase (non configuré en mode local).",
+          };
+        }
+        try {
+          const provider = new GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          const cred = await signInWithPopup(fb.auth, provider);
+          const fallbackEmail = cred.user.email ?? '';
+          const profile = await fetchProfile(cred.user.uid, fallbackEmail);
+          // Si c'est un tout nouveau compte et que Google fournit un nom, on l'utilise comme pseudo initial
+          if (profile && cred.user.displayName && profile.pseudo === fallbackEmail.split('@')[0]?.slice(0, 16)) {
+            const googlePseudo = cred.user.displayName.trim().slice(0, 16);
+            if (googlePseudo.length >= 2) {
+              await setDoc(doc(fb.db, 'users', cred.user.uid), { pseudo: googlePseudo }, { merge: true });
+              set({ profile: { ...profile, pseudo: googlePseudo } });
+              return { ok: true };
+            }
+          }
           set({ profile });
           return { ok: true };
         } catch (err) {

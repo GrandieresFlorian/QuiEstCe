@@ -18,7 +18,7 @@ import {
 
 export default function AccountPage() {
   const user = useCurrentUser();
-  const { login, register, logout, updateProfile, mode, ready } = useAuth();
+  const { login, loginWithGoogle, register, logout, updateProfile, mode, ready } = useAuth();
   const navigate = useNavigate();
   const [modeForm, setModeForm] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
@@ -70,6 +70,21 @@ export default function AccountPage() {
         return;
       }
       setPassword('');
+      navigate('/');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleGoogleLogin() {
+    setError(null);
+    setBusy(true);
+    try {
+      const result = await loginWithGoogle();
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
       navigate('/');
     } finally {
       setBusy(false);
@@ -173,6 +188,30 @@ export default function AccountPage() {
                 <NeonButton type="submit" variant="ghost" className="w-full" disabled={busy}>
                   Enregistrer
                 </NeonButton>
+                {mode === 'firebase' && (
+            <>
+              <div className="relative my-2 flex items-center gap-3">
+                <div className="h-px flex-1 bg-white/10" />
+                <span className="text-[11px] uppercase tracking-widest text-ink-400">ou</span>
+                <div className="h-px flex-1 bg-white/10" />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => void handleGoogleLogin()}
+                disabled={busy}
+                className="btn btn-ghost flex w-full items-center justify-center gap-3"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#EA4335"
+                    d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z"
+                  />
+                </svg>
+                Continuer avec Google
+              </button>
+            </>
+          )}
               </form>
             </section>
 

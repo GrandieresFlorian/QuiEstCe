@@ -6,6 +6,7 @@ import LocalGamePage from '../features/local/LocalGamePage';
 import CreateOnlinePage from '../features/online/CreateOnlinePage';
 import OnlineRoomPage from '../features/online/OnlineRoomPage';
 import RulesPage from '../features/rules/RulesPage';
+import MyDecksPage from '../features/customDecks/MyDecksPage';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/mes-decks" element={<MyDecksPage />} />
         <Route path="/catalogue" element={<CataloguePage />} />
         <Route path="/local/:deckId" element={<LocalGamePage />} />
         <Route path="/online/new/:deckId" element={<CreateOnlinePage />} />

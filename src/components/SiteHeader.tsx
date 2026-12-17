@@ -18,6 +18,9 @@ export function SiteHeader() {
           <NavLink to="/" className={linkClass} end>
             Accueil
           </NavLink>
+          <NavLink to="/mes-decks" className={linkClass}>
+            Mes decks
+          </NavLink>
           <NavLink to="/catalogue" className={linkClass}>
             Catalogue
           </NavLink>
