@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { decks, getDeckById } from '../../decks';
+import { getAnyDeckById, useAllDecks } from '../../lib/customDecksStore';
 
 import { CharacterCard } from '../../components/CharacterCard';
 import { Logo } from '../../components/Logo';
@@ -91,7 +91,7 @@ export default function OnlineRoomPage() {
     }
   }, [room, uid, code, priv.secret]);
 
-  const deck = room ? getDeckById(room.deckId) : undefined;
+  const deck = room ? getAnyDeckById(room.deckId) : undefined;
   const activeCharacters = useMemo(() => {
     if (!deck || !room) return [];
     if (!room.activeCharacterIds || room.activeCharacterIds.length === 0) return deck.characters;
@@ -162,7 +162,7 @@ export default function OnlineRoomPage() {
           <h1 className="mt-2 font-display text-2xl font-bold">Rejoindre la partie</h1>
           <p className="mt-2 text-sm text-ink-400">
             Code : <span className="font-mono text-neon-cyan">{code}</span>
-            {room?.deckId ? <> · Deck : <span className="text-ink-100">{getDeckById(room.deckId)?.name ?? room.deckId}</span></> : null}
+            {room?.deckId ? <> · Deck : <span className="text-ink-100">{getAnyDeckById(room.deckId)?.name ?? room.deckId}</span></> : null}
           </p>
           {room === null && (
             <p className="mt-2 text-xs text-ink-400">Si tu es l'hôte, le salon peut mettre un instant à apparaître. Sinon vérifie le code.</p>
@@ -315,6 +315,7 @@ function Lobby({
   const guest = players.find((p) => p.uid !== room.hostUid);
   const canStart = isHost && players.length === 2 && Boolean(guest);
   const shareUrl = `${window.location.origin}${window.location.pathname}#/online/${room.code}`;
+  const allDecks = useAllDecks();
 
   const user = useCurrentUser();
   const [friends, setFriends] = useState<Friend[]>([]);
@@ -375,14 +376,14 @@ function Lobby({
                 aria-label="Choisir un deck"
                 value={deck.id}
                 onChange={(e) => {
-                  const selected = decks.find((d) => d.id === e.target.value);
+                  const selected = allDecks.find((d) => d.id === e.target.value);
                   if (selected && selected.id !== deck.id) {
                     onChangeDeck(selected);
                   }
                 }}
                 className="mt-1.5 w-full max-w-md rounded-xl border border-white/10 bg-night-950/60 px-3.5 py-2 font-display text-lg font-bold text-ink-100 outline-none transition focus:border-neon-cyan/60"
               >
-                {decks.map((d) => (
+                {allDecks.map((d) => (
                   <option key={d.id} value={d.id} className="bg-night-950 text-ink-100">
                     {d.name}
                   </option>
