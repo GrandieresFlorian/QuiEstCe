@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getAnyDeckById, useAllDecks } from '../../lib/customDecksStore';
+import { subscribeKnownCards } from '../../lib/knownCards';
 
 import { CharacterCard } from '../../components/CharacterCard';
 import { Logo } from '../../components/Logo';
@@ -43,6 +44,7 @@ import {
   subscribePrivate,
   subscribeRoom,
   toggleEliminate,
+  changeRoomOnlyCommonKnown,
   type ChatMessage,
   type OnlineRoom,
   type PrivateState,
@@ -112,7 +114,7 @@ export default function OnlineRoomPage() {
     }
   }, [room, uid, code, priv.secret]);
 
-  const deck = room ? getAnyDeckById(room.deckId) : undefined;
+  const deck = room ? (getAnyDeckById(room.deckId) ?? room.deckSnapshot) : undefined;
   const activeCharacters = useMemo(() => {
     if (!deck || !room) return [];
     if (!room.activeCharacterIds || room.activeCharacterIds.length === 0) return deck.characters;
@@ -185,7 +187,9 @@ export default function OnlineRoomPage() {
               <>
                 {' '}
                 · Deck :{' '}
-                <span className="text-ink-100">{getAnyDeckById(room.deckId)?.name ?? room.deckId}</span>
+                <span className="text-ink-100">
+                  {getAnyDeckById(room.deckId)?.name ?? room.deckSnapshot?.name ?? room.deckId}
+                </span>
               </>
             ) : null}
           </p>
@@ -258,9 +262,10 @@ export default function OnlineRoomPage() {
             copied={copied}
             onCopy={handleCopy}
             onReady={() => void setReady(code, uid!, !me?.ready)}
-            onStart={() => void startGame(code, deck)}
+            onStart={(allowedIds) => void startGame(code, deck, allowedIds)}
             onChangeDeck={(nextDeck) => void changeRoomDeck(code, nextDeck)}
             onChangeMaxPlayers={(max) => void changeRoomMaxPlayers(code, max)}
+            onChangeOnlyCommonKnown={(val) => void changeRoomOnlyCommonKnown(code, val)}
           />
         )}
         {room.status === 'picking' && (
@@ -330,6 +335,7 @@ function Lobby({
   onStart,
   onChangeDeck,
   onChangeMaxPlayers,
+  onChangeOnlyCommonKnown, // <-- à ajouter
 }: {
   room: OnlineRoom;
   deck: Deck;
@@ -338,13 +344,14 @@ function Lobby({
   copied: boolean;
   onCopy: () => void;
   onReady: () => void;
-  onStart: () => void;
+  onStart: (allowedCharacterIds?: string[]) => void; // <-- à mettre à jour
   onChangeDeck: (deck: Deck) => void;
   onChangeMaxPlayers: (max: 2 | 3 | 4) => void;
+  onChangeOnlyCommonKnown: (value: boolean) => void; // <-- à ajouter
 }) {
   const players = Object.values(room.players);
+  const [knownByPlayer, setKnownByPlayer] = useState<Record<string, string[]>>({});
   const me = room.players[uid];
-  const canStart = isHost && players.length >= 2;
   const shareUrl = `${window.location.origin}${window.location.pathname}#/online/${room.code}`;
   const allDecks = useAllDecks();
 
@@ -353,6 +360,33 @@ function Lobby({
   const [inviteStatus, setInviteStatus] = useState<Record<string, 'sending' | 'sent' | 'error'>>({});
   const [inviteError, setInviteError] = useState<string | null>(null);
   const canInviteFriends = isFriendsAvailable() && Boolean(user);
+
+  const commonKnownIds = useMemo(() => {
+  if (players.length === 0) return [];
+    const deckIds = new Set(deck.characters.map((c) => c.id));
+    // On part des cartes connues du premier joueur
+    let common = (knownByPlayer[players[0].uid] ?? []).filter((id) => deckIds.has(id));
+    for (let i = 1; i < players.length; i++) {
+      const set = new Set(knownByPlayer[players[i].uid] ?? []);
+      common = common.filter((id) => set.has(id));
+    }
+    return common;
+  }, [players, knownByPlayer, deck.characters]);
+
+  const onlyCommon = Boolean(room.onlyCommonKnown);
+  const hasEnoughCommon = !onlyCommon || commonKnownIds.length >= 2;
+  const canStart = isHost && players.length >= 2 && hasEnoughCommon;
+
+  useEffect(() => {
+    const unsubs = players.map((p) =>
+      subscribeKnownCards(p.uid, deck.id, (ids) => {
+        setKnownByPlayer((prev) => ({ ...prev, [p.uid]: ids }));
+      }),
+    );
+    return () => {
+      unsubs.forEach((u) => u());
+    };
+  }, [players.map((p) => p.uid).join(','), deck.id]);
 
   useEffect(() => {
     if (!canInviteFriends) {
@@ -423,6 +457,28 @@ function Lobby({
                   {n} joueurs {n > 2 ? '(Battle Royale)' : '(1v1)'}
                 </button>
               ))}
+            </div>
+            <div className="mt-5 border-t border-white/10 pt-5">
+              <label className="flex cursor-pointer items-center gap-3 text-sm text-ink-200">
+                <input
+                  type="checkbox"
+                  checked={onlyCommon}
+                  disabled={!isHost}
+                  onChange={(e) => onChangeOnlyCommonKnown(e.target.checked)}
+                  className="h-4 w-4 rounded border-white/20 bg-night-950/60 accent-emerald-400"
+                />
+                <span>
+                  Jouer uniquement avec les cartes connues par tous les joueurs
+                  <span className="ml-2 font-mono text-xs text-emerald-300">
+                    ({commonKnownIds.length} en commun)
+                  </span>
+                </span>
+              </label>
+              {onlyCommon && commonKnownIds.length < 2 && (
+                <p className="mt-2 text-xs text-rose-300">
+                  Il faut au moins 2 cartes connues en commun par tous les joueurs pour lancer la partie.
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -507,17 +563,22 @@ function Lobby({
           Joueurs ({players.length}/{room.maxPlayers})
         </h2>
         <ul className="mt-4 space-y-2">
-          {players.map((p) => (
-            <li key={p.uid} className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
-              <span className="font-semibold">
-                {p.name} {p.uid === room.hostUid ? <span className="text-xs text-neon-cyan">(hôte)</span> : null}
-                {p.uid === uid ? <span className="text-xs text-ink-400"> (toi)</span> : null}
+                  {players.map((p) => (
+          <li key={p.uid} className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
+            <span className="font-semibold">
+              {p.name} {p.uid === room.hostUid ? <span className="text-xs text-neon-cyan">(hôte)</span> : null}
+              {p.uid === uid ? <span className="text-xs text-ink-400"> (toi)</span> : null}
+            </span>
+            <div className="flex items-center gap-2">
+              <span className="chip border-emerald-400/30 bg-emerald-500/10 text-xs text-emerald-300">
+                Connaît {(knownByPlayer[p.uid] ?? []).length}/{deck.characters.length}
               </span>
               <span className={`chip ${p.ready ? 'border-emerald-400/40 text-emerald-300' : ''}`}>
                 {p.ready ? 'Prêt' : 'Pas prêt'}
               </span>
-            </li>
-          ))}
+            </div>
+          </li>
+        ))}
           {players.length < room.maxPlayers && (
             <li className="rounded-xl border border-dashed border-white/10 px-4 py-3 text-sm text-ink-400">
               En attente de {room.maxPlayers - players.length} joueur(s)…
@@ -530,7 +591,10 @@ function Lobby({
             {me?.ready ? 'Annuler prêt' : 'Je suis prêt'}
           </NeonButton>
           {isHost && (
-            <NeonButton onClick={onStart} disabled={!canStart}>
+            <NeonButton
+              onClick={() => onStart(onlyCommon ? commonKnownIds : undefined)}
+              disabled={!canStart}
+            >
               Lancer la partie
             </NeonButton>
           )}

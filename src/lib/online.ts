@@ -105,8 +105,10 @@ export interface PendingGuess {
 export interface OnlineRoom {
   code: string;
   deckId: string;
+  deckSnapshot?: Deck;
   status: RoomStatus;
   maxPlayers: 2 | 3 | 4;
+  onlyCommonKnown?: boolean;
   hostUid: string;
   guestUid: string | null;
   turnOrder: string[];
@@ -203,8 +205,10 @@ export async function createRoom(
     const room: OnlineRoom = {
       code,
       deckId: deck.id,
+      deckSnapshot: deck,
       status: 'lobby',
       maxPlayers,
+      onlyCommonKnown: false,
       hostUid: uid,
       guestUid: null,
       turnOrder: [uid],
@@ -307,6 +311,18 @@ export async function changeRoomMaxPlayers(code: string, maxPlayers: 2 | 3 | 4):
   await updateDoc(ref, { maxPlayers, updatedAt: serverTimestamp() });
 }
 
+export async function changeRoomOnlyCommonKnown(
+  code: string,
+  onlyCommonKnown: boolean,
+): Promise<void> {
+  const db = await getDb();
+  if (!db) return;
+  await updateDoc(doc(db, 'rooms', code), {
+    onlyCommonKnown,
+    updatedAt: serverTimestamp(),
+  });
+}
+
 export function subscribeRoom(
   code: string,
   onRoom: (room: OnlineRoom | null) => void,
@@ -388,10 +404,27 @@ export async function setReady(code: string, uid: string, ready: boolean): Promi
   });
 }
 
-export async function startGame(code: string, deck: Deck): Promise<void> {
+export async function startGame(
+  code: string,
+  deck: Deck,
+  allowedCharacterIds?: string[],
+): Promise<void> {
   const db = await getDb();
   if (!db) return;
-  const activeCharacterIds = pickActiveCharacterIds(deck);
+
+  let activeCharacterIds: string[];
+  if (allowedCharacterIds && allowedCharacterIds.length > 0) {
+    const pool = [...allowedCharacterIds];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const maxCards = deck.grid.cols * deck.grid.rows;
+    activeCharacterIds = pool.slice(0, maxCards);
+  } else {
+    activeCharacterIds = pickActiveCharacterIds(deck);
+  }
+
   await updateDoc(doc(db, 'rooms', code), {
     status: 'picking',
     activeCharacterIds,
@@ -676,6 +709,7 @@ export async function changeRoomDeck(code: string, deck: Deck): Promise<void> {
   const activeCharacterIds = pickActiveCharacterIds(deck);
   const updates: Record<string, unknown> = {
     deckId: deck.id,
+    deckSnapshot: deck,
     activeCharacterIds,
     updatedAt: serverTimestamp(),
   };

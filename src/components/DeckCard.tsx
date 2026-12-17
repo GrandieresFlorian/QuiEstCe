@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Character, Deck } from '../game/deckSchema';
 import { deckAssetUrl } from '../lib/assets';
+import { useAuth, useCurrentUser } from '../lib/authStore';
+import { setKnownCardsForDeck, subscribeKnownCards } from '../lib/knownCards';
+import { subscribeFriends, type Friend } from '../lib/friends';
 
 function formatAttributeValue(value: string | boolean | string[]): string {
   if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
@@ -10,9 +13,34 @@ function formatAttributeValue(value: string | boolean | string[]): string {
 }
 
 export function DeckCard({ deck }: { deck: Deck }) {
+  const user = useCurrentUser();
+  const { mode } = useAuth();
+  const canSaveKnown = Boolean(user && mode === 'firebase');
+
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedChar, setSelectedChar] = useState<Character | null>(null);
+  const [selectionMode, setSelectionMode] = useState(false);
+  const [knownIds, setKnownIds] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [friends, setFriends] = useState<Friend[]>([]);
+  const [viewedUid, setViewedUid] = useState<string | null>(null); // null = moi
+  const knownSet = useMemo(() => new Set(knownIds), [knownIds]);
+
+  useEffect(() => {
+    if (!canSaveKnown) return;
+    return subscribeFriends(setFriends);
+  }, [canSaveKnown]);
+
+  // Remplace l'effet subscribeKnownCards existant par :
+  const targetUid = viewedUid ?? user?.id;
+  useEffect(() => {
+    if (!canSaveKnown || !targetUid) {
+      setKnownIds([]);
+      return;
+    }
+    return subscribeKnownCards(targetUid, deck.id, setKnownIds);
+  }, [canSaveKnown, targetUid, deck.id]);
 
   const filteredCharacters = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -32,7 +60,34 @@ export function DeckCard({ deck }: { deck: Deck }) {
   function openPreview() {
     setQuery('');
     setSelectedChar(null);
+    setSelectionMode(false);
     setIsOpen(true);
+  }
+
+  async function saveKnown(nextIds: string[]) {
+    if (!canSaveKnown || !user) return;
+    setKnownIds(nextIds);
+    setSaving(true);
+    try {
+      await setKnownCardsForDeck(user.id, deck.id, nextIds);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function toggleKnown(characterId: string) {
+    const next = knownSet.has(characterId)
+      ? knownIds.filter((id) => id !== characterId)
+      : [...knownIds, characterId];
+    void saveKnown(next);
+  }
+
+  function selectAllKnown() {
+    void saveKnown(deck.characters.map((c) => c.id));
+  }
+
+  function clearAllKnown() {
+    void saveKnown([]);
   }
 
   return (
@@ -56,15 +111,18 @@ export function DeckCard({ deck }: { deck: Deck }) {
 
         <div className="space-y-4 p-6">
           <div>
-            <h2 className="font-display text-2xl font-bold">{deck.name}</h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-2xl font-bold">{deck.name}</h2>
+              {canSaveKnown && knownIds.length > 0 && (
+                <span className="chip border-emerald-400/35 bg-emerald-500/10 text-xs text-emerald-300">
+                  {knownIds.length}/{deck.characters.length} connues
+                </span>
+              )}
+            </div>
             <p className="mt-2 text-sm leading-relaxed text-ink-400">{deck.description}</p>
           </div>
           <div>
-            <button
-              type="button"
-              onClick={openPreview}
-              className="btn btn-primary w-full"
-            >
+            <button type="button" onClick={openPreview} className="btn btn-primary w-full">
               Prévisualiser ({deck.characters.length} personnages)
             </button>
           </div>
@@ -90,21 +148,18 @@ export function DeckCard({ deck }: { deck: Deck }) {
                   <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-neon-cyan">
                     Prévisualisation · Grille {deck.grid.cols}×{deck.grid.rows}
                   </span>
-                  <h3
-                    id={`preview-title-${deck.id}`}
-                    className="mt-1 font-display text-2xl font-bold"
-                  >
+                  <h3 id={`preview-title-${deck.id}`} className="mt-1 font-display text-2xl font-bold">
                     {deck.name}
                   </h3>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <input
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Filtrer un personnage…"
-                    className="w-48 rounded-xl border border-white/10 bg-night-950/70 px-3.5 py-2 text-sm text-ink-100 outline-none transition focus:border-neon-cyan/60 sm:w-64"
+                    className="w-48 rounded-xl border border-white/10 bg-night-950/70 px-3.5 py-2 text-sm text-ink-100 outline-none transition focus:border-neon-cyan/60 sm:w-56"
                   />
                   <button
                     type="button"
@@ -117,8 +172,81 @@ export function DeckCard({ deck }: { deck: Deck }) {
                 </div>
               </div>
 
-              {/* Fiche attributs si un personnage est cliqué */}
-              {selectedChar && (
+              {/* Barre d'outils : sélection des cartes connues */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/[0.02] px-6 py-3">
+                {canSaveKnown ? (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {friends.length > 0 && (
+                        <select
+                          value={viewedUid ?? ''}
+                          onChange={(e) => {
+                            const next = e.target.value || null;
+                            setViewedUid(next);
+                            if (next) setSelectionMode(false);
+                          }}
+                          className="rounded-xl border border-white/10 bg-night-950/70 px-3 py-1.5 text-xs text-ink-100 outline-none focus:border-neon-cyan/60"
+                        >
+                          <option value="">Mes cartes</option>
+                          {friends.map((f) => (
+                            <option key={f.uid} value={f.uid}>
+                              Cartes de {f.pseudo}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+
+                      {!viewedUid && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectionMode((prev) => !prev);
+                            setSelectedChar(null);
+                          }}
+                          className={`chip transition ${
+                            selectionMode
+                              ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-200'
+                              : 'hover:border-white/25'
+                          }`}
+                        >
+                          {selectionMode ? '✓ Mode sélection actif' : 'Sélectionner les cartes que je connais'}
+                        </button>
+                      )}
+
+                      <span className="text-xs text-ink-400">
+                        {knownIds.length} / {deck.characters.length} connues
+                        {saving ? ' · sauvegarde…' : ''}
+                      </span>
+                    </div>
+
+                    {selectionMode && (
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={selectAllKnown}
+                          className="btn btn-subtle px-3 py-1 text-xs"
+                        >
+                          Tout cocher
+                        </button>
+                        <button
+                          type="button"
+                          onClick={clearAllKnown}
+                          className="btn btn-subtle px-3 py-1 text-xs"
+                        >
+                          Tout décocher
+                        </button>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-xs text-ink-400">
+                    Connecte-toi en ligne (Firebase) pour sauvegarder les cartes que tu connais et les partager avec tes amis.
+                  </p>
+                )}
+              </div>
+
+              {/* Fiche attributs si un personnage est cliqué (en mode normal) */}
+              {!selectionMode && selectedChar && (
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-neon-cyan/5 px-6 py-3">
                   <div className="flex items-center gap-3">
                     <img
@@ -159,19 +287,36 @@ export function DeckCard({ deck }: { deck: Deck }) {
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
                     {filteredCharacters.map((character) => {
                       const isSelected = selectedChar?.id === character.id;
+                      const isKnown = knownSet.has(character.id);
                       return (
                         <button
                           key={character.id}
                           type="button"
-                          onClick={() =>
-                            setSelectedChar(isSelected ? null : character)
-                          }
-                          className={`group/card flex flex-col overflow-hidden rounded-xl border text-left transition ${
-                            isSelected
-                              ? 'border-neon-cyan bg-neon-cyan/10'
-                              : 'border-white/10 bg-night-950/50 hover:border-neon-cyan/40 hover:bg-white/5'
+                          onClick={() => {
+                            if (selectionMode) {
+                              toggleKnown(character.id);
+                            } else {
+                              setSelectedChar(isSelected ? null : character);
+                            }
+                          }}
+                          className={`group/card relative flex flex-col overflow-hidden rounded-xl border text-left transition ${
+                            selectionMode
+                              ? isKnown
+                                ? 'border-emerald-400/70 bg-emerald-500/10'
+                                : 'border-white/10 bg-night-950/40 opacity-65 hover:opacity-100'
+                              : isSelected
+                                ? 'border-neon-cyan bg-neon-cyan/10'
+                                : 'border-white/10 bg-night-950/50 hover:border-neon-cyan/40 hover:bg-white/5'
                           }`}
                         >
+                          {canSaveKnown && isKnown && (
+                            <span
+                              className="absolute right-1.5 top-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-bold text-night-950 shadow"
+                              aria-label="Carte connue"
+                            >
+                              ✓
+                            </span>
+                          )}
                           <div className="aspect-square w-full bg-night-950/40 p-2">
                             <img
                               src={deckAssetUrl(deck.id, character.image)}
