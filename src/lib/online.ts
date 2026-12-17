@@ -169,7 +169,12 @@ async function getDb() {
 export async function ensureSignedIn(): Promise<string | null> {
   const fb = await getFirebase();
   if (!fb) return null;
+
+  // Attend que Firebase ait fini de restaurer la session existante
+  await fb.auth.authStateReady();
+
   if (fb.auth.currentUser) return fb.auth.currentUser.uid;
+
   const { signInAnonymously } = await import('firebase/auth');
   try {
     const cred = await signInAnonymously(fb.auth);

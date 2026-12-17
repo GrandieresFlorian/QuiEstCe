@@ -744,6 +744,7 @@ function OnlineBoard({
   const [mode, setMode] = useState<'eliminate' | 'guess'>('eliminate');
   const [guessId, setGuessId] = useState<string | null>(null);
   const [customQuestion, setCustomQuestion] = useState('');
+  const [logFilterUid, setLogFilterUid] = useState<string>('all');
 
   const eliminatedSet = useMemo(() => new Set(room.eliminatedUids ?? []), [room.eliminatedUids]);
   const iAmEliminated = eliminatedSet.has(uid);
@@ -754,14 +755,56 @@ function OnlineBoard({
     [room.players, uid, eliminatedSet],
   );
 
-  const [targetUid, setTargetUid] = useState<string>('');
-  useEffect(() => {
-    if (aliveOpponents.length > 0 && !aliveOpponents.some((o) => o.uid === targetUid)) {
-      setTargetUid(aliveOpponents[0].uid);
-    }
-  }, [aliveOpponents, targetUid]);
+  const [targetUids, setTargetUids] = useState<string[]>([]);
 
-  const activeTarget = aliveOpponents.find((o) => o.uid === targetUid) ?? aliveOpponents[0] ?? null;
+  // Garde la sélection synchronisée avec les adversaires encore en vie
+  useEffect(() => {
+    const aliveIds = aliveOpponents.map((o) => o.uid);
+    setTargetUids((prev) => {
+      const valid = prev.filter((id) => aliveIds.includes(id));
+      if (valid.length > 0) return valid;
+      return aliveIds.length > 0 ? [aliveIds[0]] : [];
+    });
+  }, [aliveOpponents]);
+
+  // Raccourcis clavier 1, 2, 3 (Shift+clic ou Shift+touche pour multi-sélection)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const index = Number(e.key) - 1;
+      if (index >= 0 && index < aliveOpponents.length) {
+        const clickedUid = aliveOpponents[index].uid;
+        if (e.shiftKey) {
+          toggleTargetSelection(clickedUid);
+        } else {
+          setTargetUids([clickedUid]);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [aliveOpponents]);
+
+  function toggleTargetSelection(clickedUid: string) {
+    setTargetUids((prev) => {
+      if (prev.includes(clickedUid)) {
+        // On garde au moins 1 grille sélectionnée
+        return prev.length > 1 ? prev.filter((id) => id !== clickedUid) : prev;
+      }
+      return [...prev, clickedUid];
+    });
+  }
+
+  const selectedOpponents = useMemo(
+    () => aliveOpponents.filter((o) => targetUids.includes(o.uid)),
+    [aliveOpponents, targetUids],
+  );
+  const isMultiSelect = selectedOpponents.length > 1;
+
+  const activeTarget = selectedOpponents[0] ?? null;
 
   const isMyTurn = !iAmEliminated && room.turnUid === uid;
   const turnPlayerName = room.turnUid ? room.players[room.turnUid]?.name ?? 'Joueur' : '—';
@@ -770,10 +813,17 @@ function OnlineBoard({
     ? characters.find((c) => c.id === priv.secret) ?? deck.characters.find((c) => c.id === priv.secret)
     : null;
 
-  const eliminatedForTarget = useMemo(
-    () => new Set(activeTarget ? priv.eliminatedByTarget?.[activeTarget.uid] ?? [] : []),
-    [priv.eliminatedByTarget, activeTarget],
-  );
+  const eliminatedForTarget = useMemo(() => {
+    if (selectedOpponents.length === 0) return new Set<string>();
+    const combined = new Set<string>();
+    for (const opp of selectedOpponents) {
+      for (const id of priv.eliminatedByTarget?.[opp.uid] ?? []) {
+        combined.add(id);
+      }
+    }
+    return combined;
+  }, [priv.eliminatedByTarget, selectedOpponents]);
+
   const remaining = characters.length - eliminatedForTarget.size;
   const questions = useMemo(() => generateQuestions(deck), [deck]);
   const groups = useMemo(() => groupQuestions(deck, questions), [deck, questions]);
@@ -803,11 +853,28 @@ function OnlineBoard({
   }, [room.turnUid]);
 
   function handleCard(id: string) {
-    if (!activeTarget) return;
+    if (selectedOpponents.length === 0) return;
+
     if (mode === 'eliminate') {
-      onToggle(activeTarget.uid, id);
+      const isCurrentlyEliminatedInView = eliminatedForTarget.has(id);
+
+      for (const opp of selectedOpponents) {
+        const oppElims = priv.eliminatedByTarget?.[opp.uid] ?? [];
+        const isElimOnOpp = oppElims.includes(id);
+
+        // Si on clique sur une carte active -> on l'élimine sur toutes les grilles où elle ne l'est pas encore
+        // Si on clique sur une carte éliminée -> on la rétablit sur toutes les grilles où elle l'était
+        if (!isCurrentlyEliminatedInView && !isElimOnOpp) {
+          onToggle(opp.uid, id);
+        } else if (isCurrentlyEliminatedInView && isElimOnOpp) {
+          onToggle(opp.uid, id);
+        }
+      }
       return;
     }
+
+    // En mode devinette, on doit cibler un seul adversaire
+    if (isMultiSelect || !activeTarget) return;
     if (!isMyTurn || room.pendingQuestion || room.pendingGuess) return;
     setGuessId(id);
   }
@@ -872,7 +939,8 @@ function OnlineBoard({
                 className={modeButtonClass('guess')}
                 aria-pressed={mode === 'guess'}
                 onClick={() => setMode('guess')}
-                disabled={!isMyTurn}
+                disabled={!isMyTurn || isMultiSelect}
+                title={isMultiSelect ? 'Sélectionne une seule grille pour deviner' : undefined}
               >
                 Deviner
               </button>
@@ -882,30 +950,94 @@ function OnlineBoard({
 
         {/* Sélecteur de perspective (grille unique) */}
         {aliveOpponents.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-ink-400">
-              Perspective :
+  <div className="flex flex-wrap items-center gap-2">
+    <span className="text-xs font-semibold uppercase tracking-widest text-ink-400">
+      Perspective :
+    </span>
+    {aliveOpponents.map((opp, idx) => {
+      const count = characters.length - (priv.eliminatedByTarget?.[opp.uid] ?? []).length;
+      const isSelected = targetUids.includes(opp.uid);
+      const isHisTurn = room.turnUid === opp.uid;
+      const waitingForAnswer = Boolean(
+        pending && pending.expectedUids.includes(opp.uid) && !pending.answers?.[opp.uid],
+      );
+      const hasAnswered = Boolean(pending && pending.answers?.[opp.uid]);
+
+      return (
+        <button
+          key={opp.uid}
+          type="button"
+          onClick={(e) => {
+            if (e.shiftKey || e.ctrlKey || e.metaKey) {
+              toggleTargetSelection(opp.uid);
+            } else {
+              setTargetUids([opp.uid]);
+            }
+          }}
+          title={`Raccourci : touche ${idx + 1} (Shift+clic pour multi-sélection)`}
+          className={`chip flex items-center gap-1.5 transition ${
+            isSelected
+              ? 'border-neon-cyan/70 bg-neon-cyan/20 text-ink-100'
+              : 'hover:border-white/25'
+          }`}
+        >
+          <span className="font-mono text-[10px] text-ink-400">{idx + 1}</span>
+          <span>{opp.name}</span>
+          <span className="text-ink-400">({count})</span>
+
+          {isHisTurn && (
+            <span className="h-1.5 w-1.5 rounded-full bg-neon-pink" title="C'est son tour" />
+          )}
+          {waitingForAnswer && (
+            <span className="text-[10px] text-amber-300" title="En attente de sa réponse">
+              …
             </span>
-            {aliveOpponents.map((opp) => {
-              const count = characters.length - (priv.eliminatedByTarget?.[opp.uid] ?? []).length;
-              const isSelected = activeTarget?.uid === opp.uid;
-              return (
-                <button
-                  key={opp.uid}
-                  type="button"
-                  onClick={() => setTargetUid(opp.uid)}
-                  className={`chip transition ${
-                    isSelected
-                      ? 'border-neon-cyan/70 bg-neon-cyan/20 text-ink-100'
-                      : 'hover:border-white/25'
-                  }`}
-                >
-                  {opp.name} ({count})
-                </button>
-              );
-            })}
-          </div>
-        )}
+          )}
+          {hasAnswered && (
+            <span className="text-[10px] text-emerald-300" title="A répondu">
+              ✓
+            </span>
+          )}
+        </button>
+      );
+    })}
+
+    {aliveOpponents.length > 1 && (
+      <button
+        type="button"
+        onClick={() => setTargetUids(aliveOpponents.map((o) => o.uid))}
+        className={`chip text-xs transition ${
+          isMultiSelect && selectedOpponents.length === aliveOpponents.length
+            ? 'border-neon-cyan/70 bg-neon-cyan/20 text-ink-100'
+            : 'text-ink-400 hover:border-white/25 hover:text-ink-100'
+        }`}
+        title="Sélectionner tous les adversaires (ou Shift+Clic)"
+      >
+        Toutes
+      </button>
+    )}
+
+    {/* Rappel des joueurs éliminés */}
+    {Object.values(room.players)
+      .filter((p) => p.uid !== uid && eliminatedSet.has(p.uid))
+      .map((dead) => {
+        const revealedId = room.revealedSecrets?.[dead.uid];
+        const revealedName = revealedId
+          ? (characters.find((c) => c.id === revealedId) ?? deck.characters.find((c) => c.id === revealedId))?.name
+          : null;
+        return (
+          <span
+            key={dead.uid}
+            className="chip border-white/5 bg-white/[0.02] text-xs text-ink-500 line-through"
+            title={revealedName ? `Éliminé (secret : ${revealedName})` : 'Éliminé'}
+          >
+            {dead.name}
+            {revealedName ? ` · ${revealedName}` : ''}
+          </span>
+        );
+      })}
+  </div>
+)}
 
         {room.pendingGuess && (
           <div className="glass border border-neon-pink/30 bg-neon-pink/10 p-4 text-sm text-ink-200">
@@ -919,11 +1051,13 @@ function OnlineBoard({
           <section aria-label="Plateau de jeu">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-ink-400">
               <p>
-                {mode === 'guess' && isMyTurn && activeTarget
+                {mode === 'guess' && isMyTurn && activeTarget && !isMultiSelect
                   ? `Clique le personnage secret de ${activeTarget.name} que tu veux deviner.`
-                  : activeTarget
-                    ? `Grille de ${activeTarget.name} — clique un personnage pour l'éliminer ou le rétablir.`
-                    : 'Tous les adversaires ont été éliminés.'}
+                  : selectedOpponents.length > 1
+                    ? `Vue combinée (${selectedOpponents.map((o) => o.name).join(' + ')}) — ${remaining} persos communs restants.`
+                    : activeTarget
+                      ? `Grille de ${activeTarget.name} — clique un personnage pour l'éliminer ou le rétablir.`
+                      : 'Tous les adversaires ont été éliminés.'}
               </p>
             </div>
             <div className="board-grid" style={{ '--cols': deck.grid.cols } as CSSProperties}>
@@ -1002,20 +1136,70 @@ function OnlineBoard({
             </section>
 
             <section className="glass p-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <h2 className="font-display text-lg font-bold">Journal</h2>
                 <span className="chip">{room.log.length} Q/R</span>
               </div>
-              {room.log.length === 0 ? (
-                <p className="mt-3 text-sm text-ink-400">Aucune question posée pour l'instant.</p>
-              ) : (
-                <ul className="mt-3 space-y-2">
-                  {room.log
-                    .slice(-6)
-                    .reverse()
-                    .map((entry) => {
+
+              {/* Onglets de filtre par joueur */}
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setLogFilterUid('all')}
+                  className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
+                    logFilterUid === 'all'
+                      ? 'bg-neon-cyan/20 text-neon-cyan'
+                      : 'bg-white/5 text-ink-400 hover:text-ink-100'
+                  }`}
+                >
+                  Tous
+                </button>
+                {Object.values(room.players)
+                  .filter((p) => p.uid !== uid)
+                  .map((p) => (
+                    <button
+                      key={p.uid}
+                      type="button"
+                      onClick={() => setLogFilterUid(p.uid)}
+                      className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
+                        logFilterUid === p.uid
+                          ? 'bg-neon-cyan/20 text-neon-cyan'
+                          : 'bg-white/5 text-ink-400 hover:text-ink-100'
+                      }`}
+                    >
+                      {p.name}
+                    </button>
+                  ))}
+              </div>
+
+              {(() => {
+                const filteredLog = room.log
+                  .slice()
+                  .reverse()
+                  .filter((entry) =>
+                    logFilterUid === 'all'
+                      ? true
+                      : entry.answers && logFilterUid in entry.answers,
+                  )
+                  .slice(0, 8);
+
+                if (filteredLog.length === 0) {
+                  return (
+                    <p className="mt-3 text-sm text-ink-400">
+                      {logFilterUid === 'all'
+                        ? "Aucune question posée pour l'instant."
+                        : 'Aucune réponse enregistrée pour ce joueur.'}
+                    </p>
+                  );
+                }
+
+                return (
+                  <ul className="mt-3 max-h-64 space-y-2 overflow-y-auto pr-1">
+                    {filteredLog.map((entry) => {
                       const author = room.players[entry.askedByUid]?.name ?? 'Joueur';
-                      const entries = Object.entries(entry.answers ?? {});
+                      const entries = Object.entries(entry.answers ?? {}).filter(([pid]) =>
+                        logFilterUid === 'all' ? true : pid === logFilterUid,
+                      );
                       return (
                         <li key={entry.id} className="rounded-xl border border-white/5 bg-white/5 p-2.5 text-xs">
                           <span className="text-ink-400">{author}</span>
@@ -1037,8 +1221,9 @@ function OnlineBoard({
                         </li>
                       );
                     })}
-                </ul>
-              )}
+                  </ul>
+                );
+              })()}
             </section>
 
             <RoomChat code={room.code} uid={uid} myName={myName} />
