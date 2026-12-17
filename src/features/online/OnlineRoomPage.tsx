@@ -10,7 +10,7 @@ import {
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getAnyDeckById, useAllDecks } from '../../lib/customDecksStore';
 import { subscribeKnownCards } from '../../lib/knownCards';
-
+import { buildMixedDeck, MIXED_DECK_ID } from '../../game/mixedDeck';
 import { CharacterCard } from '../../components/CharacterCard';
 import { Logo } from '../../components/Logo';
 import { Modal } from '../../components/Modal';
@@ -378,15 +378,33 @@ function Lobby({
   const canStart = isHost && players.length >= 2 && hasEnoughCommon;
 
   useEffect(() => {
-    const unsubs = players.map((p) =>
-      subscribeKnownCards(p.uid, deck.id, (ids) => {
-        setKnownByPlayer((prev) => ({ ...prev, [p.uid]: ids }));
-      }),
-    );
-    return () => {
-      unsubs.forEach((u) => u());
-    };
-  }, [players.map((p) => p.uid).join(','), deck.id]);
+    if (deck.id !== MIXED_DECK_ID) {
+      const unsubs = players.map((p) =>
+        subscribeKnownCards(p.uid, deck.id, (ids) => {
+          setKnownByPlayer((prev) => ({ ...prev, [p.uid]: ids }));
+        }),
+      );
+      return () => unsubs.forEach((u) => u());
+    }
+
+    // Mode mélangé : on agrège les cartes connues de tous les decks avec le préfixe `${d.id}::`
+    const byPlayerAndDeck: Record<string, Record<string, string[]>> = {};
+    const unsubs: Array<() => void> = [];
+
+    for (const p of players) {
+      byPlayerAndDeck[p.uid] = {};
+      for (const d of allDecks) {
+        unsubs.push(
+          subscribeKnownCards(p.uid, d.id, (ids) => {
+            byPlayerAndDeck[p.uid][d.id] = ids.map((id) => `${d.id}::${id}`);
+            const merged = Object.values(byPlayerAndDeck[p.uid]).flat();
+            setKnownByPlayer((prev) => ({ ...prev, [p.uid]: merged }));
+          }),
+        );
+      }
+    }
+    return () => unsubs.forEach((u) => u());
+  }, [players.map((p) => p.uid).join(','), deck.id, allDecks]);
 
   useEffect(() => {
     if (!canInviteFriends) {
@@ -493,11 +511,21 @@ function Lobby({
                 aria-label="Choisir un deck"
                 value={deck.id}
                 onChange={(e) => {
-                  const selected = allDecks.find((d) => d.id === e.target.value);
+                  const val = e.target.value;
+                  if (val === MIXED_DECK_ID) {
+                    if (deck.id !== MIXED_DECK_ID) {
+                      onChangeDeck(buildMixedDeck(allDecks));
+                    }
+                    return;
+                  }
+                  const selected = allDecks.find((d) => d.id === val);
                   if (selected && selected.id !== deck.id) onChangeDeck(selected);
                 }}
                 className="mt-1.5 w-full max-w-md rounded-xl border border-white/10 bg-night-950/60 px-3.5 py-2 font-display text-lg font-bold text-ink-100 outline-none transition focus:border-neon-cyan/60"
               >
+                <option value={MIXED_DECK_ID} className="bg-night-950 font-semibold text-neon-cyan">
+                  🎲 Tous les decks (mélangé)
+                </option>
                 {allDecks.map((d) => (
                   <option key={d.id} value={d.id} className="bg-night-950 text-ink-100">
                     {d.name}

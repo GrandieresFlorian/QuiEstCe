@@ -3,6 +3,15 @@ function isAbsoluteUrl(value: string): boolean {
 }
 
 export function deckAssetUrl(deckId: string, file: string): string {
+  if (
+    deckId === '__mixed__' ||
+    file.startsWith('http://') ||
+    file.startsWith('https://') ||
+    file.startsWith('/') ||
+    file.startsWith('data:')
+  ) {
+    return file;
+  }
   if (isAbsoluteUrl(file)) return file;
   return `${import.meta.env.BASE_URL}decks/${deckId}/${file}`;
 }
