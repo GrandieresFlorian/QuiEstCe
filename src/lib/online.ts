@@ -1,7 +1,12 @@
 import {
+  addDoc,
+  collection,
   doc,
   getDoc,
+  limit,
   onSnapshot,
+  orderBy,
+  query,
   runTransaction,
   serverTimestamp,
   setDoc,
@@ -12,8 +17,11 @@ import { getFirebase } from './authStore';
 import { isFirebaseConfigured } from './firebase';
 import type { Deck } from '../game/deckSchema';
 import { pickActiveCharacterIds, type FinishReason } from '../game/engine';
-import { charactersEliminatedForAnswer, type GeneratedQuestion, type QuestionAnswer } from '../game/questions';
-import { addDoc, collection, limit, orderBy, query } from 'firebase/firestore';
+import {
+  charactersEliminatedForAnswer,
+  type GeneratedQuestion,
+  type QuestionAnswer,
+} from '../game/questions';
 
 export interface ChatMessage {
   id: string;
@@ -63,6 +71,7 @@ export function subscribeChat(
   });
   return () => unsub();
 }
+
 export type RoomStatus = 'lobby' | 'picking' | 'playing' | 'finished';
 
 export interface RoomPublicPlayer {
@@ -75,10 +84,17 @@ export interface RoomPublicPlayer {
 export interface RoomLogEntry {
   id: string;
   text: string;
-  answer: QuestionAnswer;
   askedByUid: string;
-  eliminated: string[];
+  answers: Record<string, QuestionAnswer>;
+  /** Rétrocompatibilité avec les anciennes parties 1v1 */
+  answer?: QuestionAnswer;
 }
+
+export type PendingQuestion = GeneratedQuestion & {
+  askedByUid: string;
+  expectedUids: string[];
+  answers: Record<string, QuestionAnswer>;
+};
 
 export interface PendingGuess {
   byUid: string;
@@ -90,29 +106,31 @@ export interface OnlineRoom {
   code: string;
   deckId: string;
   status: RoomStatus;
+  maxPlayers: 2 | 3 | 4;
   hostUid: string;
   guestUid: string | null;
-  players: Record<string, RoomPublicPlayer>; // keyed by uid
+  turnOrder: string[];
+  eliminatedUids: string[];
+  players: Record<string, RoomPublicPlayer>;
   activeCharacterIds: string[];
   turnUid: string | null;
-  pendingQuestion: (GeneratedQuestion & { askedByUid: string }) | null;
+  pendingQuestion: PendingQuestion | null;
   pendingGuess: PendingGuess | null;
   log: RoomLogEntry[];
   winnerUid: string | null;
   finishReason: FinishReason | null;
   revealedSecrets?: Record<string, string>;
-  rematchHost: boolean;
-  rematchGuest: boolean;
+  rematchVotes: Record<string, boolean>;
   createdAt?: unknown;
   updatedAt?: unknown;
 }
 
 export interface PrivateState {
   secret: string | null;
-  eliminated: string[];
+  eliminatedByTarget: Record<string, string[]>;
 }
 
-const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sans O/0/I/1
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 function makeCode(length = 5): string {
   let out = '';
@@ -124,6 +142,17 @@ function makeCode(length = 5): string {
     out += CODE_ALPHABET[idx];
   }
   return out;
+}
+
+function getNextAliveUid(room: OnlineRoom, fromUid: string, newlyEliminated: string[] = []): string {
+  const dead = new Set([...(room.eliminatedUids ?? []), ...newlyEliminated]);
+  const order = room.turnOrder?.length ? room.turnOrder : Object.keys(room.players);
+  const startIdx = order.indexOf(fromUid);
+  for (let i = 1; i <= order.length; i++) {
+    const candidate = order[(startIdx + i) % order.length];
+    if (!dead.has(candidate)) return candidate;
+  }
+  return fromUid;
 }
 
 export function isOnlineAvailable(): boolean {
@@ -139,34 +168,29 @@ export async function ensureSignedIn(): Promise<string | null> {
   const fb = await getFirebase();
   if (!fb) return null;
   if (fb.auth.currentUser) return fb.auth.currentUser.uid;
-  // Connexion anonyme pour jouer sans compte (Firebase Auth > Anonymous à activer).
   const { signInAnonymously } = await import('firebase/auth');
   try {
     const cred = await signInAnonymously(fb.auth);
     return cred.user.uid;
   } catch {
-    // Si l'anonyme n'est pas activé, on ne peut pas jouer en ligne sans compte.
     return null;
   }
-}
-
-export function getCurrentUid(): string | null {
-  // sync best-effort; real uid comes from ensureSignedIn / auth listener
-  return null;
 }
 
 export async function createRoom(
   deck: Deck,
   playerName: string,
+  maxPlayers: 2 | 3 | 4 = 2,
 ): Promise<{ ok: true; code: string; uid: string } | { ok: false; error: string }> {
   const db = await getDb();
-  if (!db) return { ok: false, error: "Le mode en ligne nécessite Firebase (non configuré)." };
+  if (!db) return { ok: false, error: 'Le mode en ligne nécessite Firebase (non configuré).' };
   const uid = await ensureSignedIn();
-  if (!uid)
+  if (!uid) {
     return {
       ok: false,
       error: "Connexion requise. Connecte-toi à un compte (ou active l'auth anonyme dans Firebase).",
     };
+  }
 
   const activeCharacterIds = pickActiveCharacterIds(deck);
 
@@ -180,10 +204,18 @@ export async function createRoom(
       code,
       deckId: deck.id,
       status: 'lobby',
+      maxPlayers,
       hostUid: uid,
       guestUid: null,
+      turnOrder: [uid],
+      eliminatedUids: [],
       players: {
-        [uid]: { uid, name: playerName.trim().slice(0, 16) || 'Hôte', ready: false, hasSecret: false },
+        [uid]: {
+          uid,
+          name: playerName.trim().slice(0, 16) || 'Hôte',
+          ready: false,
+          hasSecret: false,
+        },
       },
       activeCharacterIds,
       turnUid: uid,
@@ -192,13 +224,12 @@ export async function createRoom(
       log: [],
       winnerUid: null,
       finishReason: null,
-      rematchHost: false,
-      rematchGuest: false,
+      rematchVotes: {},
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     };
     await setDoc(ref, room);
-    await setDoc(doc(db, 'rooms', code, 'boards', uid), { eliminated: [] });
+    await setDoc(doc(db, 'rooms', code, 'boards', uid), { eliminatedByTarget: {} });
     await setDoc(doc(db, 'rooms', code, 'secrets', uid), { secret: null });
     return { ok: true, code, uid };
   }
@@ -210,13 +241,14 @@ export async function joinRoom(
   playerName: string,
 ): Promise<{ ok: true; code: string; uid: string } | { ok: false; error: string }> {
   const db = await getDb();
-  if (!db) return { ok: false, error: "Le mode en ligne nécessite Firebase (non configuré)." };
+  if (!db) return { ok: false, error: 'Le mode en ligne nécessite Firebase (non configuré).' };
   const uid = await ensureSignedIn();
-  if (!uid)
+  if (!uid) {
     return {
       ok: false,
       error: "Connexion requise. Connecte-toi à un compte (ou active l'auth anonyme dans Firebase).",
     };
+  }
 
   const code = codeRaw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length < 4) return { ok: false, error: 'Code invalide.' };
@@ -227,13 +259,20 @@ export async function joinRoom(
       const snap = await tx.get(ref);
       if (!snap.exists()) throw new Error('NOT_FOUND');
       const room = snap.data() as OnlineRoom;
-      if (room.hostUid === uid) return; // hôte qui revient
-      if (room.guestUid === uid) return; // invité qui revient
-      if (room.guestUid) throw new Error('FULL');
+      if (room.players[uid]) return; // joueur qui revient
+
+      const currentCount = Object.keys(room.players).length;
+      const max = room.maxPlayers ?? 2;
+      if (currentCount >= max) throw new Error('FULL');
       if (room.status !== 'lobby') throw new Error('STARTED');
 
+      const nextOrder = room.turnOrder?.includes(uid)
+        ? room.turnOrder
+        : [...(room.turnOrder ?? Object.keys(room.players)), uid];
+
       tx.update(ref, {
-        guestUid: uid,
+        guestUid: room.guestUid ?? uid,
+        turnOrder: nextOrder,
         [`players.${uid}`]: {
           uid,
           name: playerName.trim().slice(0, 16) || 'Invité',
@@ -246,14 +285,26 @@ export async function joinRoom(
   } catch (e) {
     const msg = e instanceof Error ? e.message : '';
     if (msg === 'NOT_FOUND') return { ok: false, error: 'Salon introuvable. Vérifie le code.' };
-    if (msg === 'FULL') return { ok: false, error: 'Ce salon est déjà complet (2 joueurs max).' };
+    if (msg === 'FULL') return { ok: false, error: 'Ce salon est déjà complet.' };
     if (msg === 'STARTED') return { ok: false, error: 'La partie a déjà commencé.' };
     return { ok: false, error: 'Impossible de rejoindre le salon.' };
   }
 
-  await setDoc(doc(db, 'rooms', code, 'boards', uid), { eliminated: [] }, { merge: true });
+  await setDoc(doc(db, 'rooms', code, 'boards', uid), { eliminatedByTarget: {} }, { merge: true });
   await setDoc(doc(db, 'rooms', code, 'secrets', uid), { secret: null }, { merge: true });
   return { ok: true, code, uid };
+}
+
+export async function changeRoomMaxPlayers(code: string, maxPlayers: 2 | 3 | 4): Promise<void> {
+  const db = await getDb();
+  if (!db) return;
+  const ref = doc(db, 'rooms', code);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const room = snap.data() as OnlineRoom;
+  if (room.status !== 'lobby') return;
+  if (Object.keys(room.players).length > maxPlayers) return;
+  await updateDoc(ref, { maxPlayers, updatedAt: serverTimestamp() });
 }
 
 export function subscribeRoom(
@@ -269,12 +320,21 @@ export function subscribeRoom(
     unsub = onSnapshot(
       doc(db, 'rooms', code),
       (snap) => {
-        onRoom(snap.exists() ? (snap.data() as OnlineRoom) : null);
+        if (!snap.exists()) {
+          onRoom(null);
+          return;
+        }
+        const raw = snap.data() as Partial<OnlineRoom>;
+        onRoom({
+          ...(raw as OnlineRoom),
+          maxPlayers: raw.maxPlayers ?? 2,
+          turnOrder: raw.turnOrder ?? Object.keys(raw.players ?? {}),
+          eliminatedUids: raw.eliminatedUids ?? [],
+          rematchVotes: raw.rematchVotes ?? {},
+          log: raw.log ?? [],
+        });
       },
-      () => {
-        // Permission refusée / room inaccessible : on signale "introuvable".
-        onRoom(null);
-      },
+      () => onRoom(null),
     );
   });
   return () => unsub();
@@ -290,28 +350,27 @@ export function subscribePrivate(
   void getDb().then((db) => {
     if (!db) return;
     let secret: string | null = null;
-    let eliminated: string[] = [];
-    const emit = () => onPrivate({ secret, eliminated });
+    let eliminatedByTarget: Record<string, string[]> = {};
+    const emit = () => onPrivate({ secret, eliminatedByTarget });
     unsubS = onSnapshot(
       doc(db, 'rooms', code, 'secrets', uid),
       (snap) => {
         secret = (snap.data()?.secret as string | null) ?? null;
         emit();
       },
-      () => {
-        /* ignore */
-      },
+      () => {},
     );
     unsubB = onSnapshot(
       doc(db, 'rooms', code, 'boards', uid),
       (snap) => {
         const data = snap.data();
-        eliminated = Array.isArray(data?.eliminated) ? (data.eliminated as string[]) : [];
+        eliminatedByTarget =
+          data?.eliminatedByTarget && typeof data.eliminatedByTarget === 'object'
+            ? (data.eliminatedByTarget as Record<string, string[]>)
+            : {};
         emit();
       },
-      () => {
-        /* ignore */
-      },
+      () => {},
     );
   });
   return () => {
@@ -332,11 +391,11 @@ export async function setReady(code: string, uid: string, ready: boolean): Promi
 export async function startGame(code: string, deck: Deck): Promise<void> {
   const db = await getDb();
   if (!db) return;
-  // fresh random selection when starting
   const activeCharacterIds = pickActiveCharacterIds(deck);
   await updateDoc(doc(db, 'rooms', code), {
     status: 'picking',
     activeCharacterIds,
+    eliminatedUids: [],
     updatedAt: serverTimestamp(),
   });
 }
@@ -350,42 +409,65 @@ export async function pickSecret(code: string, uid: string, characterId: string)
     updatedAt: serverTimestamp(),
   });
 
-  // if both picked, move to playing
-  const snap = await getDoc(doc(db, 'rooms', code));
-  if (!snap.exists()) return;
-  const room = snap.data() as OnlineRoom;
-  const players = Object.values(room.players);
-  if (room.status === 'picking' && players.length === 2 && players.every((p) => p.hasSecret)) {
-    const starter = Math.random() < 0.5 ? room.hostUid : (room.guestUid ?? room.hostUid);
-    await updateDoc(doc(db, 'rooms', code), {
-      status: 'playing',
-      turnUid: starter,
-      updatedAt: serverTimestamp(),
-    });
-  }
+  const ref = doc(db, 'rooms', code);
+  await runTransaction(db, async (tx) => {
+    const snap = await tx.get(ref);
+    if (!snap.exists()) return;
+    const room = snap.data() as OnlineRoom;
+    const players = Object.values(room.players);
+    if (room.status === 'picking' && players.length >= 2 && players.every((p) => p.hasSecret)) {
+      const order = room.turnOrder?.length ? room.turnOrder : players.map((p) => p.uid);
+      const starter = order[Math.floor(Math.random() * order.length)];
+      tx.update(ref, {
+        status: 'playing',
+        turnOrder: order,
+        turnUid: starter,
+        updatedAt: serverTimestamp(),
+      });
+    }
+  });
 }
 
 export async function toggleEliminate(
   code: string,
   uid: string,
+  targetUid: string,
   characterId: string,
 ): Promise<void> {
   const db = await getDb();
-  if (!db) return;
+  if (!db || !targetUid) return;
   const ref = doc(db, 'rooms', code, 'boards', uid);
   const snap = await getDoc(ref);
-  const current = Array.isArray(snap.data()?.eliminated) ? (snap.data()!.eliminated as string[]) : [];
+  const existing = (snap.data()?.eliminatedByTarget as Record<string, string[]> | undefined) ?? {};
+  const current = Array.isArray(existing[targetUid]) ? existing[targetUid] : [];
   const next = current.includes(characterId)
     ? current.filter((id) => id !== characterId)
     : [...current, characterId];
-  await setDoc(ref, { eliminated: next }, { merge: true });
+  await setDoc(ref, { eliminatedByTarget: { ...existing, [targetUid]: next } }, { merge: true });
 }
 
-export async function askQuestion(code: string, uid: string, question: GeneratedQuestion): Promise<void> {
+export async function askQuestion(
+  code: string,
+  uid: string,
+  question: GeneratedQuestion,
+): Promise<void> {
   const db = await getDb();
   if (!db) return;
-  await updateDoc(doc(db, 'rooms', code), {
-    pendingQuestion: { ...question, askedByUid: uid },
+  const ref = doc(db, 'rooms', code);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const room = snap.data() as OnlineRoom;
+  const dead = new Set(room.eliminatedUids ?? []);
+  const expectedUids = Object.keys(room.players).filter((pid) => pid !== uid && !dead.has(pid));
+  if (expectedUids.length === 0) return;
+
+  await updateDoc(ref, {
+    pendingQuestion: {
+      ...question,
+      askedByUid: uid,
+      expectedUids,
+      answers: {},
+    },
     updatedAt: serverTimestamp(),
   });
 }
@@ -393,7 +475,10 @@ export async function askQuestion(code: string, uid: string, question: Generated
 export async function cancelQuestion(code: string): Promise<void> {
   const db = await getDb();
   if (!db) return;
-  await updateDoc(doc(db, 'rooms', code), { pendingQuestion: null, updatedAt: serverTimestamp() });
+  await updateDoc(doc(db, 'rooms', code), {
+    pendingQuestion: null,
+    updatedAt: serverTimestamp(),
+  });
 }
 
 export async function answerQuestion(
@@ -411,36 +496,60 @@ export async function answerQuestion(
     const room = snap.data() as OnlineRoom;
     const pending = room.pendingQuestion;
     if (!pending || pending.askedByUid === answeringUid) return;
+    if (!pending.expectedUids.includes(answeringUid)) return;
+    if (pending.answers?.[answeringUid]) return;
 
+    const updatedAnswers: Record<string, QuestionAnswer> = {
+      ...(pending.answers ?? {}),
+      [answeringUid]: answer,
+    };
+
+    // Auto-élimination sur la perspective de cet adversaire chez le poseur de question
     const askerUid = pending.askedByUid;
-    const boardRefDoc = doc(db, 'rooms', code, 'boards', askerUid);
-    const boardSnap = await tx.get(boardRefDoc);
-    const current = Array.isArray(boardSnap.data()?.eliminated)
-      ? (boardSnap.data()!.eliminated as string[])
+    const boardRef = doc(db, 'rooms', code, 'boards', askerUid);
+    const boardSnap = await tx.get(boardRef);
+    const existingMap =
+      (boardSnap.data()?.eliminatedByTarget as Record<string, string[]> | undefined) ?? {};
+    const currentForTarget = Array.isArray(existingMap[answeringUid])
+      ? existingMap[answeringUid]
       : [];
     const active = deck.characters.filter((c) => room.activeCharacterIds.includes(c.id));
     const newly = charactersEliminatedForAnswer(deck, pending, answer, active);
-    const merged = Array.from(new Set([...current, ...newly]));
+    const mergedForTarget = Array.from(new Set([...currentForTarget, ...newly]));
+
+    tx.set(
+      boardRef,
+      { eliminatedByTarget: { ...existingMap, [answeringUid]: mergedForTarget } },
+      { merge: true },
+    );
+
+    const allAnswered = pending.expectedUids.every((id) => Boolean(updatedAnswers[id]));
+    if (!allAnswered) {
+      tx.update(ref, {
+        pendingQuestion: { ...pending, answers: updatedAnswers },
+        updatedAt: serverTimestamp(),
+      });
+      return;
+    }
 
     const entry: RoomLogEntry = {
-      id: `q-${room.log.length + 1}`,
+      id: `q-${(room.log?.length ?? 0) + 1}`,
       text: pending.text,
-      answer,
       askedByUid: askerUid,
-      eliminated: newly,
+      answers: updatedAnswers,
+      answer,
     };
 
-    tx.set(boardRefDoc, { eliminated: merged }, { merge: true });
+    const nextTurnUid = getNextAliveUid(room, askerUid);
     tx.update(ref, {
       pendingQuestion: null,
-      log: [...room.log, entry],
-      turnUid: answeringUid, // tour passe à celui qui a répondu
+      log: [...(room.log ?? []), entry],
+      turnUid: nextTurnUid,
       updatedAt: serverTimestamp(),
     });
   });
 }
 
-// Le devineur pose une demande ; le propriétaire du secret la résout (pour ne pas exposer le secret).
 export async function submitGuess(
   code: string,
   guessingUid: string,
@@ -455,7 +564,6 @@ export async function submitGuess(
   });
 }
 
-// Appelé par le client du joueur ciblé (qui connaît son propre secret) pour résoudre la devinette.
 export async function resolvePendingGuessIfNeeded(
   code: string,
   myUid: string,
@@ -470,16 +578,35 @@ export async function resolvePendingGuessIfNeeded(
     const room = snap.data() as OnlineRoom;
     const guess = room.pendingGuess;
     if (!guess || guess.targetUid !== myUid || room.status !== 'playing') return;
+
     const correct = guess.characterId === mySecret;
-    tx.update(ref, {
-      status: 'finished',
-      winnerUid: correct ? guess.byUid : myUid,
-      finishReason: correct ? 'correct-guess' : 'wrong-guess',
-      [`revealedSecrets.${myUid}`]: mySecret,
+    const eliminatedPlayerUid = correct ? myUid : guess.byUid;
+    const nextEliminated = Array.from(
+      new Set([...(room.eliminatedUids ?? []), eliminatedPlayerUid]),
+    );
+    const alive = Object.keys(room.players).filter((pid) => !nextEliminated.includes(pid));
+
+    const updates: Record<string, unknown> = {
+      eliminatedUids: nextEliminated,
       pendingGuess: null,
       pendingQuestion: null,
       updatedAt: serverTimestamp(),
-    });
+    };
+
+    if (correct) {
+      updates[`revealedSecrets.${myUid}`] = mySecret;
+    }
+
+    if (alive.length <= 1) {
+      updates.status = 'finished';
+      updates.winnerUid = alive[0] ?? guess.byUid;
+      updates.finishReason = correct ? 'correct-guess' : 'wrong-guess';
+      updates[`revealedSecrets.${myUid}`] = mySecret;
+    } else {
+      updates.turnUid = getNextAliveUid(room, guess.byUid, nextEliminated);
+    }
+
+    tx.update(ref, updates);
   });
 }
 
@@ -491,11 +618,11 @@ export async function requestRematch(code: string, uid: string, deck: Deck): Pro
     const snap = await tx.get(ref);
     if (!snap.exists()) return;
     const room = snap.data() as OnlineRoom;
-    const isHost = uid === room.hostUid;
-    const rematchHost = isHost ? true : room.rematchHost;
-    const rematchGuest = !isHost ? true : room.rematchGuest;
+    const playerIds = Object.keys(room.players);
+    const nextVotes = { ...(room.rematchVotes ?? {}), [uid]: true };
+    const allReady = playerIds.every((pid) => Boolean(nextVotes[pid]));
 
-    if (rematchHost && rematchGuest) {
+    if (allReady) {
       const activeCharacterIds = pickActiveCharacterIds(deck);
       const players: Record<string, RoomPublicPlayer> = {};
       for (const [pid, p] of Object.entries(room.players)) {
@@ -505,26 +632,27 @@ export async function requestRematch(code: string, uid: string, deck: Deck): Pro
         status: 'picking',
         activeCharacterIds,
         turnUid: room.hostUid,
+        eliminatedUids: [],
         pendingQuestion: null,
         pendingGuess: null,
         log: [],
         winnerUid: null,
         finishReason: null,
         revealedSecrets: {},
-        rematchHost: false,
-        rematchGuest: false,
+        rematchVotes: {},
         players,
         updatedAt: serverTimestamp(),
       });
-      for (const pid of Object.keys(room.players)) {
-        tx.set(doc(db, 'rooms', code, 'boards', pid), { eliminated: [] });
+      for (const pid of playerIds) {
+        tx.set(doc(db, 'rooms', code, 'boards', pid), { eliminatedByTarget: {} });
         tx.set(doc(db, 'rooms', code, 'secrets', pid), { secret: null });
       }
     } else {
-      tx.update(ref, { rematchHost, rematchGuest, updatedAt: serverTimestamp() });
+      tx.update(ref, { rematchVotes: nextVotes, updatedAt: serverTimestamp() });
     }
   });
 }
+
 export async function revealMySecretOnFinish(
   code: string,
   uid: string,

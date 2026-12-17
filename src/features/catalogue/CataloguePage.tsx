@@ -1,22 +1,74 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { decks } from '../../decks';
 import { DeckCard } from '../../components/DeckCard';
 import { SiteHeader } from '../../components/SiteHeader';
+import { useAllDecks } from '../../lib/customDecksStore';
+
+type CategoryId = 'all' | 'games' | 'anime' | 'movies' | 'creators' | 'custom';
+
+const CATEGORIES: { id: CategoryId; label: string; themes: string[] }[] = [
+  {
+    id: 'games',
+    label: 'Jeux vidéo',
+    themes: ['pokemon', 'persona', 'lol', 'smash', 'kingdom-hearts', 'gaming'],
+  },
+  {
+    id: 'anime',
+    label: 'Animes / Mangas',
+    themes: ['jojo', 'anime', 'manga'],
+  },
+  {
+    id: 'movies',
+    label: 'Cinéma / Séries',
+    themes: ['marvel', 'disney', 'cinema', 'series'],
+  },
+  {
+    id: 'creators',
+    label: 'Créateurs',
+    themes: ['youtube', 'twitch', 'creators'],
+  },
+  {
+    id: 'custom',
+    label: 'Perso',
+    themes: ['perso'],
+  },
+];
+
+function getDeckCategory(theme: string): CategoryId {
+  const normalized = theme.trim().toLowerCase();
+  const match = CATEGORIES.find((cat) => cat.themes.includes(normalized));
+  return match?.id ?? 'games';
+}
 
 export default function CataloguePage() {
+  const allDecks = useAllDecks();
   const [search, setSearch] = useState('');
-  const [selectedTheme, setSelectedTheme] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<CategoryId>('all');
 
-  const totalCharacters = decks.reduce((sum, deck) => sum + deck.characters.length, 0);
-  const themes = Array.from(new Set(decks.map((d) => d.theme)));
+  const totalCharacters = useMemo(
+    () => allDecks.reduce((sum, deck) => sum + deck.characters.length, 0),
+    [allDecks],
+  );
 
-  const filteredDecks = decks.filter((deck) => {
-    const matchesTheme = selectedTheme === 'all' || deck.theme === selectedTheme;
+  // Calcule le nombre de decks par catégorie et masque les catégories vides
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<CategoryId, number>();
+    for (const deck of allDecks) {
+      const cat = getDeckCategory(deck.theme);
+      counts.set(cat, (counts.get(cat) ?? 0) + 1);
+    }
+    return counts;
+  }, [allDecks]);
+
+  const visibleCategories = CATEGORIES.filter((cat) => (categoryCounts.get(cat.id) ?? 0) > 0);
+
+  const filteredDecks = allDecks.filter((deck) => {
+    const matchesCategory =
+      selectedCategory === 'all' || getDeckCategory(deck.theme) === selectedCategory;
     const q = search.trim().toLowerCase();
     const matchesSearch =
       !q || deck.name.toLowerCase().includes(q) || deck.description.toLowerCase().includes(q);
-    return matchesTheme && matchesSearch;
+    return matchesCategory && matchesSearch;
   });
 
   return (
@@ -32,7 +84,7 @@ export default function CataloguePage() {
               ← Retour à l'accueil
             </Link>
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">
-              Catalogue · {decks.length} decks · {totalCharacters} personnages
+              Catalogue · {allDecks.length} decks · {totalCharacters} personnages
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
               Choisis ton terrain de jeu
@@ -48,19 +100,19 @@ export default function CataloguePage() {
           <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
-              onClick={() => setSelectedTheme('all')}
-              className={`chip ${selectedTheme === 'all' ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100' : ''}`}
+              onClick={() => setSelectedCategory('all')}
+              className={`chip ${selectedCategory === 'all' ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100' : ''}`}
             >
-              Tous ({decks.length})
+              Tous ({allDecks.length})
             </button>
-            {themes.map((theme) => (
+            {visibleCategories.map((cat) => (
               <button
-                key={theme}
+                key={cat.id}
                 type="button"
-                onClick={() => setSelectedTheme(theme)}
-                className={`chip capitalize ${selectedTheme === theme ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100' : ''}`}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`chip ${selectedCategory === cat.id ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100' : ''}`}
               >
-                {theme}
+                {cat.label} ({categoryCounts.get(cat.id) ?? 0})
               </button>
             ))}
           </div>

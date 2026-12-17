@@ -7,6 +7,7 @@ import lolRaw from './LeagueOfLegends/deck.json';
 import marvelRaw from './MarvelMCU/deck.json';
 import jojoRaw from './Jojo/deck.json';
 import ytfrRaw from './YoutubeursFR/deck.json';
+import clashRoyaleRaw from './ClashRoyale/deck.json';
 import { parseDeck, type Deck } from '../game/deckSchema';
 
 export const decks: Deck[] = [
@@ -15,6 +16,7 @@ export const decks: Deck[] = [
   parseDeck(lolRaw),
   parseDeck(smashRaw),
   parseDeck(ytfrRaw),
+  parseDeck(clashRoyaleRaw),
   parseDeck(marvelRaw),
   parseDeck(khRaw),
   parseDeck(jojoRaw),

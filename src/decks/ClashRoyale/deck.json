@@ -1,0 +1,1368 @@
+{
+  "id": "clash-royale",
+  "name": "Clash Royale (120)",
+  "description": "120 cartes officielles de Clash Royale (sans évolutions) avec leurs portraits. Une partie utilise un tirage aléatoire de 50 cartes.",
+  "theme": "gaming",
+  "cover": "cover.jpg",
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "attributes": {
+    "rarete": {
+      "label": "Rareté",
+      "kind": "enum",
+      "values": [
+        "Commune",
+        "Rare",
+        "Épique",
+        "Légendaire",
+        "Champion"
+      ],
+      "questionPrefix": "Est-ce une carte de rareté"
+    },
+    "type": {
+      "label": "Type",
+      "kind": "enum",
+      "values": [
+        "Troupe",
+        "Bâtiment",
+        "Sort"
+      ],
+      "questionPrefix": "Est-ce une carte de type"
+    },
+    "cout": {
+      "label": "Coût en élixir",
+      "kind": "enum",
+      "values": [
+        "1–2 élixir",
+        "3–4 élixir",
+        "5–6 élixir",
+        "7+ élixir"
+      ],
+      "questionPrefix": "Coûte-t-elle"
+    }
+  },
+  "characters": [
+    {
+      "id": "knight",
+      "name": "Knight",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/knight.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 0"
+      }
+    },
+    {
+      "id": "archers",
+      "name": "Archers",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/archers.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 0"
+      }
+    },
+    {
+      "id": "goblins",
+      "name": "Goblins",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/goblins.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 1"
+      }
+    },
+    {
+      "id": "giant",
+      "name": "Giant",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/giant.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 0"
+      }
+    },
+    {
+      "id": "pekka",
+      "name": "P.E.K.K.A",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/pekka.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "7+ élixir",
+        "arene": "Arène 6"
+      }
+    },
+    {
+      "id": "minions",
+      "name": "Minions",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/minions.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 0"
+      }
+    },
+    {
+      "id": "balloon",
+      "name": "Balloon",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/balloon.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 7"
+      }
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/witch.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 6"
+      }
+    },
+    {
+      "id": "barbarians",
+      "name": "Barbarians",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/barbarians.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 3"
+      }
+    },
+    {
+      "id": "golem",
+      "name": "Golem",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/golem.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "7+ élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "skeletons",
+      "name": "Skeletons",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/skeletons.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 2"
+      }
+    },
+    {
+      "id": "valkyrie",
+      "name": "Valkyrie",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/valkyrie.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 2"
+      }
+    },
+    {
+      "id": "skeleton-army",
+      "name": "Skeleton Army",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/skeleton-army.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 6"
+      }
+    },
+    {
+      "id": "bomber",
+      "name": "Bomber",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/bomber.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 2"
+      }
+    },
+    {
+      "id": "musketeer",
+      "name": "Musketeer",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/musketeer.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 0"
+      }
+    },
+    {
+      "id": "baby-dragon",
+      "name": "Baby Dragon",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/baby-dragon.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 6"
+      }
+    },
+    {
+      "id": "prince",
+      "name": "Prince",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/prince.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 7"
+      }
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/wizard.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 4"
+      }
+    },
+    {
+      "id": "mini-pekka",
+      "name": "Mini P.E.K.K.A",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/mini-pekka.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 0"
+      }
+    },
+    {
+      "id": "spear-goblins",
+      "name": "Spear Goblins",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/spear-goblins.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 1"
+      }
+    },
+    {
+      "id": "giant-skeleton",
+      "name": "Giant Skeleton",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/giant-skeleton.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 8"
+      }
+    },
+    {
+      "id": "hog-rider",
+      "name": "Hog Rider",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/hog-rider.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 5"
+      }
+    },
+    {
+      "id": "minion-horde",
+      "name": "Minion Horde",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/minion-horde.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "ice-wizard",
+      "name": "Ice Wizard",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/ice-wizard.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 12"
+      }
+    },
+    {
+      "id": "royal-giant",
+      "name": "Royal Giant",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/royal-giant.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 7"
+      }
+    },
+    {
+      "id": "guards",
+      "name": "Guards",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/guards.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 6"
+      }
+    },
+    {
+      "id": "princess",
+      "name": "Princess",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/princess.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 11"
+      }
+    },
+    {
+      "id": "dark-prince",
+      "name": "Dark Prince",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/dark-prince.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 7"
+      }
+    },
+    {
+      "id": "three-musketeers",
+      "name": "Three Musketeers",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/three-musketeers.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "7+ élixir",
+        "arene": "Arène 7"
+      }
+    },
+    {
+      "id": "lava-hound",
+      "name": "Lava Hound",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/lava-hound.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "7+ élixir",
+        "arene": "Arène 13"
+      }
+    },
+    {
+      "id": "ice-spirit",
+      "name": "Ice Spirit",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/ice-spirit.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 8"
+      }
+    },
+    {
+      "id": "fire-spirit",
+      "name": "Fire Spirit",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/fire-spirit.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 4"
+      }
+    },
+    {
+      "id": "miner",
+      "name": "Miner",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/miner.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 11"
+      }
+    },
+    {
+      "id": "sparky",
+      "name": "Sparky",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/sparky.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 11"
+      }
+    },
+    {
+      "id": "bowler",
+      "name": "Bowler",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/bowler.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 13"
+      }
+    },
+    {
+      "id": "lumberjack",
+      "name": "Lumberjack",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/lumberjack.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 14"
+      }
+    },
+    {
+      "id": "battle-ram",
+      "name": "Battle Ram",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/battle-ram.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 3"
+      }
+    },
+    {
+      "id": "inferno-dragon",
+      "name": "Inferno Dragon",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/inferno-dragon.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 11"
+      }
+    },
+    {
+      "id": "ice-golem",
+      "name": "Ice Golem",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/ice-golem.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 8"
+      }
+    },
+    {
+      "id": "mega-minion",
+      "name": "Mega Minion",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/mega-minion.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 3"
+      }
+    },
+    {
+      "id": "dart-goblin",
+      "name": "Dart Goblin",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/dart-goblin.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 9"
+      }
+    },
+    {
+      "id": "goblin-gang",
+      "name": "Goblin Gang",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/goblin-gang.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 9"
+      }
+    },
+    {
+      "id": "electro-wizard",
+      "name": "Electro Wizard",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/electro-wizard.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 11"
+      }
+    },
+    {
+      "id": "elite-barbarians",
+      "name": "Elite Barbarians",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/elite-barbarians.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/hunter.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "executioner",
+      "name": "Executioner",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/executioner.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 14"
+      }
+    },
+    {
+      "id": "bandit",
+      "name": "Bandit",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/bandit.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 13"
+      }
+    },
+    {
+      "id": "royal-recruits",
+      "name": "Royal Recruits",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/royal-recruits.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "7+ élixir",
+        "arene": "Arène 7"
+      }
+    },
+    {
+      "id": "night-witch",
+      "name": "Night Witch",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/night-witch.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 14"
+      }
+    },
+    {
+      "id": "bats",
+      "name": "Bats",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/bats.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 5"
+      }
+    },
+    {
+      "id": "royal-ghost",
+      "name": "Royal Ghost",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/royal-ghost.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 12"
+      }
+    },
+    {
+      "id": "ram-rider",
+      "name": "Ram Rider",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/ram-rider.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 11"
+      }
+    },
+    {
+      "id": "zappies",
+      "name": "Zappies",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/zappies.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "rascals",
+      "name": "Rascals",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/rascals.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 13"
+      }
+    },
+    {
+      "id": "cannon-cart",
+      "name": "Cannon Cart",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/cannon-cart.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 15"
+      }
+    },
+    {
+      "id": "mega-knight",
+      "name": "Mega Knight",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/mega-knight.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "7+ élixir",
+        "arene": "Arène 11"
+      }
+    },
+    {
+      "id": "skeleton-barrel",
+      "name": "Skeleton Barrel",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/skeleton-barrel.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 9"
+      }
+    },
+    {
+      "id": "flying-machine",
+      "name": "Flying Machine",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/flying-machine.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 5"
+      }
+    },
+    {
+      "id": "wall-breakers",
+      "name": "Wall Breakers",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/wall-breakers.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 12"
+      }
+    },
+    {
+      "id": "royal-hogs",
+      "name": "Royal Hogs",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/royal-hogs.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 7"
+      }
+    },
+    {
+      "id": "goblin-giant",
+      "name": "Goblin Giant",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/goblin-giant.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 9"
+      }
+    },
+    {
+      "id": "fisherman",
+      "name": "Fisherman",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/fisherman.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 15"
+      }
+    },
+    {
+      "id": "magic-archer",
+      "name": "Magic Archer",
+      "image": "avatars/magic-archer.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 13"
+      }
+    },
+    {
+      "id": "electro-dragon",
+      "name": "Electro Dragon",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/electro-dragon.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 12"
+      }
+    },
+    {
+      "id": "firecracker",
+      "name": "Firecracker",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/firecracker.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 12"
+      }
+    },
+    {
+      "id": "mighty-miner",
+      "name": "Mighty Miner",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/mighty-miner.png",
+      "attributes": {
+        "rarete": "Champion",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 17"
+      }
+    },
+    {
+      "id": "super-witch",
+      "name": "Super Witch",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/super-witch.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 5"
+      }
+    },
+    {
+      "id": "elixir-golem",
+      "name": "Elixir Golem",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/elixir-golem.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 14"
+      }
+    },
+    {
+      "id": "battle-healer",
+      "name": "Battle Healer",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/battle-healer.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 8"
+      }
+    },
+    {
+      "id": "skeleton-king",
+      "name": "Skeleton King",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/skeleton-king.png",
+      "attributes": {
+        "rarete": "Champion",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 16"
+      }
+    },
+    {
+      "id": "super-lava-hound",
+      "name": "Super Lava Hound",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/super-lava-hound.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "7+ élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "super-magic-archer",
+      "name": "Super Magic Archer",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/super-magic-archer.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 13"
+      }
+    },
+    {
+      "id": "archer-queen",
+      "name": "Archer Queen",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/archer-queen.png",
+      "attributes": {
+        "rarete": "Champion",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 17"
+      }
+    },
+    {
+      "id": "santa-hog-rider",
+      "name": "Santa Hog Rider",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/santa-hog-rider.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 5"
+      }
+    },
+    {
+      "id": "golden-knight",
+      "name": "Golden Knight",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/golden-knight.png",
+      "attributes": {
+        "rarete": "Champion",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 16"
+      }
+    },
+    {
+      "id": "super-ice-golem",
+      "name": "Super Ice Golem",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/super-ice-golem.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 8"
+      }
+    },
+    {
+      "id": "monk",
+      "name": "Monk",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/monk.png",
+      "attributes": {
+        "rarete": "Champion",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 18"
+      }
+    },
+    {
+      "id": "super-archers",
+      "name": "Super Archers",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/super-archers.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 24"
+      }
+    },
+    {
+      "id": "skeleton-dragons",
+      "name": "Skeleton Dragons",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/skeleton-dragons.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 4"
+      }
+    },
+    {
+      "id": "terry",
+      "name": "Terry",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/terry.png",
+      "attributes": {
+        "rarete": "Champion",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 16"
+      }
+    },
+    {
+      "id": "super-mini-pekka",
+      "name": "Super Mini P.E.K.K.A",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/super-mini-pekka.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 14"
+      }
+    },
+    {
+      "id": "mother-witch",
+      "name": "Mother Witch",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/mother-witch.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 15"
+      }
+    },
+    {
+      "id": "electro-spirit",
+      "name": "Electro Spirit",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/electro-spirit.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 4"
+      }
+    },
+    {
+      "id": "electro-giant",
+      "name": "Electro Giant",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/electro-giant.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "7+ élixir",
+        "arene": "Arène 13"
+      }
+    },
+    {
+      "id": "raging-prince",
+      "name": "Raging Prince",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/raging-prince.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Troupe",
+        "cout": "5–6 élixir",
+        "arene": "Arène 7"
+      }
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/phoenix.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Troupe",
+        "cout": "3–4 élixir",
+        "arene": "Arène 12"
+      }
+    },
+    {
+      "id": "cannon",
+      "name": "Cannon",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/cannon.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Bâtiment",
+        "cout": "3–4 élixir",
+        "arene": "Arène 3"
+      }
+    },
+    {
+      "id": "goblin-hut",
+      "name": "Goblin Hut",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/goblin-hut.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Bâtiment",
+        "cout": "5–6 élixir",
+        "arene": "Arène 1"
+      }
+    },
+    {
+      "id": "mortar",
+      "name": "Mortar",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/mortar.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Bâtiment",
+        "cout": "3–4 élixir",
+        "arene": "Arène 5"
+      }
+    },
+    {
+      "id": "inferno-tower",
+      "name": "Inferno Tower",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/inferno-tower.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Bâtiment",
+        "cout": "5–6 élixir",
+        "arene": "Arène 4"
+      }
+    },
+    {
+      "id": "bomb-tower",
+      "name": "Bomb Tower",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/bomb-tower.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Bâtiment",
+        "cout": "3–4 élixir",
+        "arene": "Arène 4"
+      }
+    },
+    {
+      "id": "barbarian-hut",
+      "name": "Barbarian Hut",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/barbarian-hut.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Bâtiment",
+        "cout": "5–6 élixir",
+        "arene": "Arène 9"
+      }
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/tesla.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Bâtiment",
+        "cout": "3–4 élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "elixir-collector",
+      "name": "Elixir Collector",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/elixir-collector.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Bâtiment",
+        "cout": "5–6 élixir",
+        "arene": "Arène 15"
+      }
+    },
+    {
+      "id": "x-bow",
+      "name": "X-Bow",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/x-bow.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Bâtiment",
+        "cout": "5–6 élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "tombstone",
+      "name": "Tombstone",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/tombstone.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Bâtiment",
+        "cout": "3–4 élixir",
+        "arene": "Arène 2"
+      }
+    },
+    {
+      "id": "furnace",
+      "name": "Furnace",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/furnace.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Bâtiment",
+        "cout": "3–4 élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "goblin-cage",
+      "name": "Goblin Cage",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/goblin-cage.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Bâtiment",
+        "cout": "3–4 élixir",
+        "arene": "Arène 1"
+      }
+    },
+    {
+      "id": "goblin-drill",
+      "name": "Goblin Drill",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/goblin-drill.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Bâtiment",
+        "cout": "3–4 élixir",
+        "arene": "Arène 14"
+      }
+    },
+    {
+      "id": "party-hut",
+      "name": "Party Hut",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/party-hut.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Bâtiment",
+        "cout": "5–6 élixir",
+        "arene": "Arène 10"
+      }
+    },
+    {
+      "id": "fireball",
+      "name": "Fireball",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/fireball.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 0"
+      }
+    },
+    {
+      "id": "arrows",
+      "name": "Arrows",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/arrows.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 0"
+      }
+    },
+    {
+      "id": "rage",
+      "name": "Rage",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/rage.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "1–2 élixir",
+        "arene": "Arène 14"
+      }
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/rocket.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Sort",
+        "cout": "5–6 élixir",
+        "arene": "Arène 5"
+      }
+    },
+    {
+      "id": "goblin-barrel",
+      "name": "Goblin Barrel",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/goblin-barrel.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 6"
+      }
+    },
+    {
+      "id": "freeze",
+      "name": "Freeze",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/freeze.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 8"
+      }
+    },
+    {
+      "id": "mirror",
+      "name": "Mirror",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/mirror.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "1–2 élixir",
+        "arene": "Arène 15"
+      }
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/lightning.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "5–6 élixir",
+        "arene": "Arène 8"
+      }
+    },
+    {
+      "id": "zap",
+      "name": "Zap",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/zap.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Sort",
+        "cout": "1–2 élixir",
+        "arene": "Arène 5"
+      }
+    },
+    {
+      "id": "poison",
+      "name": "Poison",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/poison.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 9"
+      }
+    },
+    {
+      "id": "graveyard",
+      "name": "Graveyard",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/graveyard.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Sort",
+        "cout": "5–6 élixir",
+        "arene": "Arène 12"
+      }
+    },
+    {
+      "id": "the-log",
+      "name": "The Log",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/the-log.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Sort",
+        "cout": "1–2 élixir",
+        "arene": "Arène 11"
+      }
+    },
+    {
+      "id": "tornado",
+      "name": "Tornado",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/tornado.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 15"
+      }
+    },
+    {
+      "id": "clone",
+      "name": "Clone",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/clone.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 15"
+      }
+    },
+    {
+      "id": "earthquake",
+      "name": "Earthquake",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/earthquake.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 12"
+      }
+    },
+    {
+      "id": "barbarian-barrel",
+      "name": "Barbarian Barrel",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/barbarian-barrel.png",
+      "attributes": {
+        "rarete": "Épique",
+        "type": "Sort",
+        "cout": "1–2 élixir",
+        "arene": "Arène 9"
+      }
+    },
+    {
+      "id": "heal-spirit",
+      "name": "Heal Spirit",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/heal-spirit.png",
+      "attributes": {
+        "rarete": "Rare",
+        "type": "Troupe",
+        "cout": "1–2 élixir",
+        "arene": "Arène 13"
+      }
+    },
+    {
+      "id": "giant-snowball",
+      "name": "Giant Snowball",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/giant-snowball.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Sort",
+        "cout": "1–2 élixir",
+        "arene": "Arène 8"
+      }
+    },
+    {
+      "id": "royal-delivery",
+      "name": "Royal Delivery",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/royal-delivery.png",
+      "attributes": {
+        "rarete": "Commune",
+        "type": "Sort",
+        "cout": "3–4 élixir",
+        "arene": "Arène 14"
+      }
+    },
+    {
+      "id": "party-rocket",
+      "name": "Party Rocket",
+      "image": "https://royaleapi.github.io/cr-api-assets/cards/party-rocket.png",
+      "attributes": {
+        "rarete": "Légendaire",
+        "type": "Sort",
+        "cout": "5–6 élixir",
+        "arene": "Arène 15"
+      }
+    }
+  ]
+}

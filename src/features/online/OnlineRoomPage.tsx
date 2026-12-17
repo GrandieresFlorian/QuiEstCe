@@ -1,5 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getAnyDeckById, useAllDecks } from '../../lib/customDecksStore';
 
@@ -7,34 +14,46 @@ import { CharacterCard } from '../../components/CharacterCard';
 import { Logo } from '../../components/Logo';
 import { Modal } from '../../components/Modal';
 import { NeonButton } from '../../components/NeonButton';
-import { useCurrentUser,useAuth } from '../../lib/authStore';
+import { useAuth, useCurrentUser } from '../../lib/authStore';
 import { deckAssetUrl } from '../../lib/assets';
-import { isFriendsAvailable, sendGameInvite, subscribeFriends, type Friend } from '../../lib/friends';
+import {
+  isFriendsAvailable,
+  sendGameInvite,
+  subscribeFriends,
+  type Friend,
+} from '../../lib/friends';
 import {
   answerQuestion,
   askQuestion,
   cancelQuestion,
   changeRoomDeck,
+  changeRoomMaxPlayers,
   ensureSignedIn,
   isOnlineAvailable,
   joinRoom,
   pickSecret,
   requestRematch,
-  revealMySecretOnFinish,
   resolvePendingGuessIfNeeded,
-  setReady,
+  revealMySecretOnFinish,
   sendChatMessage,
-  subscribeChat,
-  type ChatMessage,
+  setReady,
   startGame,
   submitGuess,
+  subscribeChat,
   subscribePrivate,
   subscribeRoom,
   toggleEliminate,
+  type ChatMessage,
   type OnlineRoom,
   type PrivateState,
 } from '../../lib/online';
-import { createCustomQuestion, generateQuestions, groupQuestions, type GeneratedQuestion, type QuestionAnswer } from '../../game/questions';
+import {
+  createCustomQuestion,
+  generateQuestions,
+  groupQuestions,
+  type GeneratedQuestion,
+  type QuestionAnswer,
+} from '../../game/questions';
 import type { Character, Deck } from '../../game/deckSchema';
 
 export default function OnlineRoomPage() {
@@ -42,9 +61,11 @@ export default function OnlineRoomPage() {
   const code = (codeParam ?? '').toUpperCase();
   const user = useCurrentUser();
   const location = useLocation();
-  const [uid, setUid] = useState<string | null>((location.state as { uid?: string } | null)?.uid ?? null);
+  const [uid, setUid] = useState<string | null>(
+    (location.state as { uid?: string } | null)?.uid ?? null,
+  );
   const [room, setRoom] = useState<OnlineRoom | null | undefined>(undefined);
-  const [priv, setPriv] = useState<PrivateState>({ secret: null, eliminated: [] });
+  const [priv, setPriv] = useState<PrivateState>({ secret: null, eliminatedByTarget: {} });
   const [joinName, setJoinName] = useState(user?.pseudo ?? '');
   const [joinError, setJoinError] = useState<string | null>(null);
   const [joining, setJoining] = useState(false);
@@ -53,11 +74,12 @@ export default function OnlineRoomPage() {
   const recordedOnlineRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!room || !uid || room.status !== 'finished') return;
-    if (priv.secret && !room.revealedSecrets?.[uid]) {
+    if (!room || !uid) return;
+    const isEliminated = (room.eliminatedUids ?? []).includes(uid);
+    if ((room.status === 'finished' || isEliminated) && priv.secret && !room.revealedSecrets?.[uid]) {
       void revealMySecretOnFinish(code, uid, priv.secret);
     }
-    if (user && room.winnerUid) {
+    if (room.status === 'finished' && user && room.winnerUid) {
       const key = `${code}:${room.activeCharacterIds.join(',')}:${room.winnerUid}`;
       if (recordedOnlineRef.current !== key) {
         recordedOnlineRef.current = key;
@@ -83,7 +105,6 @@ export default function OnlineRoomPage() {
     return subscribePrivate(code, uid, setPriv);
   }, [code, uid]);
 
-  // Résoudre la devinette côté propriétaire du secret (le secret reste privé).
   useEffect(() => {
     if (!room || !uid || !room.pendingGuess) return;
     if (room.pendingGuess.targetUid === uid && priv.secret) {
@@ -103,9 +124,7 @@ export default function OnlineRoomPage() {
 
   const isMember = Boolean(uid && room && room.players[uid]);
   const isHost = Boolean(uid && room && room.hostUid === uid);
-  const opponentUid = room && uid ? (room.hostUid === uid ? room.guestUid : room.hostUid) : null;
   const me = uid && room ? room.players[uid] : undefined;
-  const opponent = opponentUid && room ? room.players[opponentUid] : undefined;
 
   async function handleJoin(e: FormEvent) {
     e.preventDefault();
@@ -135,13 +154,14 @@ export default function OnlineRoomPage() {
           <p className="text-4xl">⚠️</p>
           <h1 className="mt-4 font-display text-2xl font-bold">Mode en ligne indisponible</h1>
           <p className="mt-2 text-sm text-ink-400">Firebase n'est pas configuré sur cette build.</p>
-          <Link to="/" className="btn btn-primary mt-6">Retour</Link>
+          <Link to="/" className="btn btn-primary mt-6">
+            Retour
+          </Link>
         </div>
       </Shell>
     );
   }
 
-  // room === undefined => chargement initial
   if (room === undefined) {
     return (
       <Shell>
@@ -153,7 +173,6 @@ export default function OnlineRoomPage() {
     );
   }
 
-  // room === null => pas trouvé / pas encore créé => proposer de rejoindre
   if (room === null || !isMember) {
     return (
       <Shell>
@@ -162,11 +181,14 @@ export default function OnlineRoomPage() {
           <h1 className="mt-2 font-display text-2xl font-bold">Rejoindre la partie</h1>
           <p className="mt-2 text-sm text-ink-400">
             Code : <span className="font-mono text-neon-cyan">{code}</span>
-            {room?.deckId ? <> · Deck : <span className="text-ink-100">{getAnyDeckById(room.deckId)?.name ?? room.deckId}</span></> : null}
+            {room?.deckId ? (
+              <>
+                {' '}
+                · Deck :{' '}
+                <span className="text-ink-100">{getAnyDeckById(room.deckId)?.name ?? room.deckId}</span>
+              </>
+            ) : null}
           </p>
-          {room === null && (
-            <p className="mt-2 text-xs text-ink-400">Si tu es l'hôte, le salon peut mettre un instant à apparaître. Sinon vérifie le code.</p>
-          )}
           <form onSubmit={handleJoin} className="mt-6 space-y-4">
             <label className="block text-sm font-medium text-ink-300">
               Ton pseudo
@@ -194,7 +216,9 @@ export default function OnlineRoomPage() {
         <div className="glass mx-auto max-w-lg p-8 text-center">
           <h1 className="font-display text-2xl font-bold">Deck introuvable</h1>
           <p className="mt-2 text-sm text-ink-400">Le deck de ce salon n'est pas disponible sur ce client.</p>
-          <Link to="/" className="btn btn-primary mt-6">Retour</Link>
+          <Link to="/" className="btn btn-primary mt-6">
+            Retour
+          </Link>
         </div>
       </Shell>
     );
@@ -205,11 +229,15 @@ export default function OnlineRoomPage() {
       <header className="sticky top-0 z-30 border-b border-white/5 bg-night-950/75 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <Link to="/" className="btn btn-subtle px-2" aria-label="Retour">←</Link>
+            <Link to="/" className="btn btn-subtle px-2" aria-label="Retour">
+              ←
+            </Link>
             <Logo />
             <span className="hidden h-5 w-px bg-white/10 sm:block" aria-hidden />
             <div className="hidden sm:block">
-              <p className="text-[10px] uppercase tracking-widest text-ink-400">En ligne</p>
+              <p className="text-[10px] uppercase tracking-widest text-ink-400">
+                {room.maxPlayers > 2 ? `Battle Royale (${room.maxPlayers})` : 'En ligne'}
+              </p>
               <p className="text-sm font-semibold">{deck.name}</p>
             </div>
           </div>
@@ -222,26 +250,26 @@ export default function OnlineRoomPage() {
 
       <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8">
         {room.status === 'lobby' && (
-            <Lobby
-              room={room}
-              deck={deck}
-              isHost={isHost}
-              uid={uid!}
-              copied={copied}
-              onCopy={handleCopy}
-              onReady={() => void setReady(code, uid!, !me?.ready)}
-              onStart={() => void startGame(code, deck)}
-              onChangeDeck={(nextDeck) => void changeRoomDeck(code, nextDeck)}
-            />
-          )}
+          <Lobby
+            room={room}
+            deck={deck}
+            isHost={isHost}
+            uid={uid!}
+            copied={copied}
+            onCopy={handleCopy}
+            onReady={() => void setReady(code, uid!, !me?.ready)}
+            onStart={() => void startGame(code, deck)}
+            onChangeDeck={(nextDeck) => void changeRoomDeck(code, nextDeck)}
+            onChangeMaxPlayers={(max) => void changeRoomMaxPlayers(code, max)}
+          />
+        )}
         {room.status === 'picking' && (
           <PickSecret
+            room={room}
             deck={deck}
             characters={activeCharacters}
-            meName={me?.name ?? 'Moi'}
+            uid={uid!}
             hasSecret={Boolean(me?.hasSecret)}
-            opponentName={opponent?.name ?? 'Adversaire'}
-            opponentHasSecret={Boolean(opponent?.hasSecret)}
             onPick={(id) => void pickSecret(code, uid!, id)}
           />
         )}
@@ -252,13 +280,13 @@ export default function OnlineRoomPage() {
             characters={activeCharacters}
             uid={uid!}
             priv={priv}
-            onToggle={(id) => void toggleEliminate(code, uid!, id)}
+            onToggle={(targetUid, id) => void toggleEliminate(code, uid!, targetUid, id)}
             onAsk={(q) => void askQuestion(code, uid!, q)}
             onCancel={() => void cancelQuestion(code)}
             onAnswer={(a) => void answerQuestion(code, uid!, a, deck)}
-            onGuess={(characterId) => {
-              if (opponentUid) void submitGuess(code, uid!, characterId, opponentUid);
-            }}
+            onGuess={(targetUid, characterId) =>
+              void submitGuess(code, uid!, characterId, targetUid)
+            }
           />
         )}
         {room.status === 'finished' && (
@@ -280,7 +308,9 @@ function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh">
       <header className="sticky top-0 z-30 border-b border-white/5 bg-night-950/75 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-          <Link to="/" className="btn btn-subtle px-2" aria-label="Retour">←</Link>
+          <Link to="/" className="btn btn-subtle px-2" aria-label="Retour">
+            ←
+          </Link>
           <Logo />
         </div>
       </header>
@@ -299,6 +329,7 @@ function Lobby({
   onReady,
   onStart,
   onChangeDeck,
+  onChangeMaxPlayers,
 }: {
   room: OnlineRoom;
   deck: Deck;
@@ -309,11 +340,11 @@ function Lobby({
   onReady: () => void;
   onStart: () => void;
   onChangeDeck: (deck: Deck) => void;
+  onChangeMaxPlayers: (max: 2 | 3 | 4) => void;
 }) {
   const players = Object.values(room.players);
   const me = room.players[uid];
-  const guest = players.find((p) => p.uid !== room.hostUid);
-  const canStart = isHost && players.length === 2 && Boolean(guest);
+  const canStart = isHost && players.length >= 2;
   const shareUrl = `${window.location.origin}${window.location.pathname}#/online/${room.code}`;
   const allDecks = useAllDecks();
 
@@ -340,9 +371,8 @@ function Lobby({
       deckId: deck.id,
       deckName: deck.name,
     });
-    if (res.ok) {
-      setInviteStatus((s) => ({ ...s, [friend.uid]: 'sent' }));
-    } else {
+    if (res.ok) setInviteStatus((s) => ({ ...s, [friend.uid]: 'sent' }));
+    else {
       setInviteStatus((s) => ({ ...s, [friend.uid]: 'error' }));
       setInviteError(res.error);
     }
@@ -351,20 +381,51 @@ function Lobby({
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
       <section className="glass p-6 sm:p-8">
-        <p className="text-xs uppercase tracking-[0.3em] text-neon-cyan">Salon privé</p>
-        <h1 className="mt-2 font-display text-3xl font-bold">Invite un adversaire</h1>
-        <p className="mt-2 text-sm text-ink-400">Partage ce code ou ce lien pour qu'un ami rejoigne la partie.</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-neon-cyan">
+          {room.maxPlayers > 2 ? 'Battle Royale' : 'Salon privé'}
+        </p>
+        <h1 className="mt-2 font-display text-3xl font-bold">Invite tes adversaires</h1>
+        <p className="mt-2 text-sm text-ink-400">
+          Partage ce code ou ce lien pour que jusqu'à {room.maxPlayers} joueurs rejoignent la partie.
+        </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <div className="rounded-2xl border border-neon-cyan/30 bg-neon-cyan/10 px-6 py-4">
             <p className="text-[10px] uppercase tracking-widest text-ink-400">Code du salon</p>
-            <p className="mt-1 font-mono text-3xl font-bold tracking-[0.35em] text-neon-cyan">{room.code}</p>
+            <p className="mt-1 font-mono text-3xl font-bold tracking-[0.35em] text-neon-cyan">
+              {room.code}
+            </p>
           </div>
           <div className="flex flex-col gap-2">
-            <NeonButton variant="ghost" onClick={onCopy}>{copied ? 'Copié !' : 'Copier le lien'}</NeonButton>
+            <NeonButton variant="ghost" onClick={onCopy}>
+              {copied ? 'Copié !' : 'Copier le lien'}
+            </NeonButton>
             <p className="max-w-xs break-all text-[11px] text-ink-400">{shareUrl}</p>
           </div>
         </div>
+
+        {isHost && (
+          <div className="mt-6 border-t border-white/10 pt-5">
+            <p className="text-xs uppercase tracking-widest text-ink-400">Nombre de joueurs max</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {([2, 3, 4] as const).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  disabled={players.length > n}
+                  onClick={() => onChangeMaxPlayers(n)}
+                  className={`chip transition ${
+                    room.maxPlayers === n
+                      ? 'border-neon-cyan/60 bg-neon-cyan/15 text-ink-100'
+                      : 'hover:border-white/25'
+                  }`}
+                >
+                  {n} joueurs {n > 2 ? '(Battle Royale)' : '(1v1)'}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="glass p-6">
@@ -377,9 +438,7 @@ function Lobby({
                 value={deck.id}
                 onChange={(e) => {
                   const selected = allDecks.find((d) => d.id === e.target.value);
-                  if (selected && selected.id !== deck.id) {
-                    onChangeDeck(selected);
-                  }
+                  if (selected && selected.id !== deck.id) onChangeDeck(selected);
                 }}
                 className="mt-1.5 w-full max-w-md rounded-xl border border-white/10 bg-night-950/60 px-3.5 py-2 font-display text-lg font-bold text-ink-100 outline-none transition focus:border-neon-cyan/60"
               >
@@ -407,18 +466,20 @@ function Lobby({
             </div>
             <span className="chip">{friends.length} ami(s)</span>
           </div>
-
           {inviteError && <p className="mt-3 text-sm text-rose-300">{inviteError}</p>}
-
           {friends.length === 0 ? (
             <p className="mt-4 text-sm text-ink-400">
-              Aucun ami pour l'instant. Ajoute-en depuis la page <Link to="/compte" className="underline decoration-white/20 underline-offset-4 hover:text-ink-100">Compte</Link>.
+              Aucun ami pour l'instant. Ajoute-en depuis la page{' '}
+              <Link to="/compte" className="underline decoration-white/20 underline-offset-4 hover:text-ink-100">
+                Compte
+              </Link>
+              .
             </p>
           ) : (
             <ul className="mt-4 space-y-2">
               {friends.map((f) => {
                 const status = inviteStatus[f.uid];
-                const alreadyInRoom = Object.values(room.players).some((p) => p.uid === f.uid);
+                const alreadyInRoom = Boolean(room.players[f.uid]);
                 return (
                   <li key={f.uid} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3">
                     <div className="min-w-0">
@@ -442,7 +503,9 @@ function Lobby({
       )}
 
       <section className="glass p-6">
-        <h2 className="font-display text-xl font-bold">Joueurs ({players.length}/2)</h2>
+        <h2 className="font-display text-xl font-bold">
+          Joueurs ({players.length}/{room.maxPlayers})
+        </h2>
         <ul className="mt-4 space-y-2">
           {players.map((p) => (
             <li key={p.uid} className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
@@ -455,9 +518,9 @@ function Lobby({
               </span>
             </li>
           ))}
-          {!guest && (
+          {players.length < room.maxPlayers && (
             <li className="rounded-xl border border-dashed border-white/10 px-4 py-3 text-sm text-ink-400">
-              En attente d'un adversaire…
+              En attente de {room.maxPlayers - players.length} joueur(s)…
             </li>
           )}
         </ul>
@@ -473,31 +536,34 @@ function Lobby({
           )}
         </div>
         {isHost && !canStart && (
-          <p className="mt-3 text-xs text-ink-400">Il faut 2 joueurs dans le salon pour lancer la partie.</p>
+          <p className="mt-3 text-xs text-ink-400">
+            Il faut au moins 2 joueurs dans le salon pour lancer la partie.
+          </p>
         )}
       </section>
     </div>
   );
 }
+
 function PickSecret({
+  room,
   deck,
   characters,
-  meName,
+  uid,
   hasSecret,
-  opponentName,
-  opponentHasSecret,
   onPick,
 }: {
+  room: OnlineRoom;
   deck: Deck;
   characters: Character[];
-  meName: string;
+  uid: string;
   hasSecret: boolean;
-  opponentName: string;
-  opponentHasSecret: boolean;
   onPick: (id: string) => void;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const selectedChar = useMemo(() => characters.find((c) => c.id === selected) ?? null, [characters, selected]);
+  const players = Object.values(room.players);
+  const meName = room.players[uid]?.name ?? 'Moi';
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -508,12 +574,15 @@ function PickSecret({
         </h1>
         <p className="mt-2 text-sm text-ink-400">
           {hasSecret
-            ? `En attente de ${opponentName}…`
-            : "Ton adversaire ne le verra pas. Clique sur un personnage puis valide."}
+            ? 'En attente des autres joueurs…'
+            : 'Tes adversaires ne le verront pas. Clique sur un personnage puis valide.'}
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
-          <span className={`chip ${hasSecret ? 'border-emerald-400/40 text-emerald-300' : ''}`}>{hasSecret ? 'Toi : prêt' : 'Toi : en choix'}</span>
-          <span className={`chip ${opponentHasSecret ? 'border-emerald-400/40 text-emerald-300' : ''}`}>{opponentHasSecret ? `${opponentName} : prêt` : `${opponentName} : en choix`}</span>
+          {players.map((p) => (
+            <span key={p.uid} className={`chip ${p.hasSecret ? 'border-emerald-400/40 text-emerald-300' : ''}`}>
+              {p.uid === uid ? 'Toi' : p.name} : {p.hasSecret ? 'prêt' : 'en choix'}
+            </span>
+          ))}
         </div>
       </section>
 
@@ -532,7 +601,13 @@ function PickSecret({
           </div>
           <div className="sticky bottom-4 glass flex flex-wrap items-center justify-between gap-3 p-4">
             <p className="text-sm text-ink-300">
-              {selectedChar ? <>Secret choisi : <span className="font-semibold text-ink-100">{selectedChar.name}</span></> : 'Aucun personnage sélectionné.'}
+              {selectedChar ? (
+                <>
+                  Secret choisi : <span className="font-semibold text-ink-100">{selectedChar.name}</span>
+                </>
+              ) : (
+                'Aucun personnage sélectionné.'
+              )}
             </p>
             <NeonButton disabled={!selected} onClick={() => selected && onPick(selected)}>
               Valider mon secret
@@ -544,7 +619,7 @@ function PickSecret({
       {hasSecret && (
         <div className="glass p-8 text-center">
           <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-neon-cyan border-t-transparent" />
-          <p className="mt-4 text-ink-300">En attente de {opponentName}…</p>
+          <p className="mt-4 text-ink-300">En attente des autres joueurs…</p>
         </div>
       )}
     </div>
@@ -568,15 +643,60 @@ function OnlineBoard({
   characters: Character[];
   uid: string;
   priv: PrivateState;
-  onToggle: (id: string) => void;
+  onToggle: (targetUid: string, id: string) => void;
   onAsk: (q: GeneratedQuestion) => void;
   onCancel: () => void;
   onAnswer: (a: QuestionAnswer) => void;
-  onGuess: (characterId: string) => void;
+  onGuess: (targetUid: string, characterId: string) => void;
 }) {
   const [mode, setMode] = useState<'eliminate' | 'guess'>('eliminate');
   const [guessId, setGuessId] = useState<string | null>(null);
   const [customQuestion, setCustomQuestion] = useState('');
+
+  const eliminatedSet = useMemo(() => new Set(room.eliminatedUids ?? []), [room.eliminatedUids]);
+  const iAmEliminated = eliminatedSet.has(uid);
+
+  const aliveOpponents = useMemo(
+    () =>
+      Object.values(room.players).filter((p) => p.uid !== uid && !eliminatedSet.has(p.uid)),
+    [room.players, uid, eliminatedSet],
+  );
+
+  const [targetUid, setTargetUid] = useState<string>('');
+  useEffect(() => {
+    if (aliveOpponents.length > 0 && !aliveOpponents.some((o) => o.uid === targetUid)) {
+      setTargetUid(aliveOpponents[0].uid);
+    }
+  }, [aliveOpponents, targetUid]);
+
+  const activeTarget = aliveOpponents.find((o) => o.uid === targetUid) ?? aliveOpponents[0] ?? null;
+
+  const isMyTurn = !iAmEliminated && room.turnUid === uid;
+  const turnPlayerName = room.turnUid ? room.players[room.turnUid]?.name ?? 'Joueur' : '—';
+  const myName = room.players[uid]?.name ?? 'Moi';
+  const mySecret = priv.secret
+    ? characters.find((c) => c.id === priv.secret) ?? deck.characters.find((c) => c.id === priv.secret)
+    : null;
+
+  const eliminatedForTarget = useMemo(
+    () => new Set(activeTarget ? priv.eliminatedByTarget?.[activeTarget.uid] ?? [] : []),
+    [priv.eliminatedByTarget, activeTarget],
+  );
+  const remaining = characters.length - eliminatedForTarget.size;
+  const questions = useMemo(() => generateQuestions(deck), [deck]);
+  const groups = useMemo(() => groupQuestions(deck, questions), [deck, questions]);
+
+  const pending = room.pendingQuestion;
+  const pendingIsMine = Boolean(pending && pending.askedByUid === uid);
+  const pendingIsForMe = Boolean(
+    pending &&
+      !iAmEliminated &&
+      pending.askedByUid !== uid &&
+      pending.expectedUids.includes(uid) &&
+      !pending.answers?.[uid],
+  );
+  const pendingAskerName = pending ? room.players[pending.askedByUid]?.name ?? 'Joueur' : '';
+  const guessChar = characters.find((c) => c.id === guessId) ?? null;
 
   function handleCustomSubmit(e: FormEvent) {
     e.preventDefault();
@@ -584,60 +704,16 @@ function OnlineBoard({
     onAsk(createCustomQuestion(customQuestion));
     setCustomQuestion('');
   }
-  const isMyTurn = room.turnUid === uid;
-  const myName = room.players[uid]?.name ?? 'Moi';
-  const opponentUid = room.hostUid === uid ? room.guestUid : room.hostUid;
-  const opponentName = (opponentUid && room.players[opponentUid]?.name) || 'Adversaire';
-  const mySecret = priv.secret
-    ? characters.find((c) => c.id === priv.secret) ?? deck.characters.find((c) => c.id === priv.secret)
-    : null;
-  const eliminated = useMemo(() => new Set(priv.eliminated), [priv.eliminated]);
-  const remaining = characters.length - eliminated.size;
-  const questions = useMemo(() => generateQuestions(deck), [deck]);
-  const groups = useMemo(() => groupQuestions(deck, questions), [deck, questions]);
-  const pending = room.pendingQuestion;
-  const pendingIsMine = pending?.askedByUid === uid;
-  const pendingIsForMe = Boolean(pending && pending.askedByUid !== uid);
-  const guessChar = characters.find((c) => c.id === guessId) ?? null;
-  const [answerFlash, setAnswerFlash] = useState<{
-    id: string;
-    answer: QuestionAnswer;
-    text: string;
-  } | null>(null);
-  const lastSeenLogIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const latest = room.log[room.log.length - 1];
-    if (!latest) return;
-
-    if (lastSeenLogIdRef.current === null) {
-      lastSeenLogIdRef.current = latest.id;
-      return;
-    }
-
-    if (latest.id === lastSeenLogIdRef.current) return;
-    lastSeenLogIdRef.current = latest.id;
-
-    if (latest.askedByUid !== uid) return;
-
-    setAnswerFlash({
-      id: latest.id,
-      answer: latest.answer,
-      text: latest.text,
-    });
-
-    const timer = window.setTimeout(() => {
-      setAnswerFlash(null);
-    }, 2000);
-
-    return () => window.clearTimeout(timer);
-  }, [room.log, uid]);
-
-  useEffect(() => { setMode('eliminate'); setGuessId(null); }, [room.turnUid]);
+    setMode('eliminate');
+    setGuessId(null);
+  }, [room.turnUid]);
 
   function handleCard(id: string) {
+    if (!activeTarget) return;
     if (mode === 'eliminate') {
-      onToggle(id);
+      onToggle(activeTarget.uid, id);
       return;
     }
     if (!isMyTurn || room.pendingQuestion || room.pendingGuess) return;
@@ -652,45 +728,110 @@ function OnlineBoard({
   return (
     <>
       <div className="space-y-5">
+        {iAmEliminated && (
+          <div className="glass border border-rose-400/30 bg-rose-500/10 p-4 text-center text-sm text-rose-200">
+            Tu as été éliminé ! Mode spectateur activé en attendant la fin de la partie.
+          </div>
+        )}
+
         <div className="glass flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
           <div className="flex items-center gap-3">
             <span className="relative flex h-3 w-3" aria-hidden>
-              <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${isMyTurn ? 'bg-neon-cyan' : 'bg-neon-pink'}`} />
-              <span className={`relative inline-flex h-3 w-3 rounded-full ${isMyTurn ? 'bg-neon-cyan' : 'bg-neon-pink'}`} />
+              <span
+                className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${
+                  isMyTurn ? 'bg-neon-cyan' : 'bg-neon-pink'
+                }`}
+              />
+              <span
+                className={`relative inline-flex h-3 w-3 rounded-full ${
+                  isMyTurn ? 'bg-neon-cyan' : 'bg-neon-pink'
+                }`}
+              />
             </span>
             <div>
-              <p className="text-[11px] uppercase tracking-widest text-ink-400">{isMyTurn ? 'À ton tour' : `Tour de ${opponentName}`}</p>
-              <p className="font-display text-xl font-bold">{isMyTurn ? myName : opponentName}</p>
+              <p className="text-[11px] uppercase tracking-widest text-ink-400">
+                {isMyTurn ? 'À ton tour' : `Tour de ${turnPlayerName}`}
+              </p>
+              <p className="font-display text-xl font-bold">{isMyTurn ? myName : turnPlayerName}</p>
             </div>
           </div>
+
           <div className="flex flex-wrap items-center gap-2 text-xs text-ink-400">
-            <span className="chip">🕵️ Adversaire : {opponentName}</span>
             <span className="chip">🎯 {remaining} candidats</span>
-            {mySecret && <span className="chip">🤫 Ton secret : <span className="ml-1 font-semibold text-ink-100">{mySecret.name}</span></span>}
+            {mySecret && (
+              <span className="chip">
+                🤫 Ton secret : <span className="ml-1 font-semibold text-ink-100">{mySecret.name}</span>
+              </span>
+            )}
           </div>
-          <div className="inline-flex rounded-full border border-white/10 bg-white/5 p-1" role="group" aria-label="Mode d'action">
-            <button type="button" className={modeButtonClass('eliminate')} aria-pressed={mode === 'eliminate'} onClick={() => setMode('eliminate')}>Éliminer</button>
-            <button type="button" className={modeButtonClass('guess')} aria-pressed={mode === 'guess'} onClick={() => setMode('guess')} disabled={!isMyTurn}>Deviner</button>
-          </div>
+
+          {!iAmEliminated && (
+            <div className="inline-flex rounded-full border border-white/10 bg-white/5 p-1" role="group" aria-label="Mode d'action">
+              <button
+                type="button"
+                className={modeButtonClass('eliminate')}
+                aria-pressed={mode === 'eliminate'}
+                onClick={() => setMode('eliminate')}
+              >
+                Éliminer
+              </button>
+              <button
+                type="button"
+                className={modeButtonClass('guess')}
+                aria-pressed={mode === 'guess'}
+                onClick={() => setMode('guess')}
+                disabled={!isMyTurn}
+              >
+                Deviner
+              </button>
+            </div>
+          )}
         </div>
+
+        {/* Sélecteur de perspective (grille unique) */}
+        {aliveOpponents.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-widest text-ink-400">
+              Perspective :
+            </span>
+            {aliveOpponents.map((opp) => {
+              const count = characters.length - (priv.eliminatedByTarget?.[opp.uid] ?? []).length;
+              const isSelected = activeTarget?.uid === opp.uid;
+              return (
+                <button
+                  key={opp.uid}
+                  type="button"
+                  onClick={() => setTargetUid(opp.uid)}
+                  className={`chip transition ${
+                    isSelected
+                      ? 'border-neon-cyan/70 bg-neon-cyan/20 text-ink-100'
+                      : 'hover:border-white/25'
+                  }`}
+                >
+                  {opp.name} ({count})
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {room.pendingGuess && (
           <div className="glass border border-neon-pink/30 bg-neon-pink/10 p-4 text-sm text-ink-200">
             {room.pendingGuess.byUid === uid
               ? 'Ta tentative de devinette est en cours de vérification…'
-              : `${opponentName} tente de deviner ton personnage…`}
+              : `${room.players[room.pendingGuess.byUid]?.name ?? 'Un joueur'} tente de deviner le secret de ${room.players[room.pendingGuess.targetUid]?.name ?? 'un adversaire'}…`}
           </div>
         )}
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_310px]">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
           <section aria-label="Plateau de jeu">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-ink-400">
               <p>
-                {mode === 'guess' && isMyTurn
-                  ? 'Clique le personnage que tu veux deviner.'
-                  : !isMyTurn
-                    ? `En attente de ${opponentName}… (tu peux éliminer des personnages en attendant)`
-                    : 'Clique un personnage pour l’éliminer ou le rétablir.'}
+                {mode === 'guess' && isMyTurn && activeTarget
+                  ? `Clique le personnage secret de ${activeTarget.name} que tu veux deviner.`
+                  : activeTarget
+                    ? `Grille de ${activeTarget.name} — clique un personnage pour l'éliminer ou le rétablir.`
+                    : 'Tous les adversaires ont été éliminés.'}
               </p>
             </div>
             <div className="board-grid" style={{ '--cols': deck.grid.cols } as CSSProperties}>
@@ -699,9 +840,12 @@ function OnlineBoard({
                   key={character.id}
                   deckId={deck.id}
                   character={character}
-                  eliminated={eliminated.has(character.id)}
+                  eliminated={eliminatedForTarget.has(character.id)}
                   selected={mode === 'guess' && guessId === character.id}
-                  disabled={mode === 'guess' && (!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess))}
+                  disabled={
+                    mode === 'guess' &&
+                    (!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess) || !activeTarget)
+                  }
                   onSelect={handleCard}
                 />
               ))}
@@ -710,9 +854,11 @@ function OnlineBoard({
 
           <aside className="space-y-4">
             <section className="glass p-4">
-              <h2 className="font-display text-lg font-bold">Poser une question</h2>
+              <h2 className="font-display text-lg font-bold">Question commune</h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-400">
-                {isMyTurn ? `Choisis une question à poser à ${opponentName}.` : `C'est au tour de ${opponentName}.`}
+                {isMyTurn
+                  ? 'Tous les joueurs encore en vie répondront à ta question.'
+                  : `C'est au tour de ${turnPlayerName}.`}
               </p>
               <form onSubmit={handleCustomSubmit} className="mt-3 flex gap-2">
                 <input
@@ -728,7 +874,12 @@ function OnlineBoard({
                   type="submit"
                   variant="ghost"
                   className="px-3 py-1.5 text-xs"
-                  disabled={!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess) || customQuestion.trim().length < 3}
+                  disabled={
+                    !isMyTurn ||
+                    Boolean(pending) ||
+                    Boolean(room.pendingGuess) ||
+                    customQuestion.trim().length < 3
+                  }
                 >
                   Poser
                 </NeonButton>
@@ -736,7 +887,9 @@ function OnlineBoard({
               <div className="mt-4 space-y-4">
                 {groups.map((group) => (
                   <div key={group.attribute}>
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-ink-400">{group.label}</p>
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-ink-400">
+                      {group.label}
+                    </p>
                     <div className="flex flex-wrap gap-1.5">
                       {group.questions.map((question) => (
                         <button
@@ -762,36 +915,54 @@ function OnlineBoard({
                 <span className="chip">{room.log.length} Q/R</span>
               </div>
               {room.log.length === 0 ? (
-                <p className="mt-3 text-sm text-ink-400">Aucune question posée pour l’instant.</p>
+                <p className="mt-3 text-sm text-ink-400">Aucune question posée pour l'instant.</p>
               ) : (
                 <ul className="mt-3 space-y-2">
-                  {room.log.slice(-6).reverse().map((entry) => {
-                    const author = room.players[entry.askedByUid]?.name ?? 'Joueur';
-                    return (
-                      <li key={entry.id} className="rounded-xl border border-white/5 bg-white/5 p-2.5 text-xs">
-                        <div className="flex items-center justify-between gap-2">
+                  {room.log
+                    .slice(-6)
+                    .reverse()
+                    .map((entry) => {
+                      const author = room.players[entry.askedByUid]?.name ?? 'Joueur';
+                      const entries = Object.entries(entry.answers ?? {});
+                      return (
+                        <li key={entry.id} className="rounded-xl border border-white/5 bg-white/5 p-2.5 text-xs">
                           <span className="text-ink-400">{author}</span>
-                          <span className={entry.answer === 'yes' ? 'text-emerald-300' : 'text-rose-300'}>
-                            {entry.answer === 'yes' ? 'Oui' : 'Non'}
-                          </span>
-                        </div>
-                        <p className="mt-1 leading-relaxed text-ink-100">{entry.text}</p>
-                      </li>
-                    );
-                  })}
+                          <p className="mt-1 leading-relaxed text-ink-100">{entry.text}</p>
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            {entries.map(([pid, ans]) => (
+                              <span
+                                key={pid}
+                                className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                                  ans === 'yes'
+                                    ? 'bg-emerald-500/20 text-emerald-300'
+                                    : 'bg-rose-500/20 text-rose-300'
+                                }`}
+                              >
+                                {room.players[pid]?.name ?? 'Joueur'} : {ans === 'yes' ? 'Oui' : 'Non'}
+                              </span>
+                            ))}
+                          </div>
+                        </li>
+                      );
+                    })}
                 </ul>
               )}
             </section>
+
             <RoomChat code={room.code} uid={uid} myName={myName} />
           </aside>
         </div>
       </div>
 
-      <Modal open={pendingIsForMe} labelledBy="question-title" onClose={() => { /* réponse obligatoire */ }}>
+      <Modal open={pendingIsForMe} labelledBy="question-title" onClose={() => {}}>
         {pending && pendingIsForMe && (
           <div>
-            <p className="text-xs uppercase tracking-widest text-ink-400">Question de {opponentName}</p>
-            <h2 id="question-title" className="mt-2 font-display text-2xl font-bold">{pending.text}</h2>
+            <p className="text-xs uppercase tracking-widest text-ink-400">
+              Question commune de {pendingAskerName}
+            </p>
+            <h2 id="question-title" className="mt-2 font-display text-2xl font-bold">
+              {pending.text}
+            </h2>
             {mySecret && (
               <div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3">
                 <img
@@ -811,8 +982,12 @@ function OnlineBoard({
             )}
             <p className="mt-3 text-sm text-ink-400">Réponds honnêtement :</p>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <NeonButton variant="success" onClick={() => onAnswer('yes')}>Oui</NeonButton>
-              <NeonButton variant="danger" onClick={() => onAnswer('no')}>Non</NeonButton>
+              <NeonButton variant="success" onClick={() => onAnswer('yes')}>
+                Oui
+              </NeonButton>
+              <NeonButton variant="danger" onClick={() => onAnswer('no')}>
+                Non
+              </NeonButton>
             </div>
           </div>
         )}
@@ -821,66 +996,66 @@ function OnlineBoard({
       <Modal open={pendingIsMine} labelledBy="waiting-title" onClose={() => onCancel()}>
         {pending && pendingIsMine && (
           <div>
-            <p className="text-xs uppercase tracking-widest text-ink-400">Ta question</p>
-            <h2 id="waiting-title" className="mt-2 font-display text-2xl font-bold">{pending.text}</h2>
-            <p className="mt-3 text-sm text-ink-400">En attente de la réponse de {opponentName}…</p>
+            <p className="text-xs uppercase tracking-widest text-ink-400">Ta question commune</p>
+            <h2 id="waiting-title" className="mt-2 font-display text-2xl font-bold">
+              {pending.text}
+            </h2>
+            <p className="mt-3 text-sm text-ink-400">
+              Réponses reçues : {Object.keys(pending.answers ?? {}).length} /{' '}
+              {pending.expectedUids.length}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {pending.expectedUids.map((eid) => {
+                const answered = Boolean(pending.answers?.[eid]);
+                return (
+                  <span
+                    key={eid}
+                    className={`chip ${answered ? 'border-emerald-400/40 text-emerald-300' : ''}`}
+                  >
+                    {room.players[eid]?.name ?? 'Joueur'} : {answered ? 'Répondu' : 'En attente…'}
+                  </span>
+                );
+              })}
+            </div>
             <div className="mt-6">
-              <NeonButton variant="ghost" onClick={() => onCancel()} className="w-full">Annuler la question</NeonButton>
+              <NeonButton variant="ghost" onClick={() => onCancel()} className="w-full">
+                Annuler la question
+              </NeonButton>
             </div>
           </div>
         )}
       </Modal>
 
-      <Modal open={Boolean(guessChar)} labelledBy="guess-title" onClose={() => setGuessId(null)}>
-        {guessChar && (
+      <Modal open={Boolean(guessChar && activeTarget)} labelledBy="guess-title" onClose={() => setGuessId(null)}>
+        {guessChar && activeTarget && (
           <div>
-            <p className="text-xs uppercase tracking-widest text-ink-400">Réponse finale</p>
+            <p className="text-xs uppercase tracking-widest text-ink-400">Devinette Battle Royale</p>
             <h2 id="guess-title" className="mt-2 font-display text-2xl font-bold">
-              Le secret de {opponentName} est-il <span className="text-gradient">{guessChar.name}</span> ?
+              Le secret de {activeTarget.name} est-il{' '}
+              <span className="text-gradient">{guessChar.name}</span> ?
             </h2>
             <p className="mt-4 rounded-xl border border-rose-400/20 bg-rose-500/10 p-3 text-sm text-rose-200">
-              Une mauvaise réponse te fait perdre la partie.
+              Si tu as juste, {activeTarget.name} est éliminé. Si tu te trompes, tu es éliminé !
             </p>
             <div className="mt-6 flex gap-3">
-            <NeonButton className="flex-1" onClick={() => { onGuess(guessChar.id); setGuessId(null); }}>Oui, je devine</NeonButton>
-            <NeonButton variant="ghost" onClick={() => setGuessId(null)}>Annuler</NeonButton>
+              <NeonButton
+                className="flex-1"
+                onClick={() => {
+                  onGuess(activeTarget.uid, guessChar.id);
+                  setGuessId(null);
+                }}
+              >
+                Oui, je devine
+              </NeonButton>
+              <NeonButton variant="ghost" onClick={() => setGuessId(null)}>
+                Annuler
+              </NeonButton>
+            </div>
           </div>
-        </div>
-      )}
-    </Modal>
-
-    <AnimatePresence>
-      {answerFlash && (
-        <motion.div
-          key={answerFlash.id}
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.92 }}
-          transition={{ duration: 0.2 }}
-          className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-night-950/55 px-4 backdrop-blur-sm"
-        >
-          <div
-            className={[
-              'max-w-md rounded-3xl border px-10 py-8 text-center shadow-2xl',
-              answerFlash.answer === 'yes'
-                ? 'border-emerald-400/50 bg-emerald-950/90 text-emerald-300 shadow-emerald-500/25'
-                : 'border-rose-400/50 bg-rose-950/90 text-rose-300 shadow-rose-500/25',
-            ].join(' ')}
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/70">
-              Réponse de {opponentName}
-            </p>
-            <p className="mt-2 font-display text-6xl font-black tracking-tight sm:text-7xl">
-              {answerFlash.answer === 'yes' ? 'OUI' : 'NON'}
-            </p>
-            <p className="mt-3 line-clamp-2 text-sm text-white/80">« {answerFlash.text} »</p>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  </>
-);
-
+        )}
+      </Modal>
+    </>
+  );
 }
 
 function OnlineResult({
@@ -897,16 +1072,20 @@ function OnlineResult({
   onRematch: () => void;
 }) {
   const meWon = room.winnerUid === uid;
-  const opponentUid = room.hostUid === uid ? room.guestUid : room.hostUid;
-  const opponentName = (opponentUid && room.players[opponentUid]?.name) || 'Adversaire';
   const winnerName = room.winnerUid ? room.players[room.winnerUid]?.name ?? 'Joueur' : '—';
-  const myAskedRematch = uid === room.hostUid ? room.rematchHost : room.rematchGuest;
-  const otherAskedRematch = uid === room.hostUid ? room.rematchGuest : room.rematchHost;
+  const myAskedRematch = Boolean(room.rematchVotes?.[uid]);
+  const votesCount = Object.values(room.rematchVotes ?? {}).filter(Boolean).length;
+  const totalPlayers = Object.keys(room.players).length;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-4xl">
       <div className="glass relative overflow-hidden p-6 text-center sm:p-10">
-        <div className={`absolute left-1/2 top-0 h-56 w-56 -translate-x-1/2 rounded-full blur-3xl ${meWon ? 'bg-neon-cyan/25' : 'bg-rose-500/20'}`} aria-hidden />
+        <div
+          className={`absolute left-1/2 top-0 h-56 w-56 -translate-x-1/2 rounded-full blur-3xl ${
+            meWon ? 'bg-neon-cyan/25' : 'bg-rose-500/20'
+          }`}
+          aria-hidden
+        />
         <div className="relative">
           <p className="text-xs uppercase tracking-[0.3em] text-ink-400">Partie terminée</p>
           <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
@@ -915,12 +1094,12 @@ function OnlineResult({
           </h1>
           <p className="mt-2 text-sm text-ink-400">
             {room.finishReason === 'correct-guess'
-              ? 'Le personnage secret a été démasqué.'
-              : 'Mauvaise devinette : la partie bascule.'}
+              ? 'Le dernier adversaire a été démasqué.'
+              : 'Mauvaise devinette : le dernier survivant l’emporte.'}
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {[uid, opponentUid].filter((id): id is string => Boolean(id)).map((playerId) => {
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+            {Object.keys(room.players).map((playerId) => {
               const secretId = room.revealedSecrets?.[playerId];
               const char =
                 characters.find((c) => c.id === secretId) ??
@@ -934,20 +1113,18 @@ function OnlineResult({
                     isWinner ? 'border-neon-cyan/40 bg-neon-cyan/10' : 'border-white/10 bg-white/5'
                   }`}
                 >
-                  <p className="text-xs uppercase tracking-widest text-ink-400">
-                    Secret de {playerName}
-                  </p>
+                  <p className="text-xs uppercase tracking-widest text-ink-400">{playerName}</p>
                   {char ? (
                     <>
                       <img
                         src={deckAssetUrl(deck.id, char.image)}
                         alt={char.name}
-                        className="mx-auto mt-3 h-32 w-32 rounded-2xl bg-night-900/60 object-contain p-2"
+                        className="mx-auto mt-3 h-24 w-24 rounded-2xl bg-night-900/60 object-contain p-2"
                       />
-                      <p className="mt-3 font-display text-lg font-bold">{char.name}</p>
+                      <p className="mt-2 font-display text-sm font-bold">{char.name}</p>
                     </>
                   ) : (
-                    <p className="mt-6 text-xs text-ink-400">En attente de révélation…</p>
+                    <p className="mt-6 text-xs text-ink-400">Secret masqué…</p>
                   )}
                 </div>
               );
@@ -960,23 +1137,20 @@ function OnlineResult({
             <span className="chip">{deck.name}</span>
           </div>
 
-          {otherAskedRematch && !myAskedRematch && (
-            <p className="mt-6 rounded-xl border border-neon-cyan/20 bg-neon-cyan/10 px-4 py-3 text-sm text-ink-200">
-              {opponentName} veut une revanche !
-            </p>
-          )}
-
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <NeonButton onClick={onRematch} disabled={myAskedRematch}>
-              {myAskedRematch ? 'En attente de l’adversaire…' : 'Revanche'}
+              {myAskedRematch ? `En attente (${votesCount}/${totalPlayers})…` : 'Revanche'}
             </NeonButton>
-            <Link to="/" className="btn btn-ghost">Retour aux decks</Link>
+            <Link to="/" className="btn btn-ghost">
+              Retour aux decks
+            </Link>
           </div>
         </div>
       </div>
     </div>
   );
 }
+
 function RoomChat({ code, uid, myName }: { code: string; uid: string; myName: string }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
