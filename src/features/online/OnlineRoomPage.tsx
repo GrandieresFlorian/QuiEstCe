@@ -43,7 +43,7 @@ import {
   subscribeChat,
   subscribePrivate,
   subscribeRoom,
-  toggleEliminate,
+  toggleEliminateMany,
   changeRoomOnlyCommonKnown,
   type ChatMessage,
   type OnlineRoom,
@@ -285,8 +285,8 @@ export default function OnlineRoomPage() {
             characters={activeCharacters}
             uid={uid!}
             priv={priv}
-            onToggle={(targetUid, id) => void toggleEliminate(code, uid!, targetUid, id)}
-            onAsk={(q) => void askQuestion(code, uid!, q)}
+            onToggleMany={(targetUids, id, eliminate) => void toggleEliminateMany(code, uid!, targetUids, id, eliminate)}
+            onAsk={(q, targetUid) => void askQuestion(code, uid!, q, targetUid)}
             onCancel={() => void cancelQuestion(code)}
             onAnswer={(a) => void answerQuestion(code, uid!, a, deck)}
             onGuess={(targetUid, characterId) =>
@@ -724,7 +724,7 @@ function OnlineBoard({
   characters,
   uid,
   priv,
-  onToggle,
+  onToggleMany,
   onAsk,
   onCancel,
   onAnswer,
@@ -735,10 +735,10 @@ function OnlineBoard({
   characters: Character[];
   uid: string;
   priv: PrivateState;
-  onToggle: (targetUid: string, id: string) => void;
-  onAsk: (q: GeneratedQuestion) => void;
+  onToggleMany: (targetUids: string[], id: string, eliminate: boolean) => void;
+  onAsk: (q: GeneratedQuestion, targetUid?: string) => void;
   onCancel: () => void;
-  onAnswer: (a: QuestionAnswer) => void;
+  onAnswer: (a: QuestionAnswer | 'joker') => void;
   onGuess: (targetUid: string, characterId: string) => void;
 }) {
   const [mode, setMode] = useState<'eliminate' | 'guess'>('eliminate');
@@ -754,6 +754,15 @@ function OnlineBoard({
       Object.values(room.players).filter((p) => p.uid !== uid && !eliminatedSet.has(p.uid)),
     [room.players, uid, eliminatedSet],
   );
+  
+  const [isSniperMode, setIsSniperMode] = useState(false);
+  const mySniperTokens = room.players[uid]?.sniperTokens ?? 0;
+  const mySilenceTokens = room.players[uid]?.silenceTokens ?? 0;
+  const canUseSniper =
+    !iAmEliminated &&
+    room.maxPlayers > 2 &&
+    mySniperTokens > 0 &&
+    aliveOpponents.length > 1;
 
   const [targetUids, setTargetUids] = useState<string[]>([]);
 
@@ -805,6 +814,7 @@ function OnlineBoard({
   const isMultiSelect = selectedOpponents.length > 1;
 
   const activeTarget = selectedOpponents[0] ?? null;
+  const sniperInvalid = isSniperMode && (isMultiSelect || !activeTarget);
 
   const isMyTurn = !iAmEliminated && room.turnUid === uid;
   const turnPlayerName = room.turnUid ? room.players[room.turnUid]?.name ?? 'Joueur' : '—';
@@ -840,16 +850,23 @@ function OnlineBoard({
   const pendingAskerName = pending ? room.players[pending.askedByUid]?.name ?? 'Joueur' : '';
   const guessChar = characters.find((c) => c.id === guessId) ?? null;
 
+  function submitQuestion(q: GeneratedQuestion) {
+    const target = isSniperMode && activeTarget && !isMultiSelect ? activeTarget.uid : undefined;
+    onAsk(q, target);
+    if (target) setIsSniperMode(false);
+  }
+
   function handleCustomSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!customQuestion.trim() || !isMyTurn || pending || room.pendingGuess) return;
-    onAsk(createCustomQuestion(customQuestion));
+    if (!customQuestion.trim() || !isMyTurn || pending || room.pendingGuess || sniperInvalid) return;
+    submitQuestion(createCustomQuestion(customQuestion));
     setCustomQuestion('');
   }
 
   useEffect(() => {
     setMode('eliminate');
     setGuessId(null);
+    setIsSniperMode(false);
   }, [room.turnUid]);
 
   function handleCard(id: string) {
@@ -857,19 +874,11 @@ function OnlineBoard({
 
     if (mode === 'eliminate') {
       const isCurrentlyEliminatedInView = eliminatedForTarget.has(id);
-
-      for (const opp of selectedOpponents) {
-        const oppElims = priv.eliminatedByTarget?.[opp.uid] ?? [];
-        const isElimOnOpp = oppElims.includes(id);
-
-        // Si on clique sur une carte active -> on l'élimine sur toutes les grilles où elle ne l'est pas encore
-        // Si on clique sur une carte éliminée -> on la rétablit sur toutes les grilles où elle l'était
-        if (!isCurrentlyEliminatedInView && !isElimOnOpp) {
-          onToggle(opp.uid, id);
-        } else if (isCurrentlyEliminatedInView && isElimOnOpp) {
-          onToggle(opp.uid, id);
-        }
-      }
+      onToggleMany(
+        selectedOpponents.map((o) => o.uid),
+        id,
+        !isCurrentlyEliminatedInView,
+      );
       return;
     }
 
@@ -1081,9 +1090,30 @@ function OnlineBoard({
           <aside className="space-y-4">
             <section className="glass p-4">
               <h2 className="font-display text-lg font-bold">Question commune</h2>
+              {canUseSniper && isMyTurn && (
+                <button
+                  type="button"
+                  onClick={() => setIsSniperMode((v) => !v)}
+                  className={`mt-2 w-full rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                    isSniperMode
+                      ? 'border-amber-400/70 bg-amber-500/20 text-amber-200'
+                      : 'border-white/10 bg-white/5 text-ink-300 hover:border-amber-400/40'
+                  }`}
+                >
+                  {isSniperMode
+                    ? activeTarget && !isMultiSelect
+                      ? `🎯 Ciblée sur ${activeTarget.name} (annuler)`
+                      : '🎯 Sélectionne un seul adversaire'
+                    : `🎯 Question ciblée (${mySniperTokens} restant)`}
+                </button>
+              )}
               <p className="mt-1 text-xs leading-relaxed text-ink-400">
                 {isMyTurn
-                  ? 'Tous les joueurs encore en vie répondront à ta question.'
+                  ? isSniperMode
+                    ? activeTarget && !isMultiSelect
+                      ? `Seul ${activeTarget.name} verra et répondra à ta question.`
+                      : 'Sélectionne un seul adversaire pour poser ta question ciblée.'
+                    : 'Tous les joueurs encore en vie répondront à ta question.'
                   : `C'est au tour de ${turnPlayerName}.`}
               </p>
               <form onSubmit={handleCustomSubmit} className="mt-3 flex gap-2">
@@ -1104,6 +1134,7 @@ function OnlineBoard({
                     !isMyTurn ||
                     Boolean(pending) ||
                     Boolean(room.pendingGuess) ||
+                    sniperInvalid ||
                     customQuestion.trim().length < 3
                   }
                 >
@@ -1122,8 +1153,8 @@ function OnlineBoard({
                           key={question.id}
                           type="button"
                           title={question.text}
-                          disabled={!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess)}
-                          onClick={() => onAsk(question)}
+                          disabled={!isMyTurn || Boolean(pending) || Boolean(room.pendingGuess) || sniperInvalid}
+                          onClick={() => submitQuestion(question)}
                           className="chip"
                         >
                           {group.questions.length > 1 ? String(question.value) : question.text}
@@ -1196,29 +1227,49 @@ function OnlineBoard({
                 return (
                   <ul className="mt-3 max-h-64 space-y-2 overflow-y-auto pr-1">
                     {filteredLog.map((entry) => {
+                      const isHiddenPrivate = Boolean(
+                        entry.isPrivate && uid !== entry.askedByUid && uid !== entry.targetUid,
+                      );
+                      const targetName = entry.targetUid ? room.players[entry.targetUid]?.name ?? 'un joueur' : '';
                       const author = room.players[entry.askedByUid]?.name ?? 'Joueur';
                       const entries = Object.entries(entry.answers ?? {}).filter(([pid]) =>
                         logFilterUid === 'all' ? true : pid === logFilterUid,
                       );
                       return (
                         <li key={entry.id} className="rounded-xl border border-white/5 bg-white/5 p-2.5 text-xs">
-                          <span className="text-ink-400">{author}</span>
-                          <p className="mt-1 leading-relaxed text-ink-100">{entry.text}</p>
-                          <div className="mt-1.5 flex flex-wrap gap-1.5">
-                            {entries.map(([pid, ans]) => (
-                              <span
-                                key={pid}
-                                className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
-                                  ans === 'yes'
-                                    ? 'bg-emerald-500/20 text-emerald-300'
-                                    : 'bg-rose-500/20 text-rose-300'
-                                }`}
-                              >
-                                {room.players[pid]?.name ?? 'Joueur'} : {ans === 'yes' ? 'Oui' : 'Non'}
-                              </span>
-                            ))}
-                          </div>
-                        </li>
+  <span className="text-ink-400">
+    {author}
+    {entry.isPrivate ? (
+      <span className="ml-1.5 rounded bg-amber-500/20 px-1 py-0.5 text-[10px] text-amber-300">
+        🎯 Ciblée → {targetName}
+      </span>
+    ) : null}
+  </span>
+  {isHiddenPrivate ? (
+    <p className="mt-1 italic text-ink-400">Question et réponse privées 🔒</p>
+  ) : (
+    <>
+      <p className="mt-1 leading-relaxed text-ink-100">{entry.text}</p>
+      <div className="mt-1.5 flex flex-wrap gap-1.5">
+        {entries.map(([pid, ans]) => (
+          <span
+          key={pid}
+          className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+            ans === 'yes'
+              ? 'bg-emerald-500/20 text-emerald-300'
+              : ans === 'no'
+                ? 'bg-rose-500/20 text-rose-300'
+                : 'bg-violet-500/20 text-violet-300'
+          }`}
+        >
+          {room.players[pid]?.name ?? 'Joueur'} :{' '}
+          {ans === 'yes' ? 'Oui' : ans === 'no' ? 'Non' : '🤐 Silence'}
+        </span>
+        ))}
+      </div>
+    </>
+  )}
+</li>
                       );
                     })}
                   </ul>
@@ -1235,7 +1286,9 @@ function OnlineBoard({
         {pending && pendingIsForMe && (
           <div>
             <p className="text-xs uppercase tracking-widest text-ink-400">
-              Question commune de {pendingAskerName}
+            {pending.isPrivate
+              ? `🎯 Question ciblée de ${pendingAskerName}`
+              : `Question commune de ${pendingAskerName}`}
             </p>
             <h2 id="question-title" className="mt-2 font-display text-2xl font-bold">
               {pending.text}
@@ -1266,6 +1319,16 @@ function OnlineBoard({
                 Non
               </NeonButton>
             </div>
+            {room.maxPlayers > 2 && mySilenceTokens > 0 && (
+              <button
+                type="button"
+                onClick={() => onAnswer('joker')}
+                className="mt-3 w-full rounded-xl border border-violet-400/50 bg-violet-500/15 px-3 py-2 text-xs font-semibold text-violet-200 transition hover:bg-violet-500/25"
+              >
+                🤐 Utiliser mon Joker Silence ({mySilenceTokens} restant)
+              </button>
+            )}
+            
           </div>
         )}
       </Modal>
@@ -1273,7 +1336,9 @@ function OnlineBoard({
       <Modal open={pendingIsMine} labelledBy="waiting-title" onClose={() => onCancel()}>
         {pending && pendingIsMine && (
           <div>
-            <p className="text-xs uppercase tracking-widest text-ink-400">Ta question commune</p>
+            <p className="text-xs uppercase tracking-widest text-ink-400">
+              {pending.isPrivate ? '🎯 Ta question ciblée' : 'Ta question commune'}
+            </p>
             <h2 id="waiting-title" className="mt-2 font-display text-2xl font-bold">
               {pending.text}
             </h2>

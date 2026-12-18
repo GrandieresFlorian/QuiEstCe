@@ -73,27 +73,34 @@ export function subscribeChat(
 }
 
 export type RoomStatus = 'lobby' | 'picking' | 'playing' | 'finished';
+export type LoggedAnswer = QuestionAnswer | 'joker';
 
 export interface RoomPublicPlayer {
   uid: string;
   name: string;
   ready: boolean;
   hasSecret: boolean;
+  sniperTokens?: number;
+  silenceTokens?: number;
 }
 
 export interface RoomLogEntry {
   id: string;
   text: string;
   askedByUid: string;
-  answers: Record<string, QuestionAnswer>;
+  answers: Record<string, LoggedAnswer>
   /** Rétrocompatibilité avec les anciennes parties 1v1 */
-  answer?: QuestionAnswer;
+  answer?: LoggedAnswer;
+  isPrivate?: boolean; // <-- ajouter
+  targetUid?: string;
 }
 
 export type PendingQuestion = GeneratedQuestion & {
   askedByUid: string;
   expectedUids: string[];
-  answers: Record<string, QuestionAnswer>;
+  answers: Record<string, LoggedAnswer>
+  isPrivate?: boolean; // <-- ajouter
+  targetUid?: string;
 };
 
 export interface PendingGuess {
@@ -430,12 +437,23 @@ export async function startGame(
     activeCharacterIds = pickActiveCharacterIds(deck);
   }
 
-  await updateDoc(doc(db, 'rooms', code), {
+  const snap = await getDoc(doc(db, 'rooms', code));
+  const room = snap.data() as OnlineRoom | undefined;
+  const updates: Record<string, unknown> = {
     status: 'picking',
     activeCharacterIds,
     eliminatedUids: [],
     updatedAt: serverTimestamp(),
-  });
+  };
+
+  if (room) {
+    for (const pid of Object.keys(room.players)) {
+      updates[`players.${pid}.sniperTokens`] = 1;
+      updates[`players.${pid}.silenceTokens`] = 1;
+    }
+  }
+
+  await updateDoc(doc(db, 'rooms', code), updates);
 }
 
 export async function pickSecret(code: string, uid: string, characterId: string): Promise<void> {
@@ -484,10 +502,36 @@ export async function toggleEliminate(
   await setDoc(ref, { eliminatedByTarget: { ...existing, [targetUid]: next } }, { merge: true });
 }
 
+export async function toggleEliminateMany(
+  code: string,
+  uid: string,
+  targetUids: string[],
+  characterId: string,
+  eliminate: boolean,
+): Promise<void> {
+  const db = await getDb();
+  if (!db || targetUids.length === 0) return;
+
+  const ref = doc(db, 'rooms', code, 'boards', uid);
+  const snap = await getDoc(ref);
+  const existing = (snap.data()?.eliminatedByTarget as Record<string, string[]> | undefined) ?? {};
+  const nextMap: Record<string, string[]> = { ...existing };
+
+  for (const targetUid of targetUids) {
+    const current = new Set(Array.isArray(nextMap[targetUid]) ? nextMap[targetUid] : []);
+    if (eliminate) current.add(characterId);
+    else current.delete(characterId);
+    nextMap[targetUid] = Array.from(current);
+  }
+
+  await setDoc(ref, { eliminatedByTarget: nextMap }, { merge: true });
+}
+
 export async function askQuestion(
   code: string,
   uid: string,
   question: GeneratedQuestion,
+  targetUid?: string,
 ): Promise<void> {
   const db = await getDb();
   if (!db) return;
@@ -496,18 +540,33 @@ export async function askQuestion(
   if (!snap.exists()) return;
   const room = snap.data() as OnlineRoom;
   const dead = new Set(room.eliminatedUids ?? []);
-  const expectedUids = Object.keys(room.players).filter((pid) => pid !== uid && !dead.has(pid));
+
+  const currentTokens = room.players[uid]?.sniperTokens ?? 0;
+  const isTargeted = Boolean(
+    targetUid && targetUid !== uid && !dead.has(targetUid) && currentTokens > 0,
+  );
+  const expectedUids = isTargeted
+    ? [targetUid!]
+    : Object.keys(room.players).filter((pid) => pid !== uid && !dead.has(pid));
+
   if (expectedUids.length === 0) return;
 
-  await updateDoc(ref, {
+  const updates: Record<string, unknown> = {
     pendingQuestion: {
       ...question,
       askedByUid: uid,
       expectedUids,
       answers: {},
+      ...(isTargeted ? { isPrivate: true, targetUid } : {}),
     },
     updatedAt: serverTimestamp(),
-  });
+  };
+
+  if (isTargeted) {
+    updates[`players.${uid}.sniperTokens`] = Math.max(0, currentTokens - 1);
+  }
+
+  await updateDoc(ref, updates);
 }
 
 export async function cancelQuestion(code: string): Promise<void> {
@@ -522,7 +581,7 @@ export async function cancelQuestion(code: string): Promise<void> {
 export async function answerQuestion(
   code: string,
   answeringUid: string,
-  answer: QuestionAnswer,
+  answer: QuestionAnswer | 'joker',
   deck: Deck,
 ): Promise<void> {
   const db = await getDb();
@@ -537,34 +596,46 @@ export async function answerQuestion(
     if (!pending.expectedUids.includes(answeringUid)) return;
     if (pending.answers?.[answeringUid]) return;
 
-    const updatedAnswers: Record<string, QuestionAnswer> = {
+    const isJoker = answer === 'joker';
+    const currentSilence = room.players[answeringUid]?.silenceTokens ?? 0;
+    if (isJoker && currentSilence <= 0) return;
+
+    const updatedAnswers: Record<string, LoggedAnswer> = {
       ...(pending.answers ?? {}),
       [answeringUid]: answer,
     };
 
-    // Auto-élimination sur la perspective de cet adversaire chez le poseur de question
     const askerUid = pending.askedByUid;
-    const boardRef = doc(db, 'rooms', code, 'boards', askerUid);
-    const boardSnap = await tx.get(boardRef);
-    const existingMap =
-      (boardSnap.data()?.eliminatedByTarget as Record<string, string[]> | undefined) ?? {};
-    const currentForTarget = Array.isArray(existingMap[answeringUid])
-      ? existingMap[answeringUid]
-      : [];
-    const active = deck.characters.filter((c) => room.activeCharacterIds.includes(c.id));
-    const newly = charactersEliminatedForAnswer(deck, pending, answer, active);
-    const mergedForTarget = Array.from(new Set([...currentForTarget, ...newly]));
 
-    tx.set(
-      boardRef,
-      { eliminatedByTarget: { ...existingMap, [answeringUid]: mergedForTarget } },
-      { merge: true },
-    );
+    // On ne fait l'auto-élimination que si ce n'est pas un joker
+    if (!isJoker) {
+      const boardRef = doc(db, 'rooms', code, 'boards', askerUid);
+      const boardSnap = await tx.get(boardRef);
+      const existingMap =
+        (boardSnap.data()?.eliminatedByTarget as Record<string, string[]> | undefined) ?? {};
+      const currentForTarget = Array.isArray(existingMap[answeringUid])
+        ? existingMap[answeringUid]
+        : [];
+      const active = deck.characters.filter((c) => room.activeCharacterIds.includes(c.id));
+      const newly = charactersEliminatedForAnswer(deck, pending, answer, active);
+      const mergedForTarget = Array.from(new Set([...currentForTarget, ...newly]));
+
+      tx.set(
+        boardRef,
+        { eliminatedByTarget: { ...existingMap, [answeringUid]: mergedForTarget } },
+        { merge: true },
+      );
+    }
+
+    const tokenUpdate = isJoker
+      ? { [`players.${answeringUid}.silenceTokens`]: Math.max(0, currentSilence - 1) }
+      : {};
 
     const allAnswered = pending.expectedUids.every((id) => Boolean(updatedAnswers[id]));
     if (!allAnswered) {
       tx.update(ref, {
         pendingQuestion: { ...pending, answers: updatedAnswers },
+        ...tokenUpdate,
         updatedAt: serverTimestamp(),
       });
       return;
@@ -576,6 +647,7 @@ export async function answerQuestion(
       askedByUid: askerUid,
       answers: updatedAnswers,
       answer,
+      ...(pending.isPrivate ? { isPrivate: true, targetUid: pending.targetUid } : {}),
     };
 
     const nextTurnUid = getNextAliveUid(room, askerUid);
@@ -583,6 +655,7 @@ export async function answerQuestion(
       pendingQuestion: null,
       log: [...(room.log ?? []), entry],
       turnUid: nextTurnUid,
+      ...tokenUpdate,
       updatedAt: serverTimestamp(),
     });
   });
@@ -664,7 +737,13 @@ export async function requestRematch(code: string, uid: string, deck: Deck): Pro
       const activeCharacterIds = pickActiveCharacterIds(deck);
       const players: Record<string, RoomPublicPlayer> = {};
       for (const [pid, p] of Object.entries(room.players)) {
-        players[pid] = { ...p, ready: false, hasSecret: false };
+        players[pid] = {
+          ...p,
+          ready: false,
+          hasSecret: false,
+          sniperTokens: 1,
+          silenceTokens: 1,
+        };
       }
       tx.update(ref, {
         status: 'picking',
